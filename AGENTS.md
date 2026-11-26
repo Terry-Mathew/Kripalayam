@@ -1,0 +1,44 @@
+# Kripalayam — project guide
+
+## Stack
+
+- TanStack Start (file-based routes in `src/routes/`, server functions, `src/server.ts` SSR error wrapper)
+- React 19, TypeScript, Tailwind CSS 4, shadcn/ui components in `src/components/ui/`
+- Vitest with jsdom and Testing Library
+- Production target: Cloudflare Workers, built with nitro (`preset: cloudflare-module`)
+
+## Commands
+
+- `bun install`
+- `bun run dev` — local dev server (port 8080)
+- `bun run test` — Vitest suite
+- `bun run lint` — ESLint with Prettier checks (`.prettierrc`)
+- `bun run format` — Prettier write
+- `bun run build` — production build for Cloudflare Workers
+
+## Environment variables
+
+Names only. Values live in `.env.local` (local) or Cloudflare secrets (production). `.env` files must never be committed; `.env.example` lists the names with empty values.
+
+- `OPENAI_API_KEY` — prayer generation (`src/lib/ai-provider.server.ts`, `src/lib/prayer.server.ts`)
+- `ELEVENLABS_API_KEY` — speech (`src/routes/api/speech.ts`)
+- `PLAYBACK_SIGNING_SECRET` — signs and verifies playback grants; random, at least 32 bytes; separate from the API keys
+
+Never log, return, or embed any of these values.
+
+## Hard rules
+
+- Never log prayer text or de-identified need text, including in errors, tests, and fixtures.
+- Never persist the need: it stays in transient React state. Device storage holds only language and tradition preferences.
+- No analytics or telemetry without the owner's approval.
+- Do not loosen the prayer safety rules: no quoted Scripture in generated prayers, no promised cures or outcomes, and crisis interruption stays in place. Prayer wording and safety logic change only with the owner's approval.
+- Tests must pass before a commit (`bun run test`, `bun run lint`, `bun run build`).
+
+## Project architecture
+
+- Keep prayer session content in transient React state only; device storage is reserved for language and tradition preferences so sensitive needs cannot become history.
+- Personal text reaches AI services only after on-device de-identification (names/places become placeholders restored only in the browser, contacts dropped); speech receives a placeholder-free spoken version signed by the server, whose only brackets are allowlisted voice-direction tags, sent directly to the owner's ElevenLabs account because the chosen voice comes from that account. Transcription and Scripture approval stay behind closed release gates because recordings cannot be de-identified on the device and review is pending.
+- Generated prayers pass deterministic validation (length, citations, quotations, promises, placeholders, tradition vocabulary) with at most one correction; failures show an unavailable state rather than unchecked text.
+- Separate browser-safe prayer rules and bilingual sample content from the prayer interface so domain safeguards can be tested without rendering or network access.
+- Application-owned error reporting emits fixed content-free diagnostics only; unknown messages, stacks, causes, context, and URLs can contain sensitive session data.
+- Keep sourced Scripture excerpts and provenance in a browser-safe static corpus, separate from approval status; source integrity is not pastoral approval and unavailable editions must never silently fall back.

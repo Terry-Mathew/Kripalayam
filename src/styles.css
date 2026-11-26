@@ -1,0 +1,538 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "DM Sans", "Noto Sans Malayalam", sans-serif;
+  --font-display: "Lora", "Noto Sans Malayalam", serif;
+  --font-malayalam: "Noto Sans Malayalam", sans-serif;
+  --color-cover-foreground: var(--cover-foreground);
+  --color-rose: var(--rose);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.992 0.003 135);
+  --foreground: oklch(0.29 0.025 153);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.29 0.025 153);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.29 0.025 153);
+  --primary: oklch(0.43 0.063 158);
+  --primary-foreground: oklch(0.99 0.005 140);
+  --secondary: oklch(0.96 0.009 140);
+  --secondary-foreground: oklch(0.32 0.035 155);
+  --muted: oklch(0.96 0.009 140);
+  --muted-foreground: oklch(0.53 0.017 153);
+  --accent: oklch(0.94 0.022 148);
+  --accent-foreground: oklch(0.32 0.035 155);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.9 0.012 144);
+  --input: oklch(0.87 0.017 147);
+  --ring: oklch(0.58 0.055 153);
+  --cover-foreground: oklch(0.36 0.025 145);
+  --rose: oklch(0.61 0.074 15);
+  --shadow-editor: 0 3px 14px oklch(0.3 0.025 153 / 3%);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --cover-foreground: oklch(0.36 0.025 145);
+  --rose: oklch(0.75 0.074 15);
+  --shadow-editor: 0 3px 14px oklch(0.1 0.025 153 / 15%);
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    margin: 0;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.page-width {
+  width: min(1120px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.app-header {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-symbol {
+  width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 5px 5px;
+}
+.brand-symbol svg {
+  width: 22px;
+  height: 26px;
+}
+.sanctuary-cover {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  min-height: 330px;
+}
+.sanctuary-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+}
+.cover-copy {
+  width: max-content;
+  max-width: 100%;
+  color: var(--cover-foreground);
+}
+.preferences-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.language-control {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: var(--secondary);
+  border-radius: 6px;
+}
+.language-control button {
+  padding-inline: 15px;
+  height: 32px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.language-control .language-active {
+  background: var(--background);
+  color: var(--primary);
+  box-shadow: var(--shadow-editor);
+}
+.tradition-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 360px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.tradition-select select {
+  appearance: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--foreground);
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+}
+.tradition-select:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.preview-dot {
+  background: var(--rose);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.prayer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 52px;
+}
+.situation-button {
+  border-radius: 5px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 400;
+  height: 31px;
+  padding-inline: 10px;
+  box-shadow: none;
+  color: var(--muted-foreground);
+}
+.situation-button svg {
+  width: 13px;
+  height: 13px;
+}
+.situation-selected {
+  background: var(--accent);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.need-editor {
+  overflow: hidden;
+  border: 1px solid var(--input);
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: var(--shadow-editor);
+}
+.need-editor:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.need-textarea {
+  height: 165px;
+  min-height: 165px;
+  resize: vertical;
+  border: none;
+  border-radius: 0;
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.9;
+  box-shadow: none;
+}
+.need-textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.need-textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+.pray-button {
+  height: 46px;
+  padding-inline: 21px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+.sample-button {
+  font-size: 12px;
+}
+.reflection-column {
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 45px;
+}
+.reflection-intro {
+  text-align: center;
+  padding: 13px 0 32px;
+}
+.reflection-mark {
+  display: flex;
+  justify-content: center;
+  color: var(--rose);
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.reflection-divider {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: var(--rose);
+  margin: 26px auto 20px;
+}
+.scripture-section {
+  border-top: 1px solid var(--border);
+  padding-top: 25px;
+}
+.sample-prayer {
+  padding-bottom: 28px;
+}
+.animate-arrive {
+  animation: arrive 400ms ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+html[lang="ml"] .font-display {
+  font-family: var(--font-malayalam);
+  line-height: 1.65;
+}
+html[lang="ml"] #app-title,
+html[lang="ml"] .brand-lockup .font-display {
+  font-family: var(--font-display);
+  line-height: 1.12;
+}
+html[lang="ml"] .situation-button {
+  height: 36px;
+}
+@media (min-width: 1600px) {
+  .sanctuary-photo {
+    object-position: center 57%;
+  }
+}
+@media (max-width: 900px) {
+  .page-width {
+    width: calc(100% - 48px);
+  }
+  .prayer-layout {
+    gap: 30px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .reflection-column {
+    padding-left: 25px;
+  }
+  .preferences-row {
+    align-items: flex-start;
+  }
+  .preferences-row > div {
+    row-gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+  .app-header .page-width {
+    min-height: 74px;
+  }
+  .brand-lockup {
+    gap: 9px;
+  }
+  .brand-lockup .font-display {
+    font-size: 22px;
+  }
+  .brand-lockup .font-sans {
+    font-size: 8px;
+  }
+  .brand-symbol {
+    height: 38px;
+    width: 30px;
+  }
+  .help-button {
+    font-size: 11px;
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .sanctuary-cover {
+    min-height: 310px;
+  }
+  .sanctuary-photo {
+    object-position: 36% center;
+  }
+  .sanctuary-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklab, var(--background) 65%, transparent);
+  }
+  .cover-copy {
+    padding: 0;
+    width: 100%;
+  }
+  .cover-copy > p:last-child {
+    max-width: 320px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .preferences-row {
+    margin-bottom: 27px;
+    gap: 10px;
+  }
+  .preferences-row > div {
+    width: 100%;
+  }
+  .tradition-select {
+    width: 100%;
+    max-width: none;
+  }
+  .preview-label {
+    padding-top: 14px;
+    font-size: 10px;
+  }
+  .prayer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+  .reflection-column {
+    padding: 26px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .reflection-intro {
+    padding-block: 10px 30px;
+  }
+  .pray-button {
+    width: 100%;
+  }
+  .pray-button svg:last-child {
+    margin-left: auto;
+  }
+  .sample-button {
+    margin-inline: auto;
+  }
+  .need-textarea {
+    font-size: 16px;
+  }
+  html[lang="ml"] #need-heading {
+    font-size: 26px;
+  }
+}
+@media (max-width: 360px) {
+  .page-width {
+    width: calc(100% - 28px);
+  }
+  .help-button span {
+    display: none;
+  }
+  .brand-lockup .font-display {
+    font-size: 20px;
+  }
+  #app-title {
+    font-size: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

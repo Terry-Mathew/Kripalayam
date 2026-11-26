@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-26",
+  "normalization": "Layout whitespace normalized; editorial headings, notes and cross references omitted; wording unchanged.",
+  "web_en": {
+    "url": "https://ebible.org/Scriptures/eng-web_usfx.zip",
+    "sha256": "ecda8ab35c053b449e12fc8a083325eb98baf8cd1f64c3811d900018f1abf43a",
+    "license": "Public Domain",
+    "licenseUrl": "https://ebible.org/eng-web/copyright.htm"
+  },
+  "irv_ml": {
+    "url": "https://ebible.org/Scriptures/mal_usfx.zip",
+    "sha256": "eb4262d7850daff62b22c4ab8ae0513eff8365ee91e01b0f8871aaaa26fa88f3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://ebible.org/mal/copyright.htm"
+  }
+}

@@ -1,0 +1,1600 @@
+[
+  {
+    "id": "web_en_PSA_46_1_1",
+    "key": "PSA_46_1_1",
+    "translation": "web_en",
+    "category": "health",
+    "reference": "Psalms 46:1",
+    "book": "PSA",
+    "chapter": 46,
+    "verseStart": 1,
+    "verseEnd": 1,
+    "text": "God is our refuge and strength, a very present help in trouble.",
+    "verses": [
+      {
+        "number": 1,
+        "text": "God is our refuge and strength, a very present help in trouble."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA46.htm",
+    "sha256": "c718e973dd14783c1687bc7377dab423bc7ccf94d8d19535d9c90591ff11cde0",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_ISA_40_29_29",
+    "key": "ISA_40_29_29",
+    "translation": "web_en",
+    "category": "health",
+    "reference": "Isaiah 40:29",
+    "book": "ISA",
+    "chapter": 40,
+    "verseStart": 29,
+    "verseEnd": 29,
+    "text": "He gives power to the weak. He increases the strength of him who has no might.",
+    "verses": [
+      {
+        "number": 29,
+        "text": "He gives power to the weak. He increases the strength of him who has no might."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/ISA40.htm",
+    "sha256": "fa9525e30dce97770b337eb471cb2ab6d3e1cd4f2e99cfce9324c0b191f6cabc",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_2CO_12_9_9",
+    "key": "2CO_12_9_9",
+    "translation": "web_en",
+    "category": "health",
+    "reference": "2 Corinthians 12:9",
+    "book": "2CO",
+    "chapter": 12,
+    "verseStart": 9,
+    "verseEnd": 9,
+    "text": "He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me.",
+    "verses": [
+      {
+        "number": 9,
+        "text": "He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/2CO12.htm",
+    "sha256": "c209b1ff7aabc223b66a8b160ded57453905df34c03d9c000a6a765311bc0c8c",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_ROM_8_26_26",
+    "key": "ROM_8_26_26",
+    "translation": "web_en",
+    "category": "health",
+    "reference": "Romans 8:26",
+    "book": "ROM",
+    "chapter": 8,
+    "verseStart": 26,
+    "verseEnd": 26,
+    "text": "In the same way, the Spirit also helps our weaknesses, for we don’t know how to pray as we ought. But the Spirit himself makes intercession for us with groanings which can’t be uttered.",
+    "verses": [
+      {
+        "number": 26,
+        "text": "In the same way, the Spirit also helps our weaknesses, for we don’t know how to pray as we ought. But the Spirit himself makes intercession for us with groanings which can’t be uttered."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/ROM08.htm",
+    "sha256": "906d4f60abe55d0e973b48fb6d42744c19a32758015b48aab4b82f0a13d2664e",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_23_4_4",
+    "key": "PSA_23_4_4",
+    "translation": "web_en",
+    "category": "health",
+    "reference": "Psalms 23:4",
+    "book": "PSA",
+    "chapter": 23,
+    "verseStart": 4,
+    "verseEnd": 4,
+    "text": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA23.htm",
+    "sha256": "9a816470c05dd33009101a71514e68079e208183d8e6f154b1a8190ed2417bd4",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_34_18_18",
+    "key": "PSA_34_18_18",
+    "translation": "web_en",
+    "category": "grief",
+    "reference": "Psalms 34:18",
+    "book": "PSA",
+    "chapter": 34,
+    "verseStart": 18,
+    "verseEnd": 18,
+    "text": "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit.",
+    "verses": [
+      {
+        "number": 18,
+        "text": "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA34.htm",
+    "sha256": "90de249bb42fe65090a1b552003bc552fc378556dba75f4c5be6a914a450d4bc",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_MAT_5_4_4",
+    "key": "MAT_5_4_4",
+    "translation": "web_en",
+    "category": "grief",
+    "reference": "Matthew 5:4",
+    "book": "MAT",
+    "chapter": 5,
+    "verseStart": 4,
+    "verseEnd": 4,
+    "text": "Blessed are those who mourn, for they shall be comforted.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "Blessed are those who mourn, for they shall be comforted."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/MAT05.htm",
+    "sha256": "3b9218930d4aa632e3b97a11dc34e92dff505fdc223e34cd56cee14246af8990",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_REV_21_4_4",
+    "key": "REV_21_4_4",
+    "translation": "web_en",
+    "category": "grief",
+    "reference": "Revelation 21:4",
+    "book": "REV",
+    "chapter": 21,
+    "verseStart": 4,
+    "verseEnd": 4,
+    "text": "He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away.”",
+    "verses": [
+      {
+        "number": 4,
+        "text": "He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away.”"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/REV21.htm",
+    "sha256": "4d7130017b56d711d24b1db10f42bbcd18b7ea6c40d00a67e5e0774218fc3756",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_147_3_3",
+    "key": "PSA_147_3_3",
+    "translation": "web_en",
+    "category": "grief",
+    "reference": "Psalms 147:3",
+    "book": "PSA",
+    "chapter": 147,
+    "verseStart": 3,
+    "verseEnd": 3,
+    "text": "He heals the broken in heart, and binds up their wounds.",
+    "verses": [
+      {
+        "number": 3,
+        "text": "He heals the broken in heart, and binds up their wounds."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA147.htm",
+    "sha256": "5a5040bcb08e06ec5f49d5fba744ff5bb7964922546263f498b3ed21a3b71592",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_2CO_1_3_4",
+    "key": "2CO_1_3_4",
+    "translation": "web_en",
+    "category": "grief",
+    "reference": "2 Corinthians 1:3–4",
+    "book": "2CO",
+    "chapter": 1,
+    "verseStart": 3,
+    "verseEnd": 4,
+    "text": "Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort, who comforts us in all our affliction, that we may be able to comfort those who are in any affliction, through the comfort with which we ourselves are comforted by God.",
+    "verses": [
+      {
+        "number": 3,
+        "text": "Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort,"
+      },
+      {
+        "number": 4,
+        "text": "who comforts us in all our affliction, that we may be able to comfort those who are in any affliction, through the comfort with which we ourselves are comforted by God."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/2CO01.htm",
+    "sha256": "02b6468343e0b0eabfd5ddc3ddf69326e0ca43202cf0785480075baf0a0fa4cf",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PHP_4_6_7",
+    "key": "PHP_4_6_7",
+    "translation": "web_en",
+    "category": "peace",
+    "reference": "Philippians 4:6–7",
+    "book": "PHP",
+    "chapter": 4,
+    "verseStart": 6,
+    "verseEnd": 7,
+    "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
+    "verses": [
+      {
+        "number": 6,
+        "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+      },
+      {
+        "number": 7,
+        "text": "And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PHP04.htm",
+    "sha256": "115a2e3b23c98432283aeaff9c7698d1e7ffd888d89d1b701a4d553736875985",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_JHN_14_27_27",
+    "key": "JHN_14_27_27",
+    "translation": "web_en",
+    "category": "peace",
+    "reference": "John 14:27",
+    "book": "JHN",
+    "chapter": 14,
+    "verseStart": 27,
+    "verseEnd": 27,
+    "text": "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.",
+    "verses": [
+      {
+        "number": 27,
+        "text": "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/JHN14.htm",
+    "sha256": "978daffd1e7d42fda134ba51b1d60f7159799dfac19143474904dcc986f12228",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_MAT_11_28_30",
+    "key": "MAT_11_28_30",
+    "translation": "web_en",
+    "category": "peace",
+    "reference": "Matthew 11:28–30",
+    "book": "MAT",
+    "chapter": 11,
+    "verseStart": 28,
+    "verseEnd": 30,
+    "text": "“Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.”",
+    "verses": [
+      {
+        "number": 28,
+        "text": "“Come to me, all you who labor and are heavily burdened, and I will give you rest."
+      },
+      {
+        "number": 29,
+        "text": "Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls."
+      },
+      {
+        "number": 30,
+        "text": "For my yoke is easy, and my burden is light.”"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/MAT11.htm",
+    "sha256": "cfd4fd6b8d471a750ebbe0c011e0ffaf9be0ad25320d3beb2bd9fc3f15450829",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_ISA_26_3_3",
+    "key": "ISA_26_3_3",
+    "translation": "web_en",
+    "category": "peace",
+    "reference": "Isaiah 26:3",
+    "book": "ISA",
+    "chapter": 26,
+    "verseStart": 3,
+    "verseEnd": 3,
+    "text": "You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you.",
+    "verses": [
+      {
+        "number": 3,
+        "text": "You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/ISA26.htm",
+    "sha256": "fd1cecd5867bbd2c39fba453ef2e992826802053ff1992c55e31f14a6d4e8f1c",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_4_8_8",
+    "key": "PSA_4_8_8",
+    "translation": "web_en",
+    "category": "peace",
+    "reference": "Psalms 4:8",
+    "book": "PSA",
+    "chapter": 4,
+    "verseStart": 8,
+    "verseEnd": 8,
+    "text": "In peace I will both lay myself down and sleep, for you alone, Yahweh, make me live in safety.",
+    "verses": [
+      {
+        "number": 8,
+        "text": "In peace I will both lay myself down and sleep, for you alone, Yahweh, make me live in safety."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA04.htm",
+    "sha256": "e90eb4468a6720e3098c2ef9531db989f172c7e55b02563e17a986a3a1ab9573",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_1CO_13_4_7",
+    "key": "1CO_13_4_7",
+    "translation": "web_en",
+    "category": "family",
+    "reference": "1 Corinthians 13:4–7",
+    "book": "1CO",
+    "chapter": 13,
+    "verseStart": 4,
+    "verseEnd": 7,
+    "text": "Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud, doesn’t behave itself inappropriately, doesn’t seek its own way, is not provoked, takes no account of evil; doesn’t rejoice in unrighteousness, but rejoices with the truth; bears all things, believes all things, hopes all things, and endures all things.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud,"
+      },
+      {
+        "number": 5,
+        "text": "doesn’t behave itself inappropriately, doesn’t seek its own way, is not provoked, takes no account of evil;"
+      },
+      {
+        "number": 6,
+        "text": "doesn’t rejoice in unrighteousness, but rejoices with the truth;"
+      },
+      {
+        "number": 7,
+        "text": "bears all things, believes all things, hopes all things, and endures all things."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/1CO13.htm",
+    "sha256": "cefece999454fbc72d21e722f9249e67e39a875f95296202dc021a4e3f0f3063",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_COL_3_12_14",
+    "key": "COL_3_12_14",
+    "translation": "web_en",
+    "category": "family",
+    "reference": "Colossians 3:12–14",
+    "book": "COL",
+    "chapter": 3,
+    "verseStart": 12,
+    "verseEnd": 14,
+    "text": "Put on therefore, as God’s chosen ones, holy and beloved, a heart of compassion, kindness, lowliness, humility, and perseverance; bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do. Above all these things, walk in love, which is the bond of perfection.",
+    "verses": [
+      {
+        "number": 12,
+        "text": "Put on therefore, as God’s chosen ones, holy and beloved, a heart of compassion, kindness, lowliness, humility, and perseverance;"
+      },
+      {
+        "number": 13,
+        "text": "bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do."
+      },
+      {
+        "number": 14,
+        "text": "Above all these things, walk in love, which is the bond of perfection."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/COL03.htm",
+    "sha256": "a2ed8bb11ac5612889d7a0c41941c7d96df9d1d937010a654169bbbed67a2cac",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_EPH_4_32_32",
+    "key": "EPH_4_32_32",
+    "translation": "web_en",
+    "category": "family",
+    "reference": "Ephesians 4:32",
+    "book": "EPH",
+    "chapter": 4,
+    "verseStart": 32,
+    "verseEnd": 32,
+    "text": "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.",
+    "verses": [
+      {
+        "number": 32,
+        "text": "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/EPH04.htm",
+    "sha256": "248a74c2c71046fa6cc89ddeb6df1bb97c3fcef00486648c3b0da0d6ae3cf210",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_ROM_12_10_10",
+    "key": "ROM_12_10_10",
+    "translation": "web_en",
+    "category": "family",
+    "reference": "Romans 12:10",
+    "book": "ROM",
+    "chapter": 12,
+    "verseStart": 10,
+    "verseEnd": 10,
+    "text": "In love of the brothers be tenderly affectionate to one another; in honor prefer one another,",
+    "verses": [
+      {
+        "number": 10,
+        "text": "In love of the brothers be tenderly affectionate to one another; in honor prefer one another,"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/ROM12.htm",
+    "sha256": "c7cd09f2c287b1dcd37c54d3cb382ed3c61de074dc4a59ba8f2887bc0594e11f",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_133_1_1",
+    "key": "PSA_133_1_1",
+    "translation": "web_en",
+    "category": "family",
+    "reference": "Psalms 133:1",
+    "book": "PSA",
+    "chapter": 133,
+    "verseStart": 1,
+    "verseEnd": 1,
+    "text": "See how good and how pleasant it is for brothers to live together in unity!",
+    "verses": [
+      {
+        "number": 1,
+        "text": "See how good and how pleasant it is for brothers to live together in unity!"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA133.htm",
+    "sha256": "0f4946de5b4be46a2808d2a6bb6e0cdfbe3e58317a7923ac6e2d62a130a429f6",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_COL_3_23_24",
+    "key": "COL_3_23_24",
+    "translation": "web_en",
+    "category": "work",
+    "reference": "Colossians 3:23–24",
+    "book": "COL",
+    "chapter": 3,
+    "verseStart": 23,
+    "verseEnd": 24,
+    "text": "And whatever you do, work heartily, as for the Lord and not for men, knowing that from the Lord you will receive the reward of the inheritance; for you serve the Lord Christ.",
+    "verses": [
+      {
+        "number": 23,
+        "text": "And whatever you do, work heartily, as for the Lord and not for men,"
+      },
+      {
+        "number": 24,
+        "text": "knowing that from the Lord you will receive the reward of the inheritance; for you serve the Lord Christ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/COL03.htm",
+    "sha256": "df2882bcdc20f80865ebadf1b8a6bf600702d6d9282abc0b14a9ecc12e82aa61",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_90_17_17",
+    "key": "PSA_90_17_17",
+    "translation": "web_en",
+    "category": "work",
+    "reference": "Psalms 90:17",
+    "book": "PSA",
+    "chapter": 90,
+    "verseStart": 17,
+    "verseEnd": 17,
+    "text": "Let the favor of the Lord our God be on us. Establish the work of our hands for us. Yes, establish the work of our hands.",
+    "verses": [
+      {
+        "number": 17,
+        "text": "Let the favor of the Lord our God be on us. Establish the work of our hands for us. Yes, establish the work of our hands."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA90.htm",
+    "sha256": "76b6127f250da3a0740952f0e7eb503e7b21a4c79c631f9077f3efabce0b5b1a",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_GAL_6_9_9",
+    "key": "GAL_6_9_9",
+    "translation": "web_en",
+    "category": "work",
+    "reference": "Galatians 6:9",
+    "book": "GAL",
+    "chapter": 6,
+    "verseStart": 9,
+    "verseEnd": 9,
+    "text": "Let’s not be weary in doing good, for we will reap in due season if we don’t give up.",
+    "verses": [
+      {
+        "number": 9,
+        "text": "Let’s not be weary in doing good, for we will reap in due season if we don’t give up."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/GAL06.htm",
+    "sha256": "1f6aad7ebb2b9408485c27ecb3b11ab83adf0dc37dba169cea3fe6abfacf9fec",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_MAT_6_34_34",
+    "key": "MAT_6_34_34",
+    "translation": "web_en",
+    "category": "work",
+    "reference": "Matthew 6:34",
+    "book": "MAT",
+    "chapter": 6,
+    "verseStart": 34,
+    "verseEnd": 34,
+    "text": "Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.",
+    "verses": [
+      {
+        "number": 34,
+        "text": "Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/MAT06.htm",
+    "sha256": "bc31be84e3eec5e06e68a280d01c85524bf6bc50cd8e09e0082d741730e8d594",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_1CO_15_58_58",
+    "key": "1CO_15_58_58",
+    "translation": "web_en",
+    "category": "work",
+    "reference": "1 Corinthians 15:58",
+    "book": "1CO",
+    "chapter": 15,
+    "verseStart": 58,
+    "verseEnd": 58,
+    "text": "Therefore, my beloved brothers, be steadfast, immovable, always abounding in the Lord’s work, because you know that your labor is not in vain in the Lord.",
+    "verses": [
+      {
+        "number": 58,
+        "text": "Therefore, my beloved brothers, be steadfast, immovable, always abounding in the Lord’s work, because you know that your labor is not in vain in the Lord."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/1CO15.htm",
+    "sha256": "f6917aea858e3bfdda98ebfffeb726b1f444a316db8664c1e50456a532145623",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PRO_3_5_6",
+    "key": "PRO_3_5_6",
+    "translation": "web_en",
+    "category": "guidance",
+    "reference": "Proverbs 3:5–6",
+    "book": "PRO",
+    "chapter": 3,
+    "verseStart": 5,
+    "verseEnd": 6,
+    "text": "Trust in Yahweh with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.",
+    "verses": [
+      {
+        "number": 5,
+        "text": "Trust in Yahweh with all your heart, and don’t lean on your own understanding."
+      },
+      {
+        "number": 6,
+        "text": "In all your ways acknowledge him, and he will make your paths straight."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PRO03.htm",
+    "sha256": "7b402ae34446b61e26f02967724dc1ad3f6db2ae7af1385cc4196954675c6ff2",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_119_105_105",
+    "key": "PSA_119_105_105",
+    "translation": "web_en",
+    "category": "guidance",
+    "reference": "Psalms 119:105",
+    "book": "PSA",
+    "chapter": 119,
+    "verseStart": 105,
+    "verseEnd": 105,
+    "text": "Your word is a lamp to my feet, and a light for my path.",
+    "verses": [
+      {
+        "number": 105,
+        "text": "Your word is a lamp to my feet, and a light for my path."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA119.htm",
+    "sha256": "6bef518237c67747c2807509e2b6e95a39e1d188fc4cadc5eac9eecb5f161a20",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_JAS_1_5_5",
+    "key": "JAS_1_5_5",
+    "translation": "web_en",
+    "category": "guidance",
+    "reference": "James 1:5",
+    "book": "JAS",
+    "chapter": 1,
+    "verseStart": 5,
+    "verseEnd": 5,
+    "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.",
+    "verses": [
+      {
+        "number": 5,
+        "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/JAS01.htm",
+    "sha256": "7e0829f51cdb0aee5785c003554affa2a3c57daa1c7b08935f100a3b53c85649",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_32_8_8",
+    "key": "PSA_32_8_8",
+    "translation": "web_en",
+    "category": "guidance",
+    "reference": "Psalms 32:8",
+    "book": "PSA",
+    "chapter": 32,
+    "verseStart": 8,
+    "verseEnd": 8,
+    "text": "I will instruct you and teach you in the way which you shall go. I will counsel you with my eye on you.",
+    "verses": [
+      {
+        "number": 8,
+        "text": "I will instruct you and teach you in the way which you shall go. I will counsel you with my eye on you."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA32.htm",
+    "sha256": "d411c5b0d644ccf7936988a18f1d1a2fe5dacab0aa4fd608b7a075a2f129f62b",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_ISA_30_21_21",
+    "key": "ISA_30_21_21",
+    "translation": "web_en",
+    "category": "guidance",
+    "reference": "Isaiah 30:21",
+    "book": "ISA",
+    "chapter": 30,
+    "verseStart": 21,
+    "verseEnd": 21,
+    "text": "and when you turn to the right hand, and when you turn to the left, your ears will hear a voice behind you, saying, “This is the way. Walk in it.”",
+    "verses": [
+      {
+        "number": 21,
+        "text": "and when you turn to the right hand, and when you turn to the left, your ears will hear a voice behind you, saying, “This is the way. Walk in it.”"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/ISA30.htm",
+    "sha256": "dd1d5f93d85db8f1591d5ece2e9ddde22025143c1e1433f08397e14c377913e4",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_107_1_1",
+    "key": "PSA_107_1_1",
+    "translation": "web_en",
+    "category": "thanks",
+    "reference": "Psalms 107:1",
+    "book": "PSA",
+    "chapter": 107,
+    "verseStart": 1,
+    "verseEnd": 1,
+    "text": "Give thanks to Yahweh, for he is good, for his loving kindness endures forever.",
+    "verses": [
+      {
+        "number": 1,
+        "text": "Give thanks to Yahweh, for he is good, for his loving kindness endures forever."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA107.htm",
+    "sha256": "a2a7b556772bd71e7517eda6fd7824298dc1d605baa5a1c60e8fb55741e807ff",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_1TH_5_16_18",
+    "key": "1TH_5_16_18",
+    "translation": "web_en",
+    "category": "thanks",
+    "reference": "1 Thessalonians 5:16–18",
+    "book": "1TH",
+    "chapter": 5,
+    "verseStart": 16,
+    "verseEnd": 18,
+    "text": "Always rejoice. Pray without ceasing. In everything give thanks, for this is the will of God in Christ Jesus toward you.",
+    "verses": [
+      {
+        "number": 16,
+        "text": "Always rejoice."
+      },
+      {
+        "number": 17,
+        "text": "Pray without ceasing."
+      },
+      {
+        "number": 18,
+        "text": "In everything give thanks, for this is the will of God in Christ Jesus toward you."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/1TH05.htm",
+    "sha256": "e04e4e1f021f6bac249a61350d9d2418dd89ab103caa8603ca60ae8312d22633",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_PSA_100_4_5",
+    "key": "PSA_100_4_5",
+    "translation": "web_en",
+    "category": "thanks",
+    "reference": "Psalms 100:4–5",
+    "book": "PSA",
+    "chapter": 100,
+    "verseStart": 4,
+    "verseEnd": 5,
+    "text": "Enter into his gates with thanksgiving, and into his courts with praise. Give thanks to him, and bless his name. For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "Enter into his gates with thanksgiving, and into his courts with praise. Give thanks to him, and bless his name."
+      },
+      {
+        "number": 5,
+        "text": "For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/PSA100.htm",
+    "sha256": "75e221f9811f13a715dba135a55dcc09ad3a1ed8ce6d5f03e53c73346cd5b3ea",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_COL_3_15_17",
+    "key": "COL_3_15_17",
+    "translation": "web_en",
+    "category": "thanks",
+    "reference": "Colossians 3:15–17",
+    "book": "COL",
+    "chapter": 3,
+    "verseStart": 15,
+    "verseEnd": 17,
+    "text": "And let the peace of God rule in your hearts, to which also you were called in one body, and be thankful. Let the word of Christ dwell in you richly; in all wisdom teaching and admonishing one another with psalms, hymns, and spiritual songs, singing with grace in your heart to the Lord. Whatever you do, in word or in deed, do all in the name of the Lord Jesus, giving thanks to God the Father through him.",
+    "verses": [
+      {
+        "number": 15,
+        "text": "And let the peace of God rule in your hearts, to which also you were called in one body, and be thankful."
+      },
+      {
+        "number": 16,
+        "text": "Let the word of Christ dwell in you richly; in all wisdom teaching and admonishing one another with psalms, hymns, and spiritual songs, singing with grace in your heart to the Lord."
+      },
+      {
+        "number": 17,
+        "text": "Whatever you do, in word or in deed, do all in the name of the Lord Jesus, giving thanks to God the Father through him."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/COL03.htm",
+    "sha256": "577abc304816453fc6c82f63810c9a6a0a479dd2700481aa603512c374643681",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "web_en_JAS_1_17_17",
+    "key": "JAS_1_17_17",
+    "translation": "web_en",
+    "category": "thanks",
+    "reference": "James 1:17",
+    "book": "JAS",
+    "chapter": 1,
+    "verseStart": 17,
+    "verseEnd": 17,
+    "text": "Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom can be no variation nor turning shadow.",
+    "verses": [
+      {
+        "number": 17,
+        "text": "Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom can be no variation nor turning shadow."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/eng-web/JAS01.htm",
+    "sha256": "5aa6b8c636b55804d51b9c65784c1e73461f01990ad2b62013a14172c36c79ef",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_46_1_1",
+    "key": "PSA_46_1_1",
+    "translation": "irv_ml",
+    "category": "health",
+    "reference": "സങ്കീർത്തനങ്ങൾ 46:1",
+    "book": "PSA",
+    "chapter": 46,
+    "verseStart": 1,
+    "verseEnd": 1,
+    "text": "ദൈവം നമ്മുടെ സങ്കേതവും ബലവും ആകുന്നു; കഷ്ടസമയത്ത് അവിടുന്ന് ഏറ്റവും അടുത്ത സഹായമായിരിക്കുന്നു.",
+    "verses": [
+      {
+        "number": 1,
+        "text": "ദൈവം നമ്മുടെ സങ്കേതവും ബലവും ആകുന്നു; കഷ്ടസമയത്ത് അവിടുന്ന് ഏറ്റവും അടുത്ത സഹായമായിരിക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA46.htm",
+    "sha256": "d893e148c083a7256fb55708da588ae0e08670e20e3bd32852dbaf6607d05e01",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_ISA_40_29_29",
+    "key": "ISA_40_29_29",
+    "translation": "irv_ml",
+    "category": "health",
+    "reference": "യെശയ്യാവ് 40:29",
+    "book": "ISA",
+    "chapter": 40,
+    "verseStart": 29,
+    "verseEnd": 29,
+    "text": "അവൻ ക്ഷീണിച്ചിരിക്കുന്നവനു ശക്തി നല്കുന്നു; ബലമില്ലാത്തവനു ബലം വർദ്ധിപ്പിക്കുന്നു.",
+    "verses": [
+      {
+        "number": 29,
+        "text": "അവൻ ക്ഷീണിച്ചിരിക്കുന്നവനു ശക്തി നല്കുന്നു; ബലമില്ലാത്തവനു ബലം വർദ്ധിപ്പിക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/ISA40.htm",
+    "sha256": "d989d765f4e538b84406e0ef87739fb2eb6fe66ad9867679c45fe0047ffabfd6",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_2CO_12_9_9",
+    "key": "2CO_12_9_9",
+    "translation": "irv_ml",
+    "category": "health",
+    "reference": "2 കൊരിന്ത്യർ 12:9",
+    "book": "2CO",
+    "chapter": 12,
+    "verseStart": 9,
+    "verseEnd": 9,
+    "text": "അവൻ എന്നോട്: എന്‍റെ കൃപ നിനക്കു മതി; എന്‍റെ ശക്തി ബലഹീനതയിൽ തികഞ്ഞുവരുന്നുവല്ലോ എന്നു പറഞ്ഞു. ആകയാൽ ക്രിസ്തുവിന്‍റെ ശക്തി എന്‍റെ മേൽ ആവസിക്കേണ്ടതിന് ഞാൻ അതിസന്തോഷത്തോടെ എന്‍റെ ബലഹീനതകളിൽ പ്രശംസിക്കും.",
+    "verses": [
+      {
+        "number": 9,
+        "text": "അവൻ എന്നോട്: എന്‍റെ കൃപ നിനക്കു മതി; എന്‍റെ ശക്തി ബലഹീനതയിൽ തികഞ്ഞുവരുന്നുവല്ലോ എന്നു പറഞ്ഞു. ആകയാൽ ക്രിസ്തുവിന്‍റെ ശക്തി എന്‍റെ മേൽ ആവസിക്കേണ്ടതിന് ഞാൻ അതിസന്തോഷത്തോടെ എന്‍റെ ബലഹീനതകളിൽ പ്രശംസിക്കും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/2CO12.htm",
+    "sha256": "630a6a3e09729bcc32ad52bdd9909e39eb51799a7ceb91c96db65e9f2dcebeb6",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_ROM_8_26_26",
+    "key": "ROM_8_26_26",
+    "translation": "irv_ml",
+    "category": "health",
+    "reference": "റോമർ 8:26",
+    "book": "ROM",
+    "chapter": 8,
+    "verseStart": 26,
+    "verseEnd": 26,
+    "text": "അതുപോലെ തന്നെ ആത്മാവ് നമ്മുടെ ബലഹീനതയിൽ സഹായിക്കുന്നു. വേണ്ടുംപോലെ പ്രാർത്ഥിക്കേണ്ടത് എങ്ങനെയെന്ന് നാം അറിയുന്നില്ലല്ലോ. ആത്മാവ് തന്നെ ഉച്ചരിച്ചു കൂടാത്ത ഞരക്കങ്ങളാൽ നമുക്കുവേണ്ടി പക്ഷവാദം ചെയ്യുന്നു.",
+    "verses": [
+      {
+        "number": 26,
+        "text": "അതുപോലെ തന്നെ ആത്മാവ് നമ്മുടെ ബലഹീനതയിൽ സഹായിക്കുന്നു. വേണ്ടുംപോലെ പ്രാർത്ഥിക്കേണ്ടത് എങ്ങനെയെന്ന് നാം അറിയുന്നില്ലല്ലോ. ആത്മാവ് തന്നെ ഉച്ചരിച്ചു കൂടാത്ത ഞരക്കങ്ങളാൽ നമുക്കുവേണ്ടി പക്ഷവാദം ചെയ്യുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/ROM08.htm",
+    "sha256": "4a3a1e2eb3379790a515a289d9391f5d5e2f9fa47d645caa8d2e32d1af74e374",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_23_4_4",
+    "key": "PSA_23_4_4",
+    "translation": "irv_ml",
+    "category": "health",
+    "reference": "സങ്കീർത്തനങ്ങൾ 23:4",
+    "book": "PSA",
+    "chapter": 23,
+    "verseStart": 4,
+    "verseEnd": 4,
+    "text": "മരണനിഴലിൻ താഴ്വരയിൽ കൂടിനടന്നാലും ഞാൻ ഒരു അനർത്ഥവും ഭയപ്പെടുകയില്ല; അങ്ങ് എന്നോടുകൂടി ഇരിക്കുന്നുവല്ലോ; അങ്ങേയുടെ വടിയും കോലും എന്നെ ആശ്വസിപ്പിക്കുന്നു.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "മരണനിഴലിൻ താഴ്വരയിൽ കൂടിനടന്നാലും ഞാൻ ഒരു അനർത്ഥവും ഭയപ്പെടുകയില്ല; അങ്ങ് എന്നോടുകൂടി ഇരിക്കുന്നുവല്ലോ; അങ്ങേയുടെ വടിയും കോലും എന്നെ ആശ്വസിപ്പിക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA23.htm",
+    "sha256": "a784756552303f128684e54fc62976e6d5c3ed4f6d218b63dc1b68c38eb9a7cf",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_34_18_18",
+    "key": "PSA_34_18_18",
+    "translation": "irv_ml",
+    "category": "grief",
+    "reference": "സങ്കീർത്തനങ്ങൾ 34:18",
+    "book": "PSA",
+    "chapter": 34,
+    "verseStart": 18,
+    "verseEnd": 18,
+    "text": "ഹൃദയം നുറുങ്ങിയവർക്ക് യഹോവ സമീപസ്ഥൻ; മനസ്സു തകർന്നവരെ അവിടുന്ന് രക്ഷിക്കുന്നു.",
+    "verses": [
+      {
+        "number": 18,
+        "text": "ഹൃദയം നുറുങ്ങിയവർക്ക് യഹോവ സമീപസ്ഥൻ; മനസ്സു തകർന്നവരെ അവിടുന്ന് രക്ഷിക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA34.htm",
+    "sha256": "d367762fefc016813594b389cfc6f4f53baa98ac4d38fd6a8b9d458153f38a93",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_MAT_5_4_4",
+    "key": "MAT_5_4_4",
+    "translation": "irv_ml",
+    "category": "grief",
+    "reference": "മത്തായി 5:4",
+    "book": "MAT",
+    "chapter": 5,
+    "verseStart": 4,
+    "verseEnd": 4,
+    "text": "ദുഃഖിക്കുന്നവർ ഭാഗ്യവാന്മാർ; അവർക്ക് ആശ്വാസം ലഭിക്കും.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "ദുഃഖിക്കുന്നവർ ഭാഗ്യവാന്മാർ; അവർക്ക് ആശ്വാസം ലഭിക്കും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/MAT05.htm",
+    "sha256": "cabba7c7fe079641a931311c6b6e3211f62b2504cc45bb82a3c54a997a9ff46c",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_REV_21_4_4",
+    "key": "REV_21_4_4",
+    "translation": "irv_ml",
+    "category": "grief",
+    "reference": "വെളിപ്പാട് 21:4",
+    "book": "REV",
+    "chapter": 21,
+    "verseStart": 4,
+    "verseEnd": 4,
+    "text": "അവൻ അവരുടെ കണ്ണിൽ നിന്നു കണ്ണുനീർ എല്ലാം തുടച്ചുകളയും. ഇനി മേൽ മരണമോ ദുഃഖമോ കരച്ചിലോ വേദനയോ ഉണ്ടാവുകയില്ല; മുമ്പിലുണ്ടായിരുന്നത് കഴിഞ്ഞുപോയി.“",
+    "verses": [
+      {
+        "number": 4,
+        "text": "അവൻ അവരുടെ കണ്ണിൽ നിന്നു കണ്ണുനീർ എല്ലാം തുടച്ചുകളയും. ഇനി മേൽ മരണമോ ദുഃഖമോ കരച്ചിലോ വേദനയോ ഉണ്ടാവുകയില്ല; മുമ്പിലുണ്ടായിരുന്നത് കഴിഞ്ഞുപോയി.“"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/REV21.htm",
+    "sha256": "769e512f7211a4b3f29ab9afed62af09db86417547c3901de7e16bf6c7926a3e",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_147_3_3",
+    "key": "PSA_147_3_3",
+    "translation": "irv_ml",
+    "category": "grief",
+    "reference": "സങ്കീർത്തനങ്ങൾ 147:3",
+    "book": "PSA",
+    "chapter": 147,
+    "verseStart": 3,
+    "verseEnd": 3,
+    "text": "മനം തകർന്നവരെ കർത്താവ് സൗഖ്യമാക്കുകയും അവരുടെ മുറിവുകൾ കെട്ടുകയും ചെയ്യുന്നു.",
+    "verses": [
+      {
+        "number": 3,
+        "text": "മനം തകർന്നവരെ കർത്താവ് സൗഖ്യമാക്കുകയും അവരുടെ മുറിവുകൾ കെട്ടുകയും ചെയ്യുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA147.htm",
+    "sha256": "7eed733684285eb3402ff816e51147114b188112a8ece4349ab7eb881495e257",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_2CO_1_3_4",
+    "key": "2CO_1_3_4",
+    "translation": "irv_ml",
+    "category": "grief",
+    "reference": "2 കൊരിന്ത്യർ 1:3–4",
+    "book": "2CO",
+    "chapter": 1,
+    "verseStart": 3,
+    "verseEnd": 4,
+    "text": "കരുണ നിറഞ്ഞ പിതാവും സർവ്വ ആശ്വാസത്തിൻ്റെ ദൈവവുമായ നമ്മുടെ കർത്താവായ യേശുക്രിസ്തുവിന്‍റെ പിതാവായ ദൈവം വാഴ്ത്തപ്പെടുമാറാകട്ടെ. ദൈവം നമ്മെ ആശ്വസിപ്പിച്ചിരിക്കുന്ന ആശ്വാസത്താൽ ഏതെങ്കിലും കഷ്ടങ്ങളിലായിരിക്കുന്നവരെ ആശ്വസിപ്പിക്കുവാൻ കഴിവുള്ളവരായിത്തീരത്തക്കവണ്ണം നമ്മുടെ കഷ്ടങ്ങളിൽ ഒക്കെയും അവൻ നമ്മെ ആശ്വസിപ്പിച്ചിരിക്കുന്നു.",
+    "verses": [
+      {
+        "number": 3,
+        "text": "കരുണ നിറഞ്ഞ പിതാവും സർവ്വ ആശ്വാസത്തിൻ്റെ ദൈവവുമായ നമ്മുടെ കർത്താവായ യേശുക്രിസ്തുവിന്‍റെ പിതാവായ ദൈവം വാഴ്ത്തപ്പെടുമാറാകട്ടെ."
+      },
+      {
+        "number": 4,
+        "text": "ദൈവം നമ്മെ ആശ്വസിപ്പിച്ചിരിക്കുന്ന ആശ്വാസത്താൽ ഏതെങ്കിലും കഷ്ടങ്ങളിലായിരിക്കുന്നവരെ ആശ്വസിപ്പിക്കുവാൻ കഴിവുള്ളവരായിത്തീരത്തക്കവണ്ണം നമ്മുടെ കഷ്ടങ്ങളിൽ ഒക്കെയും അവൻ നമ്മെ ആശ്വസിപ്പിച്ചിരിക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/2CO01.htm",
+    "sha256": "65f6c6b7d14cf3292c3de1b597344332b0b6893a3191bbb4d23993e4b688de67",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PHP_4_6_7",
+    "key": "PHP_4_6_7",
+    "translation": "irv_ml",
+    "category": "peace",
+    "reference": "ഫിലിപ്പ്യര്‍ 4:6–7",
+    "book": "PHP",
+    "chapter": 4,
+    "verseStart": 6,
+    "verseEnd": 7,
+    "text": "ഒന്നിനേക്കുറിച്ചും വിചാരപ്പെടരുത്; പ്രത്യുത, എല്ലാറ്റിലും പ്രാർത്ഥനയാലും യാചനയാലും നിങ്ങളുടെ അപേക്ഷകൾ സ്തോത്രത്തോടുകൂടെ ദൈവത്തോട് അറിയിക്കട്ടെ. എന്നാൽ സകല ബുദ്ധിയെയും കവിയുന്ന ദൈവസമാധാനം നിങ്ങളുടെ ഹൃദയങ്ങളെയും നിനവുകളെയും ക്രിസ്തുയേശുവിങ്കൽ കാക്കും.",
+    "verses": [
+      {
+        "number": 6,
+        "text": "ഒന്നിനേക്കുറിച്ചും വിചാരപ്പെടരുത്; പ്രത്യുത, എല്ലാറ്റിലും പ്രാർത്ഥനയാലും യാചനയാലും നിങ്ങളുടെ അപേക്ഷകൾ സ്തോത്രത്തോടുകൂടെ ദൈവത്തോട് അറിയിക്കട്ടെ."
+      },
+      {
+        "number": 7,
+        "text": "എന്നാൽ സകല ബുദ്ധിയെയും കവിയുന്ന ദൈവസമാധാനം നിങ്ങളുടെ ഹൃദയങ്ങളെയും നിനവുകളെയും ക്രിസ്തുയേശുവിങ്കൽ കാക്കും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PHP04.htm",
+    "sha256": "b2285c6af1dfa3ec537a539221a6292887bbb134ee6c67723060529bbc9bfc5f",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_JHN_14_27_27",
+    "key": "JHN_14_27_27",
+    "translation": "irv_ml",
+    "category": "peace",
+    "reference": "യോഹന്നാന്‍ 14:27",
+    "book": "JHN",
+    "chapter": 14,
+    "verseStart": 27,
+    "verseEnd": 27,
+    "text": "സമാധാനം ഞാൻ നിങ്ങൾക്ക് തന്നിട്ടുപോകുന്നു; എന്‍റെ സമാധാനം ഞാൻ നിങ്ങൾക്ക് തരുന്നു; ലോകം തരുന്നതുപോലെ അല്ല ഞാൻ ഇത് നിങ്ങൾക്ക് തരുന്നത്. നിങ്ങളുടെ ഹൃദയം കലങ്ങരുത്, ഭ്രമിക്കുകയും അരുത്.",
+    "verses": [
+      {
+        "number": 27,
+        "text": "സമാധാനം ഞാൻ നിങ്ങൾക്ക് തന്നിട്ടുപോകുന്നു; എന്‍റെ സമാധാനം ഞാൻ നിങ്ങൾക്ക് തരുന്നു; ലോകം തരുന്നതുപോലെ അല്ല ഞാൻ ഇത് നിങ്ങൾക്ക് തരുന്നത്. നിങ്ങളുടെ ഹൃദയം കലങ്ങരുത്, ഭ്രമിക്കുകയും അരുത്."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/JHN14.htm",
+    "sha256": "5ff93359388c74791049b043277278165838bfe2c1183a3026342d8893954eda",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_MAT_11_28_30",
+    "key": "MAT_11_28_30",
+    "translation": "irv_ml",
+    "category": "peace",
+    "reference": "മത്തായി 11:28–30",
+    "book": "MAT",
+    "chapter": 11,
+    "verseStart": 28,
+    "verseEnd": 30,
+    "text": "അദ്ധ്വാനിക്കുന്നവരും ഭാരം ചുമക്കുന്നവരും ആയുള്ളോരേ, എല്ലാവരും എന്‍റെ അടുക്കൽ വരുവിൻ; ഞാൻ നിങ്ങൾക്ക് വിശ്രമം നൽകാം. ഞാൻ സൌമ്യതയും ഹൃദയത്തിൽ താഴ്മയും ഉള്ളവൻ ആകയാൽ എന്‍റെ നുകം ഏറ്റുകൊണ്ട് എന്നോട് പഠിപ്പിൻ; എന്നാൽ നിങ്ങളുടെ ആത്മാക്കൾക്ക് നിങ്ങൾ വിശ്രമം കണ്ടെത്തും. എന്‍റെ നുകം മൃദുവും എന്‍റെ ചുമട് ലഘുവും ആകുന്നുവല്ലോ.",
+    "verses": [
+      {
+        "number": 28,
+        "text": "അദ്ധ്വാനിക്കുന്നവരും ഭാരം ചുമക്കുന്നവരും ആയുള്ളോരേ, എല്ലാവരും എന്‍റെ അടുക്കൽ വരുവിൻ; ഞാൻ നിങ്ങൾക്ക് വിശ്രമം നൽകാം."
+      },
+      {
+        "number": 29,
+        "text": "ഞാൻ സൌമ്യതയും ഹൃദയത്തിൽ താഴ്മയും ഉള്ളവൻ ആകയാൽ എന്‍റെ നുകം ഏറ്റുകൊണ്ട് എന്നോട് പഠിപ്പിൻ; എന്നാൽ നിങ്ങളുടെ ആത്മാക്കൾക്ക് നിങ്ങൾ വിശ്രമം കണ്ടെത്തും."
+      },
+      {
+        "number": 30,
+        "text": "എന്‍റെ നുകം മൃദുവും എന്‍റെ ചുമട് ലഘുവും ആകുന്നുവല്ലോ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/MAT11.htm",
+    "sha256": "cc90bf9d35e69ffe6b5334de8211b689e02b3386ed8640e552ae6d95276417aa",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_ISA_26_3_3",
+    "key": "ISA_26_3_3",
+    "translation": "irv_ml",
+    "category": "peace",
+    "reference": "യെശയ്യാവ് 26:3",
+    "book": "ISA",
+    "chapter": 26,
+    "verseStart": 3,
+    "verseEnd": 3,
+    "text": "സ്ഥിരമാനസൻ നിന്നിൽ ആശ്രയം വച്ചിരിക്കുകകൊണ്ടു അവിടുന്നു അവനെ പൂർണ്ണസമാധാനത്തിൽ കാക്കുന്നു.",
+    "verses": [
+      {
+        "number": 3,
+        "text": "സ്ഥിരമാനസൻ നിന്നിൽ ആശ്രയം വച്ചിരിക്കുകകൊണ്ടു അവിടുന്നു അവനെ പൂർണ്ണസമാധാനത്തിൽ കാക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/ISA26.htm",
+    "sha256": "bc22c12d457470e92826f02281f440719625f33abdd172643a433f2907317e66",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_4_8_8",
+    "key": "PSA_4_8_8",
+    "translation": "irv_ml",
+    "category": "peace",
+    "reference": "സങ്കീർത്തനങ്ങൾ 4:8",
+    "book": "PSA",
+    "chapter": 4,
+    "verseStart": 8,
+    "verseEnd": 8,
+    "text": "ഞാൻ സമാധാനത്തോടെ കിടന്നുറങ്ങും; അവിടുന്നല്ലോ യഹോവേ, എന്നെ നിർഭയം വസിക്കുമാറാക്കുന്നത്.",
+    "verses": [
+      {
+        "number": 8,
+        "text": "ഞാൻ സമാധാനത്തോടെ കിടന്നുറങ്ങും; അവിടുന്നല്ലോ യഹോവേ, എന്നെ നിർഭയം വസിക്കുമാറാക്കുന്നത്."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA04.htm",
+    "sha256": "80bd46d796c19f01d8d8ec0a08442fedc47de2d7d23b150d9538fd59b6bcfbdb",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_1CO_13_4_7",
+    "key": "1CO_13_4_7",
+    "translation": "irv_ml",
+    "category": "family",
+    "reference": "1 കൊരിന്ത്യർ 13:4–7",
+    "book": "1CO",
+    "chapter": 13,
+    "verseStart": 4,
+    "verseEnd": 7,
+    "text": "സ്നേഹം ദീർഘമായി ക്ഷമിക്കുന്നു; ദയ കാണിക്കുന്നു; സ്നേഹം അസൂയപ്പെടുന്നില്ല, ആത്മപ്രശംസ നടത്തുന്നില്ല, സ്നേഹം അഹങ്കരിക്കുന്നില്ല, അയോഗ്യമായി നടക്കുന്നില്ല, സ്വാർത്ഥം അന്വേഷിക്കുന്നില്ല, ദ്വേഷ്യപ്പെടുന്നില്ല, ദോഷം കണക്കിടുന്നില്ല; അനീതിയിൽ സന്തോഷിക്കാതെ സത്യത്തിൽ സന്തോഷിക്കുന്നു; എല്ലാം ക്ഷമിക്കുന്നു, എല്ലാം വിശ്വസിക്കുന്നു, എല്ലാം പ്രത്യാശിയ്ക്കുന്നു, എല്ലാം സഹിക്കുന്നു.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "സ്നേഹം ദീർഘമായി ക്ഷമിക്കുന്നു; ദയ കാണിക്കുന്നു; സ്നേഹം അസൂയപ്പെടുന്നില്ല,"
+      },
+      {
+        "number": 5,
+        "text": "ആത്മപ്രശംസ നടത്തുന്നില്ല, സ്നേഹം അഹങ്കരിക്കുന്നില്ല, അയോഗ്യമായി നടക്കുന്നില്ല, സ്വാർത്ഥം അന്വേഷിക്കുന്നില്ല, ദ്വേഷ്യപ്പെടുന്നില്ല, ദോഷം കണക്കിടുന്നില്ല;"
+      },
+      {
+        "number": 6,
+        "text": "അനീതിയിൽ സന്തോഷിക്കാതെ സത്യത്തിൽ സന്തോഷിക്കുന്നു;"
+      },
+      {
+        "number": 7,
+        "text": "എല്ലാം ക്ഷമിക്കുന്നു, എല്ലാം വിശ്വസിക്കുന്നു, എല്ലാം പ്രത്യാശിയ്ക്കുന്നു, എല്ലാം സഹിക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/1CO13.htm",
+    "sha256": "ad9d94fdb8629294c56e335e829525b0d12a334c2e5db4f8f09c2ffcfc32e760",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_COL_3_12_14",
+    "key": "COL_3_12_14",
+    "translation": "irv_ml",
+    "category": "family",
+    "reference": "കൊലൊസ്സൃര്‍ 3:12–14",
+    "book": "COL",
+    "chapter": 3,
+    "verseStart": 12,
+    "verseEnd": 14,
+    "text": "അതുകൊണ്ട് ദൈവത്താൽ തിരഞ്ഞെടുക്കപ്പെട്ടവരും വിശുദ്ധന്മാരും പ്രിയരുമായി മനസ്സലിവ്, ദയ, താഴ്മ, സൌമ്യത, ദീർഘക്ഷമ എന്നിവ ധരിച്ചുകൊണ്ട് അന്യോന്യം സഹിക്കുകയും ഒരുവനോട് ഒരുവന് വഴക്കുണ്ടായാൽ തമ്മിൽ ക്ഷമിക്കയും ചെയ്‌വിൻ; കർത്താവ് നിങ്ങളോട് ക്ഷമിച്ചതുപോലെ നിങ്ങളും ചെയ്‌വിൻ. എല്ലാറ്റിനും മീതെ സമ്പൂർണ്ണതയുടെ ബന്ധമായ സ്നേഹം ധരിപ്പിൻ.",
+    "verses": [
+      {
+        "number": 12,
+        "text": "അതുകൊണ്ട് ദൈവത്താൽ തിരഞ്ഞെടുക്കപ്പെട്ടവരും വിശുദ്ധന്മാരും പ്രിയരുമായി മനസ്സലിവ്, ദയ, താഴ്മ, സൌമ്യത, ദീർഘക്ഷമ എന്നിവ ധരിച്ചുകൊണ്ട്"
+      },
+      {
+        "number": 13,
+        "text": "അന്യോന്യം സഹിക്കുകയും ഒരുവനോട് ഒരുവന് വഴക്കുണ്ടായാൽ തമ്മിൽ ക്ഷമിക്കയും ചെയ്‌വിൻ; കർത്താവ് നിങ്ങളോട് ക്ഷമിച്ചതുപോലെ നിങ്ങളും ചെയ്‌വിൻ."
+      },
+      {
+        "number": 14,
+        "text": "എല്ലാറ്റിനും മീതെ സമ്പൂർണ്ണതയുടെ ബന്ധമായ സ്നേഹം ധരിപ്പിൻ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/COL03.htm",
+    "sha256": "0b6ee74cd56fbc539633e25d8816afc9c802072677eeb63a2cde486bccdacc60",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_EPH_4_32_32",
+    "key": "EPH_4_32_32",
+    "translation": "irv_ml",
+    "category": "family",
+    "reference": "എഫെസ്യർ 4:32",
+    "book": "EPH",
+    "chapter": 4,
+    "verseStart": 32,
+    "verseEnd": 32,
+    "text": "നിങ്ങൾ തമ്മിൽതമ്മിൽ ദയയും മനസ്സലിവുമുള്ളവരായി ദൈവം ക്രിസ്തുവിൽ നിങ്ങളോടു ക്ഷമിച്ചതുപോലെ അന്യോന്യം നിങ്ങളും ക്ഷമിക്കുവിൻ.",
+    "verses": [
+      {
+        "number": 32,
+        "text": "നിങ്ങൾ തമ്മിൽതമ്മിൽ ദയയും മനസ്സലിവുമുള്ളവരായി ദൈവം ക്രിസ്തുവിൽ നിങ്ങളോടു ക്ഷമിച്ചതുപോലെ അന്യോന്യം നിങ്ങളും ക്ഷമിക്കുവിൻ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/EPH04.htm",
+    "sha256": "fc6ec0cfa744d390f9cef67e3d101ed574fa2250a035e4564f0929e2854be158",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_ROM_12_10_10",
+    "key": "ROM_12_10_10",
+    "translation": "irv_ml",
+    "category": "family",
+    "reference": "റോമർ 12:10",
+    "book": "ROM",
+    "chapter": 12,
+    "verseStart": 10,
+    "verseEnd": 10,
+    "text": "സഹോദരസ്നേഹത്തെക്കുറിച്ച്; അന്യോന്യം വാത്സല്യത്തോടെയും, ബഹുമാനിക്കുന്നതിൽ; അന്യോന്യം ആദരിക്കുകയും ചെയ്‌വിൻ.",
+    "verses": [
+      {
+        "number": 10,
+        "text": "സഹോദരസ്നേഹത്തെക്കുറിച്ച്; അന്യോന്യം വാത്സല്യത്തോടെയും, ബഹുമാനിക്കുന്നതിൽ; അന്യോന്യം ആദരിക്കുകയും ചെയ്‌വിൻ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/ROM12.htm",
+    "sha256": "e15878b9047d46bd92c36ca5fad1cfe409627427ffeaa074fe358f1230b75789",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_133_1_1",
+    "key": "PSA_133_1_1",
+    "translation": "irv_ml",
+    "category": "family",
+    "reference": "സങ്കീർത്തനങ്ങൾ 133:1",
+    "book": "PSA",
+    "chapter": 133,
+    "verseStart": 1,
+    "verseEnd": 1,
+    "text": "ഇതാ, സഹോദരന്മാർ ഒത്തൊരുമിച്ചു വസിക്കുന്നത് എത്ര ശുഭവും എത്ര മനോഹരവും ആകുന്നു!",
+    "verses": [
+      {
+        "number": 1,
+        "text": "ഇതാ, സഹോദരന്മാർ ഒത്തൊരുമിച്ചു വസിക്കുന്നത് എത്ര ശുഭവും എത്ര മനോഹരവും ആകുന്നു!"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA133.htm",
+    "sha256": "4faaac8b7e0313f602c3e712868df6a8e0e8167afdf337b15bd6acb25819c16f",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_COL_3_23_24",
+    "key": "COL_3_23_24",
+    "translation": "irv_ml",
+    "category": "work",
+    "reference": "കൊലൊസ്സൃര്‍ 3:23–24",
+    "book": "COL",
+    "chapter": 3,
+    "verseStart": 23,
+    "verseEnd": 24,
+    "text": "നിങ്ങൾ ചെയ്യുന്നത് ഒക്കെയും മനുഷ്യർക്കെന്നല്ല കർത്താവിന് എന്നപോലെ മനസ്സോടെ ചെയ്‌വിൻ. അവകാശമെന്ന പ്രതിഫലം കർത്താവ് തരും എന്നറിഞ്ഞ് കർത്താവായ ക്രിസ്തുവിനെ സേവിപ്പിൻ.",
+    "verses": [
+      {
+        "number": 23,
+        "text": "നിങ്ങൾ ചെയ്യുന്നത് ഒക്കെയും മനുഷ്യർക്കെന്നല്ല കർത്താവിന് എന്നപോലെ മനസ്സോടെ ചെയ്‌വിൻ."
+      },
+      {
+        "number": 24,
+        "text": "അവകാശമെന്ന പ്രതിഫലം കർത്താവ് തരും എന്നറിഞ്ഞ് കർത്താവായ ക്രിസ്തുവിനെ സേവിപ്പിൻ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/COL03.htm",
+    "sha256": "fbb32254a6483bdf59c864862ebab17e7d635a17170ffdbb09694cf5b0eef892",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_90_17_17",
+    "key": "PSA_90_17_17",
+    "translation": "irv_ml",
+    "category": "work",
+    "reference": "സങ്കീർത്തനങ്ങൾ 90:17",
+    "book": "PSA",
+    "chapter": 90,
+    "verseStart": 17,
+    "verseEnd": 17,
+    "text": "ഞങ്ങളുടെ ദൈവമായ യഹോവയുടെ പ്രസാദം ഞങ്ങളുടെമേൽ ഇരിക്കുമാറാകട്ടെ; ഞങ്ങളുടെ കൈകളുടെ പ്രവൃത്തികൾ സാദ്ധ്യമാക്കി തരേണമേ; അതേ, ഞങ്ങളുടെ കൈകളുടെ പ്രവൃത്തികൾ സാദ്ധ്യമാക്കി തരേണമേ.",
+    "verses": [
+      {
+        "number": 17,
+        "text": "ഞങ്ങളുടെ ദൈവമായ യഹോവയുടെ പ്രസാദം ഞങ്ങളുടെമേൽ ഇരിക്കുമാറാകട്ടെ; ഞങ്ങളുടെ കൈകളുടെ പ്രവൃത്തികൾ സാദ്ധ്യമാക്കി തരേണമേ; അതേ, ഞങ്ങളുടെ കൈകളുടെ പ്രവൃത്തികൾ സാദ്ധ്യമാക്കി തരേണമേ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA90.htm",
+    "sha256": "2e10e6177ca2d811c542c35359a41e71ab5b351f027fb7f96fa7a74269df2c70",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_GAL_6_9_9",
+    "key": "GAL_6_9_9",
+    "translation": "irv_ml",
+    "category": "work",
+    "reference": "ഗലാത്യർ 6:9",
+    "book": "GAL",
+    "chapter": 6,
+    "verseStart": 9,
+    "verseEnd": 9,
+    "text": "നന്മ ചെയ്കയിൽ നാം മടുത്തുപോകരുത്; തളർന്നുപോകാഞ്ഞാൽ തക്കസമയത്ത് നാം കൊയ്യും.",
+    "verses": [
+      {
+        "number": 9,
+        "text": "നന്മ ചെയ്കയിൽ നാം മടുത്തുപോകരുത്; തളർന്നുപോകാഞ്ഞാൽ തക്കസമയത്ത് നാം കൊയ്യും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/GAL06.htm",
+    "sha256": "404e088963f090960e0fd30e27db09dc58610ecc0e26cbf5326c5dfd4eb9393e",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_MAT_6_34_34",
+    "key": "MAT_6_34_34",
+    "translation": "irv_ml",
+    "category": "work",
+    "reference": "മത്തായി 6:34",
+    "book": "MAT",
+    "chapter": 6,
+    "verseStart": 34,
+    "verseEnd": 34,
+    "text": "അതുകൊണ്ട് നാളെയ്ക്കായി ആകുലപ്പെടരുത്; നാളത്തെ ദിവസം തനിക്കായി ആകുലപ്പെടുമല്ലോ; അതത് ദിവസത്തിന് അന്നന്നത്തെ ദോഷം മതി.",
+    "verses": [
+      {
+        "number": 34,
+        "text": "അതുകൊണ്ട് നാളെയ്ക്കായി ആകുലപ്പെടരുത്; നാളത്തെ ദിവസം തനിക്കായി ആകുലപ്പെടുമല്ലോ; അതത് ദിവസത്തിന് അന്നന്നത്തെ ദോഷം മതി."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/MAT06.htm",
+    "sha256": "27cf5009ebb04ac6687d76f7e533c093c8b3c23e3b0c16a2ef824cfbb043cc31",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_1CO_15_58_58",
+    "key": "1CO_15_58_58",
+    "translation": "irv_ml",
+    "category": "work",
+    "reference": "1 കൊരിന്ത്യർ 15:58",
+    "book": "1CO",
+    "chapter": 15,
+    "verseStart": 58,
+    "verseEnd": 58,
+    "text": "ആകയാൽ എന്‍റെ പ്രിയ സഹോദരന്മാരേ, നിങ്ങൾ ഉറപ്പുള്ളവരും കുലുങ്ങാത്തവരും നിങ്ങളുടെ പ്രയത്നം കർത്താവിൽ വ്യർത്ഥമല്ല എന്നു അറിഞ്ഞിരിക്കുകയാൽ കർത്താവിന്‍റെ വേലയിൽ എപ്പോഴും വർദ്ധിച്ചുവരുന്നവരും ആകുവിൻ.",
+    "verses": [
+      {
+        "number": 58,
+        "text": "ആകയാൽ എന്‍റെ പ്രിയ സഹോദരന്മാരേ, നിങ്ങൾ ഉറപ്പുള്ളവരും കുലുങ്ങാത്തവരും നിങ്ങളുടെ പ്രയത്നം കർത്താവിൽ വ്യർത്ഥമല്ല എന്നു അറിഞ്ഞിരിക്കുകയാൽ കർത്താവിന്‍റെ വേലയിൽ എപ്പോഴും വർദ്ധിച്ചുവരുന്നവരും ആകുവിൻ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/1CO15.htm",
+    "sha256": "c121621cebda6c1c811079988816177aae2aa20a793dc0534323337b186c3dd5",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PRO_3_5_6",
+    "key": "PRO_3_5_6",
+    "translation": "irv_ml",
+    "category": "guidance",
+    "reference": "സദൃശവാക്യങ്ങൾ 3:5–6",
+    "book": "PRO",
+    "chapter": 3,
+    "verseStart": 5,
+    "verseEnd": 6,
+    "text": "പൂർണ്ണഹൃദയത്തോടെ യഹോവയിൽ ആശ്രയിക്കുക; സ്വന്ത വിവേകത്തിൽ ആശ്രയിക്കരുത്. നിന്‍റെ എല്ലാ വഴികളിലും അവിടുത്തെ അംഗീകരിച്ചുകൊള്ളുക; അവിടുന്ന് നിന്‍റെ പാതകളെ നേരെയാക്കും;",
+    "verses": [
+      {
+        "number": 5,
+        "text": "പൂർണ്ണഹൃദയത്തോടെ യഹോവയിൽ ആശ്രയിക്കുക; സ്വന്ത വിവേകത്തിൽ ആശ്രയിക്കരുത്."
+      },
+      {
+        "number": 6,
+        "text": "നിന്‍റെ എല്ലാ വഴികളിലും അവിടുത്തെ അംഗീകരിച്ചുകൊള്ളുക; അവിടുന്ന് നിന്‍റെ പാതകളെ നേരെയാക്കും;"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PRO03.htm",
+    "sha256": "df22326611bf3e69e176b2e256c4c4778f4b7d68ca5fcf58613674c463a7507d",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_119_105_105",
+    "key": "PSA_119_105_105",
+    "translation": "irv_ml",
+    "category": "guidance",
+    "reference": "സങ്കീർത്തനങ്ങൾ 119:105",
+    "book": "PSA",
+    "chapter": 119,
+    "verseStart": 105,
+    "verseEnd": 105,
+    "text": "അങ്ങേയുടെ വചനം എന്‍റെ കാലിന് ദീപവും എന്‍റെ പാതയ്ക്കു പ്രകാശവും ആകുന്നു.",
+    "verses": [
+      {
+        "number": 105,
+        "text": "അങ്ങേയുടെ വചനം എന്‍റെ കാലിന് ദീപവും എന്‍റെ പാതയ്ക്കു പ്രകാശവും ആകുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA119.htm",
+    "sha256": "576b86d46e98706dff402e6af0f6dcce83df32e8ba379971e7631d0c568f2d11",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_JAS_1_5_5",
+    "key": "JAS_1_5_5",
+    "translation": "irv_ml",
+    "category": "guidance",
+    "reference": "യാക്കോബ് 1:5",
+    "book": "JAS",
+    "chapter": 1,
+    "verseStart": 5,
+    "verseEnd": 5,
+    "text": "നിങ്ങളിൽ ഒരാൾക്ക് ജ്ഞാനം കുറവാകുന്നു എങ്കിൽ, ശകാരിക്കാതെയും സന്തോഷത്തോടെ എല്ലാവർക്കും ഔദാര്യമായി കൊടുക്കുന്നവനുമായ ദൈവത്തോട് യാചിക്കട്ടെ; അപ്പോൾ അവനു ലഭിക്കും.",
+    "verses": [
+      {
+        "number": 5,
+        "text": "നിങ്ങളിൽ ഒരാൾക്ക് ജ്ഞാനം കുറവാകുന്നു എങ്കിൽ, ശകാരിക്കാതെയും സന്തോഷത്തോടെ എല്ലാവർക്കും ഔദാര്യമായി കൊടുക്കുന്നവനുമായ ദൈവത്തോട് യാചിക്കട്ടെ; അപ്പോൾ അവനു ലഭിക്കും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/JAS01.htm",
+    "sha256": "049e740195866571617eb8e48a83cb51f0e1b7cdc47df225baafce1b4c99dbf6",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_32_8_8",
+    "key": "PSA_32_8_8",
+    "translation": "irv_ml",
+    "category": "guidance",
+    "reference": "സങ്കീർത്തനങ്ങൾ 32:8",
+    "book": "PSA",
+    "chapter": 32,
+    "verseStart": 8,
+    "verseEnd": 8,
+    "text": "ഞാൻ നിന്നെ ഉപദേശിച്ച്, നടക്കേണ്ട വഴി നിനക്കു കാണിച്ചുതരും; ഞാൻ നിന്‍റെമേൽ ദൃഷ്ടിവെച്ച് നിനക്കു ആലോചന പറഞ്ഞുതരും.",
+    "verses": [
+      {
+        "number": 8,
+        "text": "ഞാൻ നിന്നെ ഉപദേശിച്ച്, നടക്കേണ്ട വഴി നിനക്കു കാണിച്ചുതരും; ഞാൻ നിന്‍റെമേൽ ദൃഷ്ടിവെച്ച് നിനക്കു ആലോചന പറഞ്ഞുതരും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA32.htm",
+    "sha256": "cc36822ba924e282d13270b70fdaf5cd83f0137ca89068b0fd05c2cdb530a5dd",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_ISA_30_21_21",
+    "key": "ISA_30_21_21",
+    "translation": "irv_ml",
+    "category": "guidance",
+    "reference": "യെശയ്യാവ് 30:21",
+    "book": "ISA",
+    "chapter": 30,
+    "verseStart": 21,
+    "verseEnd": 21,
+    "text": "നിങ്ങൾ വലത്തോട്ടോ ഇടത്തോട്ടോ തിരിയുമ്പോൾ: “വഴി ഇതാകുന്നു, ഇതിൽ നടന്നുകൊള്ളുവിൻ” എന്നൊരു വാക്ക് പിറകിൽനിന്നു കേൾക്കും.",
+    "verses": [
+      {
+        "number": 21,
+        "text": "നിങ്ങൾ വലത്തോട്ടോ ഇടത്തോട്ടോ തിരിയുമ്പോൾ: “വഴി ഇതാകുന്നു, ഇതിൽ നടന്നുകൊള്ളുവിൻ” എന്നൊരു വാക്ക് പിറകിൽനിന്നു കേൾക്കും."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/ISA30.htm",
+    "sha256": "b6c97278030a7de6c90f3c56eccc1cc159f0b32b4196e178de838464aef42349",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_107_1_1",
+    "key": "PSA_107_1_1",
+    "translation": "irv_ml",
+    "category": "thanks",
+    "reference": "സങ്കീർത്തനങ്ങൾ 107:1",
+    "book": "PSA",
+    "chapter": 107,
+    "verseStart": 1,
+    "verseEnd": 1,
+    "text": "യഹോവയ്ക്കു സ്തോത്രം ചെയ്യുവിൻ; ദൈവം നല്ലവനല്ലോ അവിടുത്തെ ദയ എന്നേക്കുമുള്ളത്!",
+    "verses": [
+      {
+        "number": 1,
+        "text": "യഹോവയ്ക്കു സ്തോത്രം ചെയ്യുവിൻ; ദൈവം നല്ലവനല്ലോ അവിടുത്തെ ദയ എന്നേക്കുമുള്ളത്!"
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA107.htm",
+    "sha256": "75a6162ea2fccfd78b6debc95484d371b841c4bbade618ccf63773110fc7ed51",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_1TH_5_16_18",
+    "key": "1TH_5_16_18",
+    "translation": "irv_ml",
+    "category": "thanks",
+    "reference": "1 തെസ്സലൊനീക്യർ 5:16–18",
+    "book": "1TH",
+    "chapter": 5,
+    "verseStart": 16,
+    "verseEnd": 18,
+    "text": "എപ്പോഴും സന്തോഷിപ്പിൻ; ഇടവിടാതെ പ്രാർത്ഥിക്കുവിൻ എല്ലാറ്റിനും സ്തോത്രം ചെയ്‌വിൻ; ഇതല്ലോ നിങ്ങളെക്കുറിച്ച് ക്രിസ്തുയേശുവിൽ ദൈവേഷ്ടം.",
+    "verses": [
+      {
+        "number": 16,
+        "text": "എപ്പോഴും സന്തോഷിപ്പിൻ;"
+      },
+      {
+        "number": 17,
+        "text": "ഇടവിടാതെ പ്രാർത്ഥിക്കുവിൻ"
+      },
+      {
+        "number": 18,
+        "text": "എല്ലാറ്റിനും സ്തോത്രം ചെയ്‌വിൻ; ഇതല്ലോ നിങ്ങളെക്കുറിച്ച് ക്രിസ്തുയേശുവിൽ ദൈവേഷ്ടം."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/1TH05.htm",
+    "sha256": "71a332a617f04c3c7d1a42b6ddf9b2410c6638f479459517305f073d0796dd66",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_PSA_100_4_5",
+    "key": "PSA_100_4_5",
+    "translation": "irv_ml",
+    "category": "thanks",
+    "reference": "സങ്കീർത്തനങ്ങൾ 100:4–5",
+    "book": "PSA",
+    "chapter": 100,
+    "verseStart": 4,
+    "verseEnd": 5,
+    "text": "അവിടുത്തെ വാതിലുകളിൽ സ്തോത്രത്തോടും അവിടുത്തെ പ്രാകാരങ്ങളിൽ സ്തുതിയോടും കൂടിവരുവിൻ; ദൈവത്തിന് സ്തോത്രം ചെയ്തു അവിടുത്തെ നാമത്തെ വാഴ്ത്തുവിൻ. യഹോവ നല്ലവനല്ലയോ, അവിടുത്തെ ദയ എന്നേക്കുമുള്ളത്; അവിടുത്തെ വിശ്വസ്തത തലമുറതലമുറയായി നിലനില്ക്കുന്നു.",
+    "verses": [
+      {
+        "number": 4,
+        "text": "അവിടുത്തെ വാതിലുകളിൽ സ്തോത്രത്തോടും അവിടുത്തെ പ്രാകാരങ്ങളിൽ സ്തുതിയോടും കൂടിവരുവിൻ; ദൈവത്തിന് സ്തോത്രം ചെയ്തു അവിടുത്തെ നാമത്തെ വാഴ്ത്തുവിൻ."
+      },
+      {
+        "number": 5,
+        "text": "യഹോവ നല്ലവനല്ലയോ, അവിടുത്തെ ദയ എന്നേക്കുമുള്ളത്; അവിടുത്തെ വിശ്വസ്തത തലമുറതലമുറയായി നിലനില്ക്കുന്നു."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/PSA100.htm",
+    "sha256": "a4416a134a6bb4320b104b2aa624d5f80eb1a6e72fae13914565a70bc9b3af7a",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_COL_3_15_17",
+    "key": "COL_3_15_17",
+    "translation": "irv_ml",
+    "category": "thanks",
+    "reference": "കൊലൊസ്സൃര്‍ 3:15–17",
+    "book": "COL",
+    "chapter": 3,
+    "verseStart": 15,
+    "verseEnd": 17,
+    "text": "ക്രിസ്തുവിന്‍റെ സമാധാനം നിങ്ങളുടെ ഹൃദയങ്ങളിൽ വാഴട്ടെ; അതിനല്ലോ നിങ്ങൾ ഏകശരീരമായി വിളിക്കപ്പെട്ടുമിരിക്കുന്നത്; നന്ദിയുള്ളവരായും ഇരിപ്പിൻ. സങ്കീർത്തനങ്ങളാലും സ്തുതികളാലും ആത്മികഗീതങ്ങളാലും തമ്മിൽ പഠിപ്പിച്ചും ബുദ്ധിയുപദേശിച്ചും നന്ദിയോടെ നിങ്ങളുടെ ഹൃദയങ്ങളിൽ ദൈവത്തിന് പാടിയും ഇങ്ങനെ ക്രിസ്തുവിന്‍റെ വചനം അത്യധികമായി സകലജ്ഞാനത്തോടും കൂടെ നിങ്ങളിൽ വസിക്കട്ടെ. വാക്കിനാലോ ക്രിയയാലോ എന്ത് ചെയ്താലും സകലവും കർത്താവായ യേശുവിന്‍റെ നാമത്തിൽ ചെയ്തും അവൻ മുഖാന്തരം പിതാവായ ദൈവത്തിന് സ്തോത്രം പറഞ്ഞുംകൊണ്ടിരിപ്പിൻ.",
+    "verses": [
+      {
+        "number": 15,
+        "text": "ക്രിസ്തുവിന്‍റെ സമാധാനം നിങ്ങളുടെ ഹൃദയങ്ങളിൽ വാഴട്ടെ; അതിനല്ലോ നിങ്ങൾ ഏകശരീരമായി വിളിക്കപ്പെട്ടുമിരിക്കുന്നത്; നന്ദിയുള്ളവരായും ഇരിപ്പിൻ."
+      },
+      {
+        "number": 16,
+        "text": "സങ്കീർത്തനങ്ങളാലും സ്തുതികളാലും ആത്മികഗീതങ്ങളാലും തമ്മിൽ പഠിപ്പിച്ചും ബുദ്ധിയുപദേശിച്ചും നന്ദിയോടെ നിങ്ങളുടെ ഹൃദയങ്ങളിൽ ദൈവത്തിന് പാടിയും ഇങ്ങനെ ക്രിസ്തുവിന്‍റെ വചനം അത്യധികമായി സകലജ്ഞാനത്തോടും കൂടെ നിങ്ങളിൽ വസിക്കട്ടെ."
+      },
+      {
+        "number": 17,
+        "text": "വാക്കിനാലോ ക്രിയയാലോ എന്ത് ചെയ്താലും സകലവും കർത്താവായ യേശുവിന്‍റെ നാമത്തിൽ ചെയ്തും അവൻ മുഖാന്തരം പിതാവായ ദൈവത്തിന് സ്തോത്രം പറഞ്ഞുംകൊണ്ടിരിപ്പിൻ."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/COL03.htm",
+    "sha256": "c6c37d6312115c9e859aa40b3082d60d02aaf1d469d70e03def7865eea73c5d7",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "irv_ml_JAS_1_17_17",
+    "key": "JAS_1_17_17",
+    "translation": "irv_ml",
+    "category": "thanks",
+    "reference": "യാക്കോബ് 1:17",
+    "book": "JAS",
+    "chapter": 1,
+    "verseStart": 17,
+    "verseEnd": 17,
+    "text": "എല്ലാ നല്ല ദാനവും പൂർണ്ണവരം ഒക്കെയും ഉയരത്തിൽനിന്ന്, വെളിച്ചങ്ങളുടെ പിതാവിങ്കൽനിന്ന് ഇറങ്ങിവരുന്നു. അവനു ചാഞ്ചല്യമോ, നിഴൽ മാറുന്നതു പോലുള്ള മാറ്റമോ ഇല്ല.",
+    "verses": [
+      {
+        "number": 17,
+        "text": "എല്ലാ നല്ല ദാനവും പൂർണ്ണവരം ഒക്കെയും ഉയരത്തിൽനിന്ന്, വെളിച്ചങ്ങളുടെ പിതാവിങ്കൽനിന്ന് ഇറങ്ങിവരുന്നു. അവനു ചാഞ്ചല്യമോ, നിഴൽ മാറുന്നതു പോലുള്ള മാറ്റമോ ഇല്ല."
+      }
+    ],
+    "sourceUrl": "https://ebible.org/mal/JAS01.htm",
+    "sha256": "004f138d475d8601ea6e73dee827a66658410ece73bb5195594f6cd94b3b142f",
+    "reviewStatus": "pending"
+  }
+]
