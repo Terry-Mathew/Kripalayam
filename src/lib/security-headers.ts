@@ -1,12 +1,13 @@
 // Sent on every response from src/server.ts (ADR 0006, decision 2).
 //
-// The content policy is report-only for now: TanStack Start writes inline hydration scripts and the
-// pages still load Google Fonts. Enforce it after a staging check, once H-4 self-hosts the fonts.
+// The content policy is report-only for now: TanStack Start writes inline hydration scripts.
+// Fonts are self-hosted (H-4), so font-src allows only this site. Enforce the policy after a
+// staging check.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
-  "font-src 'self' https://fonts.gstatic.com",
+  "font-src 'self'",
   "img-src 'self' data:",
   "frame-src https://challenges.cloudflare.com",
   "connect-src 'self'",
