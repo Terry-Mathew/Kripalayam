@@ -3,7 +3,6 @@ import { z } from "zod";
 import { usablePlaybackSecret, verifyPlayback } from "@/lib/signing";
 import { checkRateLimit } from "@/lib/rate-limit.server";
 import { sourcedPassages } from "@/lib/scripture";
-import { speechRequest } from "@/lib/speech";
 const body = z.object({
   part: z.enum(["prayer", "scripture"]),
   spoken: z.string().min(1).max(3000),
@@ -27,7 +26,7 @@ export const Route = createFileRoute("/api/speech")({
     handlers: {
       POST: async ({ request }) => {
         const signingSecret = process.env["PLAYBACK_SIGNING_SECRET"];
-        const voiceKey = process.env["ELEVENLABS_API_KEY"];
+        const voiceKey = process.env["WAVESPEED_API_KEY"];
         if (!voiceKey || !usablePlaybackSecret(signingSecret))
           return Response.json({ error: "unavailable" }, { status: 502, headers: noStore });
         const limit = await checkRateLimit(
@@ -55,34 +54,18 @@ export const Route = createFileRoute("/api/speech")({
             return Response.json({ error: "invalid" }, { status: 400, headers: noStore });
           text = `[reverently] ${scriptureIntro(claim.language, passage)}\n\n[calmly] ${passage.text}`;
         }
-        // The owner's ElevenLabs account speaks the chosen voice directly.
-        const speech = speechRequest(text, claim.language);
-        const upstream = await fetch(speech.url, {
-          method: "POST",
-          headers: {
-            "xi-api-key": voiceKey,
-            "Content-Type": "application/json",
-            Accept: "audio/mpeg",
-          },
-          body: JSON.stringify(speech.body),
-        }).catch(() => null);
-        if (!upstream)
-          return Response.json({ error: "unavailable" }, { status: 502, headers: noStore });
-        if (!upstream.ok) {
-          await upstream.body?.cancel();
-          // 403 is reserved for an expired playback grant; provider key problems are 502.
-          const status = upstream.status === 402 || upstream.status === 429 ? upstream.status : 502;
-          return Response.json(
-            { error: status === 402 ? "credits" : status === 429 ? "busy" : "unavailable" },
-            { status, headers: noStore },
-          );
+        // WaveSpeed speaks the owner's chosen ElevenLabs voice. The server module is
+        // imported here so the key-handling code never reaches the browser bundle.
+        const { synthesizeSpeech } = await import("@/lib/speech.server");
+        const speech = await synthesizeSpeech(text, voiceKey);
+        if (speech.status !== "ok") {
+          // 403 is reserved for an expired playback grant; provider problems are 402/429/502.
+          const status = speech.status === "credits" ? 402 : speech.status === "busy" ? 429 : 502;
+          return Response.json({ error: speech.status }, { status, headers: noStore });
         }
-        return new Response(upstream.body, {
+        return new Response(speech.audio, {
           status: 200,
-          headers: {
-            "Content-Type": upstream.headers.get("content-type") ?? "audio/mpeg",
-            ...noStore,
-          },
+          headers: { "Content-Type": "audio/mpeg", ...noStore },
         });
       },
     },

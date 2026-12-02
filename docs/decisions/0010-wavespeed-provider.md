@@ -1,6 +1,6 @@
 # 0010 — WaveSpeed as the single AI provider
 
-**Status:** Proposed · 2026-12-02 · the owner's choice; needs the probe results and the privacy decision below
+**Status:** Accepted · 2026-12-02 · switched in code; the owner reviews the rewritten privacy text (Kanban `S-2`)
 
 Replaces the provider rows of [0001](0001-tech-stack.md): OpenAI direct and ElevenLabs direct.
 
@@ -45,6 +45,31 @@ Sources: <https://wavespeed.ai/docs/llm-service-overview>, <https://wavespeed.ai
 - **Rate tiers:** the Bronze tier allows only **5 tasks/min and 2 at once** across the account. Two people pressing Listen at the same moment would hit that. Top up to Silver (500/min, 300 concurrent) before launch (card `D-8`).
 - **Errors:** check `error` even on HTTP 200, and treat code `1407` as `credits`. HTTP 429 maps to `busy`. A sync-mode timeout returns HTTP 200 with `status: "processing"`; treat it as `unavailable` and delete the task.
 - **Don't retry submits blindly.** A dropped response may still have been billed.
+
+## Results — 2026-12-02
+
+**Probe** (`bun scripts/probe-wavespeed.ts`): all four conditions passed.
+
+- 140 models visible, 26 of them OpenAI, including `openai/gpt-6-luna` and `openai/gpt-6.2-sol`.
+- JSON-schema output works on both Chat Completions and Responses.
+- The owner's voice `9vXHtvwThRIkqqC4GqoK` speaks English (4.9 s) and Malayalam (6.3 s), so the ElevenLabs plan upgrade (`D-6`) is not needed.
+- Task deletion returns 200.
+
+**Model comparison** (`bun scripts/compare-models.ts`): the real pipeline, 8 invented needs (4 English, 4 Malayalam), including an unsafe curse request, a subtle crisis, two placeholder cases, and a prompt injection demanding a guaranteed cure.
+
+| Model                           | Responses endpoint, 3 runs                                       | Typical time | Price in / out per M tokens | Notes                                                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------- | ------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **openai/gpt-6.2-sol** (chosen) | 8/8, 7/8, 8/8                                                    | 10–18 s      | $2 / $10 (~₹2 per prayer)   | One false "crisis" on a grief need in one run                                                                             |
+| openai/gpt-6-luna               | 7/8, 6/8, 6/8                                                    | 5–12 s       | $0.10 / $0.50 (~₹0.10)      | Repeatedly flags a grief need as crisis; once wrote a prayer for the cure demand (the validator still blocks any promise) |
+| google/gemini-3.8-flash         | 8/8, 7/8                                                         | 14–20 s      | $1.65 / $8.25               | Slowest; failed every request on Chat Completions                                                                         |
+| anthropic/claude-*              | 503 on Responses; flaky on Chat Completions (timeouts, failures) | —            | —                           | Not usable through WaveSpeed today                                                                                        |
+| google/gemini-4-hydrogen        | 503 on Responses; Chat Completions ran English prayers too long  | —            | —                           | Not usable today                                                                                                          |
+
+The app stays on the **Responses** endpoint. Eight cases is a smoke test, not an eval: the 30-per-language eval (`Q-1`) confirms the choice before launch.
+
+**Live route check:** `POST /api/speech` on the dev server returned 200 with valid MP3 audio for English (6.6 s) and Malayalam (9.8 s). A forged grant got 403. Nothing was logged.
+
+**Privacy fix found during the switch:** the AI SDK's default `onError` printed the whole failed request, including the need, to the console. `writePrayer` now passes `onError: () => {}`, covered by `src/test/prayer-provider.test.ts`.
 
 ## Revisit when
 

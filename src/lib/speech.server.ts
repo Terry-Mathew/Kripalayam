@@ -1,0 +1,69 @@
+import { speechRequest, WAVESPEED_API } from "./speech";
+
+export const SPEECH_TIMEOUT_MS = 25_000;
+const DELETE_TIMEOUT_MS = 5_000;
+const INSUFFICIENT_CREDITS = 1407;
+
+export type SpeechOutcome =
+  { status: "ok"; audio: Uint8Array<ArrayBuffer> } | { status: "busy" | "credits" | "unavailable" };
+
+type Envelope = {
+  code?: number;
+  data?: { id?: string; status?: string; code?: number; outputs?: unknown[] };
+};
+
+function decode(base64: string) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+// WaveSpeed keeps finished outputs for up to 7 days; delete the task as soon as
+// the audio is in hand. A failed delete never blocks playback.
+async function deleteTask(id: string, apiKey: string, fetcher: typeof fetch) {
+  await fetcher(`${WAVESPEED_API}/predictions/delete`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ids: [id] }),
+    signal: AbortSignal.timeout(DELETE_TIMEOUT_MS),
+  }).catch(() => null);
+}
+
+// Speaks signed, name-free text. Errors map to fixed states; nothing about the
+// text or the provider response is logged or returned.
+export async function synthesizeSpeech(
+  text: string,
+  apiKey: string,
+  fetcher: typeof fetch = fetch,
+): Promise<SpeechOutcome> {
+  const request = speechRequest(text);
+  const response = await fetcher(request.url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify(request.body),
+    signal: AbortSignal.timeout(SPEECH_TIMEOUT_MS),
+  }).catch(() => null);
+  if (!response) return { status: "unavailable" };
+  if (response.status === 429) return { status: "busy" };
+  const envelope = (await response.json().catch(() => null)) as Envelope | null;
+  if (!envelope) return { status: "unavailable" };
+  const task = envelope.data;
+  const credits = envelope.code === INSUFFICIENT_CREDITS || task?.code === INSUFFICIENT_CREDITS;
+  const output = task?.outputs?.[0];
+  const audio =
+    response.ok &&
+    task?.status === "completed" &&
+    typeof output === "string" &&
+    !/^https?:/.test(output)
+      ? output
+      : null;
+  if (task?.id) await deleteTask(task.id, apiKey, fetcher);
+  if (credits) return { status: "credits" };
+  if (!audio) return { status: "unavailable" };
+  try {
+    return { status: "ok", audio: decode(audio) };
+  } catch {
+    return { status: "unavailable" };
+  }
+}

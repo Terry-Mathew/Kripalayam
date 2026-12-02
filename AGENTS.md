@@ -20,9 +20,8 @@
 
 Names only. Values live in `.env.local` (local) or Cloudflare secrets (production). `.env` files must never be committed; `.env.example` lists the names with empty values.
 
-- `OPENAI_API_KEY` — prayer generation (`src/lib/ai-provider.server.ts`, `src/lib/prayer.server.ts`)
-- `ELEVENLABS_API_KEY` — speech (`src/routes/api/speech.ts`)
-- `PLAYBACK_SIGNING_SECRET` — signs and verifies playback grants; random, at least 32 bytes; separate from the API keys
+- `WAVESPEED_API_KEY` — one key for prayer generation through WaveSpeed's OpenAI-compatible LLM endpoint (`src/lib/ai-provider.server.ts`, `src/lib/prayer.server.ts`) and for speech through WaveSpeed's ElevenLabs v3 (`src/lib/speech.server.ts`, `src/routes/api/speech.ts`). See `docs/decisions/0010-wavespeed-provider.md`.
+- `PLAYBACK_SIGNING_SECRET` — signs and verifies playback grants; random, at least 32 bytes; separate from the API key
 - `TURNSTILE_SECRET_KEY` — server-side verification of the human-check token before a prayer is written (`src/lib/turnstile.server.ts`)
 - `VITE_TURNSTILE_SITE_KEY` — public widget key, read by the browser (`src/components/turnstile.tsx`). It is not a secret, but it must match the secret's widget.
 

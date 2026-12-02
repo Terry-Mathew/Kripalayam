@@ -102,3 +102,11 @@ Required before release. None of these has been verified for the direct provider
 - ElevenLabs direct: confirm history and retention settings on the owner's account for the de-identified spoken text.
 - Cloudflare Workers: confirm what request and body logging the hosting account keeps, and whether any observability is enabled.
 - Entries above that say "gateway" describe the removed model gateway and are kept as review history.
+
+## Provider moved to WaveSpeed — 2026-12-02
+
+- One WaveSpeed key now serves prayer writing (`openai/gpt-6.2-sol` through `https://llm.wavespeed.ai/v1`, Responses API) and voice (`elevenlabs/eleven-v3` through `https://api.wavespeed.ai`, the owner's chosen voice).
+- WaveSpeed documents no zero-retention option and no explicit no-training commitment. Generated audio is kept up to 7 days unless deleted, so the server deletes each voice task right after decoding the audio.
+- The in-app privacy text no longer says providers keep no copy. It now says Kripalayam keeps none, and that WaveSpeed and the model provider may keep request records under their own terms. Malayalam wording needs native review.
+- Fixed: the AI SDK's default error handler printed failed requests, including the de-identified need, to the console. It is now silenced and tested.
+- Still to verify before release: WaveSpeed's actual retention for LLM requests, and Cloudflare logging (Kanban `P-1`).

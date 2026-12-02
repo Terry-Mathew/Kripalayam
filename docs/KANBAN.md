@@ -22,27 +22,13 @@ _(none)_
 
 ## Next up (in order)
 
-### V-1 · Probe WaveSpeed · ~15 min · after `D-8` key step
-
-- [ ] Run `bun scripts/probe-wavespeed.ts`; record results in [0010](decisions/0010-wavespeed-provider.md)
-- [ ] Go/no-go on the four conditions in 0010
-
-### V-2 · Switch to WaveSpeed · ~3 h · after `V-1` go and `S-2`
-
-- [ ] Tests first: LLM base URL and model, voice task request shape, base64 decode, task deletion, error mapping (1407 → credits, 429 → busy, sync timeout → unavailable)
-- [ ] `src/lib/ai-provider.server.ts`: `baseURL: "https://llm.wavespeed.ai/v1"`; update `PRAYER_MODEL`
-- [ ] `src/lib/speech.ts` + `src/routes/api/speech.ts`: WaveSpeed task API with 20 s timeout; delete the task after decoding
-- [ ] Replace `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` with `WAVESPEED_API_KEY` in code, `AGENTS.md`, `README.md`
-- [ ] Rewrite the privacy text in `src/components/prayer-dialog.tsx` per the owner's `S-2` answer; update `docs/privacy-release.md`
-- [ ] test, lint, build; one live prayer EN + ML and one Listen with the real key
-
 ### H-1 · Timeouts on every outside call · ~1 h
 
 Why: without them a slow provider leaves the user staring at a spinner ([0006](decisions/0006-reliability-and-security.md)).
 
-- [ ] Write failing tests: OpenAI, ElevenLabs and Turnstile calls abort after their limit
-- [ ] OpenAI: pass `AbortSignal.timeout(25_000)` per attempt in `writePrayer`; map abort to `unavailable`
-- [ ] ElevenLabs: `AbortSignal.timeout(20_000)` on the `fetch` in `src/routes/api/speech.ts`; map to 504 `unavailable`
+- [ ] Write failing tests: LLM and Turnstile calls abort after their limit
+- [x] ElevenLabs → WaveSpeed voice: 25 s timeout in `src/lib/speech.server.ts` (done with V-2)
+- [ ] LLM: pass `AbortSignal.timeout(25_000)` per attempt in `writePrayer`; map abort to `unavailable`
 - [ ] Turnstile: `AbortSignal.timeout(5_000)` in `src/lib/turnstile.server.ts`; timeout counts as failed check
 - [ ] test, lint, build pass
 
@@ -100,19 +86,17 @@ Each needs you, not code. Time is yours.
 ### D-1 · Accounts and keys · _owner ~45 min_
 
 - [ ] Cloudflare account with Workers enabled
-- [ ] OpenAI API project just for Kripalayam; create a key
 - [ ] Turnstile widget for the staging and production hostnames; copy site key and secret
 - [ ] Decide the domain name (for example kripalayam.app), then buy it on Cloudflare Registrar
 
 ### D-4 · Spending caps · _owner ~15 min_
 
-- [ ] OpenAI project → Limits: set a monthly budget (suggest US$20 to start) and an email alert at 50%
-- [ ] ElevenLabs: confirm plan quota; the plan's character limit acts as the cap
+- [ ] WaveSpeed: keep a small prepaid balance; it is the hard cap. Set a low-balance email alert if offered
 - [ ] Cloudflare: billing alert
 
-### D-6 · ElevenLabs paid plan · _owner ~10 min_
+### D-6 · ElevenLabs paid plan · _not needed_
 
-- [ ] Upgrade so the chosen Voice Library voice works through the API (Starter or above)
+- [x] The chosen voice works through WaveSpeed without an ElevenLabs plan (probe, 2026-12-02). The ElevenLabs key can be revoked.
 
 ### C-0 · Confirm categories · _owner ~5 min_
 
@@ -126,13 +110,18 @@ Each needs you, not code. Time is yours.
 
 - [ ] Approve or edit the release split and the "Cut" list in [0008](decisions/0008-product-scope-and-releases.md) (Converse cut, pay-per-prayer cut, 3 programmes first)
 
-### S-2 · WaveSpeed privacy trade-off · _owner ~5 min_
+### S-2 · Review the rewritten privacy text · _owner ~5 min_
 
-- [ ] Read "Privacy consequences" in [0010](decisions/0010-wavespeed-provider.md) and accept or reject routing de-identified needs through WaveSpeed
+- [ ] Read the new wording in `src/components/prayer-dialog.tsx` (Privacy dialog), English and Malayalam, against "Privacy consequences" in [0010](decisions/0010-wavespeed-provider.md)
+- [ ] Malayalam wording checked by a native reader
+
+### Q-4 · Grief flagged as crisis · _owner decision ~5 min_
+
+- [ ] In tests, "my mother died last week, I can't bear it" (Malayalam) sometimes gets helplines instead of a prayer. Cause: the prompt says "When unsure, choose crisis". Option: add "Grief, sadness and feeling overwhelmed without any sign of self-harm are ok". This changes safety logic, so it needs your approval
 
 ### D-8 · WaveSpeed key and tier · _owner ~10 min_
 
-- [ ] Put the key in `.env.local` as `WAVESPEED_API_KEY=...` (never paste it in chat)
+- [x] Put the key in `.env.local` as `WAVESPEED_API_KEY=...` (2026-12-02)
 - [ ] Before launch: top up to the Silver tier (Bronze allows only 5 tasks/min and 2 at once)
 
 ### S-1 · Default language · _owner ~2 min_
@@ -202,9 +191,9 @@ Each needs you, not code. Time is yours.
 
 ### Phase 6 — Privacy and legal
 
-**P-1 · Re-verify provider retention** · ~1 h · OpenAI (`store: false`, account data controls), ElevenLabs history settings, Cloudflare logs; update `docs/privacy-release.md`
+**P-1 · Re-verify provider retention** · ~1 h · WaveSpeed LLM and voice retention (ask support@wavespeed.ai in writing), Cloudflare logs; update `docs/privacy-release.md`
 
-**P-2 · Public pages** · ~2 h · Privacy notice (mention Turnstile, OpenAI, ElevenLabs, Cloudflare), Terms, "not medical or counselling advice" note, Scripture attribution page (CC BY-SA for Malayalam IRV)
+**P-2 · Public pages** · ~2 h · Privacy notice (mention Turnstile, WaveSpeed, the model provider, Cloudflare), Terms, "not medical or counselling advice" note, Scripture attribution page (CC BY-SA for Malayalam IRV)
 
 **P-4 · Lawyer check** · _owner_ · 30-min consult on CC BY-SA attribution and the India DPDP Act notice
 
@@ -257,30 +246,34 @@ Each needs you, not code. Time is yours.
 
 ## Fix later
 
-| ID  | Item                                                                                | Why it waits                                                                         |
-| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| F-1 | Git history still holds an old `.claude/settings.json` (commit 66681d8)             | Contains no secrets; rewrite only if it ever does                                    |
-| F-2 | Remove ~20 unused UI dependencies (recharts, embla, cmdk, input-otp, …)             | No user impact; do before launch                                                     |
-| F-3 | `src/routes/index.tsx` is 727 lines; split into form, result and dialogs components | Works; refactor once tests cover the UI (`E-3`)                                      |
-| F-4 | `scripts/import-scripture.py` is dense one-letter Python; make it readable          | Runs correctly; tidy when adding categories                                          |
-| F-5 | Speaking a need (transcription) stays off                                           | Recordings can't be de-identified on the device                                      |
-| F-6 | Installable app (PWA manifest + offline page)                                       | After launch, if people ask                                                          |
-| F-7 | Kripalayam Plus membership (accounts, Razorpay, GST)                                | Needs its own decision record replacing 0004; only after free users return regularly |
-| F-8 | Add nine-day programmes 4–10                                                        | In batches of 3 after Release 2, as review capacity allows                           |
+| ID   | Item                                                                                                             | Why it waits                                                                         |
+| ---- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| F-1  | Git history still holds an old `.claude/settings.json` (commit 66681d8)                                          | Contains no secrets; rewrite only if it ever does                                    |
+| F-2  | Remove ~20 unused UI dependencies (recharts, embla, cmdk, input-otp, …)                                          | No user impact; do before launch                                                     |
+| F-3  | `src/routes/index.tsx` is 727 lines; split into form, result and dialogs components                              | Works; refactor once tests cover the UI (`E-3`)                                      |
+| F-4  | `scripts/import-scripture.py` is dense one-letter Python; make it readable                                       | Runs correctly; tidy when adding categories                                          |
+| F-5  | Speaking a need (transcription) stays off                                                                        | Recordings can't be de-identified on the device                                      |
+| F-6  | Installable app (PWA manifest + offline page)                                                                    | After launch, if people ask                                                          |
+| F-7  | Kripalayam Plus membership (accounts, Razorpay, GST)                                                             | Needs its own decision record replacing 0004; only after free users return regularly |
+| F-9  | 9 TypeScript errors under `tsc --noEmit` (Turnstile env access, ErrorPage typing in tests); build and tests pass | Pre-existing; add `tsc --noEmit` to CI (`E-1`) and fix then                          |
+| F-10 | AI SDK retries a failed LLM call twice by default (`maxRetries: 2`)                                              | Fine for 503s (unbilled); revisit if latency during outages is a problem             |
+| F-8  | Add nine-day programmes 4–10                                                                                     | In batches of 3 after Release 2, as review capacity allows                           |
 
 ---
 
 ## Done
 
-| Card | What                                                                               | When / commit        |
-| ---- | ---------------------------------------------------------------------------------- | -------------------- |
-| —    | Bilingual companion, preferences, sample prayer, clear-session flow                | 2026-11-26           |
-| —    | Local crisis safeguards and verified helplines                                     | 2026-11-26           |
-| —    | 35 passages each in WEB (English) and IRV (Malayalam), hashed from publisher files | 2026-11-26           |
-| —    | Content-free error reporting                                                       | 2026-11-26           |
-| —    | AI prayer with on-device removal of names, places, contacts                        | 2026-11-26           |
-| —    | Minister-voiced prayers, ElevenLabs voice with emotion tags                        | 2026-11-26           |
-| —    | Removed the old hosting platform; direct OpenAI and ElevenLabs; Cloudflare build   | 2026-11-27 · 50c70f7 |
-| —    | Turnstile and rate limits on prayer and speech                                     | 2026-12-02 · 5860171 |
-| —    | Ignore editor workspace file                                                       | 2026-12-02           |
-| —    | Plan, decision records 0001–0007, this board                                       | 2026-12-02           |
+| Card | What                                                                                                                                | When / commit        |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| —    | Bilingual companion, preferences, sample prayer, clear-session flow                                                                 | 2026-11-26           |
+| —    | Local crisis safeguards and verified helplines                                                                                      | 2026-11-26           |
+| —    | 35 passages each in WEB (English) and IRV (Malayalam), hashed from publisher files                                                  | 2026-11-26           |
+| —    | Content-free error reporting                                                                                                        | 2026-11-26           |
+| —    | AI prayer with on-device removal of names, places, contacts                                                                         | 2026-11-26           |
+| —    | Minister-voiced prayers, ElevenLabs voice with emotion tags                                                                         | 2026-11-26           |
+| —    | Removed the old hosting platform; direct OpenAI and ElevenLabs; Cloudflare build                                                    | 2026-11-27 · 50c70f7 |
+| —    | Turnstile and rate limits on prayer and speech                                                                                      | 2026-12-02 · 5860171 |
+| —    | Ignore editor workspace file                                                                                                        | 2026-12-02           |
+| V-1  | WaveSpeed probe: GPT models, JSON output, owner's voice EN+ML all pass                                                              | 2026-12-02           |
+| V-2  | Switched to WaveSpeed (one key); model comparison chose `openai/gpt-6.2-sol`; AI SDK error logging silenced; privacy text rewritten | 2026-12-02           |
+| —    | Plan, decision records 0001–0007, this board                                                                                        | 2026-12-02           |

@@ -13,7 +13,8 @@ import {
 } from "./prayer-rules";
 import { getSourcedPassages } from "./scripture";
 
-export const PRAYER_MODEL = "gpt-6-luna";
+// Chosen 2026-12-02 from scripts/compare-models.ts: most reliable safety and validation results.
+export const PRAYER_MODEL = "openai/gpt-6.2-sol";
 export type PrayerOutcome =
   | { status: "ok"; prayer: string; spoken: string; passageId: string | null }
   | { status: "crisis" | "unsafe" | "unavailable" | "busy" | "credits" };
@@ -102,6 +103,7 @@ export async function writePrayer(
   apiKey: string,
   signal?: AbortSignal,
   onAttempt?: (issues: string[]) => void,
+  model: string = PRAYER_MODEL,
 ): Promise<PrayerOutcome> {
   const passages = getSourcedPassages(request.language, request.tradition, request.category);
   const provider = createAiProvider(apiKey);
@@ -116,7 +118,9 @@ export async function writePrayer(
     try {
       const userContent: string = correction ? `${userTurn}\n\n${correction}` : userTurn;
       const result = streamText({
-        model: provider.responses(PRAYER_MODEL),
+        // WaveSpeed's Responses endpoint: in the 2026-12-02 comparison it gave the most reliable
+        // structured output for OpenAI and Gemini models. Anthropic models are not served on it.
+        model: provider.responses(model),
         instructions: system,
         messages: [{ role: "user", content: userContent }],
         output: Output.object({ schema: outputSchema }),
@@ -130,6 +134,9 @@ export async function writePrayer(
             include: ["reasoning.encrypted_content"],
           },
         },
+        // The library's default handler console.errors the whole failed request, which contains
+        // the need. Failures are handled by the catch below with fixed states only.
+        onError: () => {},
       });
       const output: z.infer<typeof outputSchema> = await result.output;
       if (output.safety !== "ok") return { status: output.safety };

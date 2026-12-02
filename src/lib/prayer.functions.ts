@@ -39,7 +39,7 @@ export const requestPrayer = createServerFn({ method: "POST" })
     const need = protectNeed(prayerInput.need).text;
     const local = assessLocalNeed(need);
     if (local !== "unavailable") return { status: local };
-    const apiKey = process.env["OPENAI_API_KEY"];
+    const apiKey = process.env["WAVESPEED_API_KEY"];
     const signingSecret = process.env["PLAYBACK_SIGNING_SECRET"];
     const turnstileSecret = process.env["TURNSTILE_SECRET_KEY"];
     if (!apiKey || !usablePlaybackSecret(signingSecret) || !turnstileSecret)
