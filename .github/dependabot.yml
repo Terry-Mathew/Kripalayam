@@ -1,0 +1,12 @@
+# Weekly dependency update checks for npm packages (bun.lock) and GitHub Actions versions.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

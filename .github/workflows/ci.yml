@@ -1,0 +1,42 @@
+# Continuous integration: runs the same checks AGENTS.md requires before every commit.
+# No secrets are used. WaveSpeed and Turnstile are never called here; tests mock them.
+name: CI
+
+on:
+  push:
+    branches: [main, remove-lovable]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Test, lint, typecheck, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies (locked)
+        run: bun install --frozen-lockfile
+
+      - name: Run tests
+        run: bun run test
+
+      - name: Run lint
+        run: bun run lint
+
+      - name: Run TypeScript check
+        run: ./node_modules/.bin/tsc --noEmit
+
+      - name: Build for Cloudflare Workers
+        run: bun run build

@@ -473,7 +473,7 @@ function Index() {
                 </Button>
               </p>
               <Turnstile
-                siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                siteKey={import.meta.env["VITE_TURNSTILE_SITE_KEY"]}
                 onToken={setHumanToken}
                 resetKey={humanCheck}
               />
@@ -592,7 +592,7 @@ function Index() {
                   </p>
                   <p className="mt-2">
                     {ml
-                      ? "AI സഹായത്തോടെ എഴുതിയത്. വിവേകത്തോടെ വായിക്കുക."
+                      ? "AI സഹായത്തോടെ എഴുതിയത്. വിവേകത്തോടെ വായിക്കുക. നിങ്ങളുടെ വൈദികനോ പാസ്റ്റർക്കോ പകരമല്ല."
                       : "Written with AI. Read with discernment; it is not a substitute for your pastor or priest."}
                   </p>
                 </details>
