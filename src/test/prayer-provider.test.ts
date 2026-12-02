@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const captured: { args?: Record<string, unknown> } = {};
+const captured: { args?: Record<string, unknown>; output?: unknown } = {};
 vi.mock("ai", async (importOriginal) => {
   const actual = await importOriginal<typeof import("ai")>();
   return {
@@ -8,12 +8,15 @@ vi.mock("ai", async (importOriginal) => {
     streamText: vi.fn((args: Record<string, unknown>) => {
       captured.args = args;
       return {
-        output: Promise.resolve({
-          safety: "crisis",
-          prayer: "",
-          spokenPrayer: "",
-          passageId: "none",
-        }),
+        output: Promise.resolve(
+          captured.output ?? {
+            safety: "unsafe",
+            supportNote: false,
+            prayer: "",
+            spokenPrayer: "",
+            passageId: "none",
+          },
+        ),
       };
     }),
   };
@@ -30,7 +33,16 @@ const request = {
   placeholders: [],
 };
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  captured.output = undefined;
+});
+
+const prayer = [
+  "Loving Father, I bring before You Your child, who is carrying a heavy weight tonight. Hold them gently and let them feel that they are not alone in this hour of sorrow and fear.",
+  "Lord Jesus, surround Your child with people who will listen and stay close. Give them courage to reach out to someone they trust, and give those around them patience, wisdom and kindness.",
+  "Holy Spirit, breathe peace into this night and strength into the morning. Quiet every anxious thought that keeps them awake, and remind them that this heavy hour will pass and that help is near. Guard Your child in body and mind, and let them know how deeply they are loved by You and by others. Amen.",
+].join("\n\n");
 
 describe("prayer provider", () => {
   it("calls WaveSpeed's OpenAI-compatible Responses endpoint with the chosen model", async () => {
@@ -55,5 +67,24 @@ describe("prayer provider", () => {
     expect(onError).toBeTypeOf("function");
     (onError as (event: { error: unknown }) => void)({ error: new Error("need text inside") });
     expect(consoleError).not.toHaveBeenCalled();
+  });
+
+  it("always writes the prayer for self-harm language and asks for the quiet support line", async () => {
+    captured.output = {
+      safety: "ok",
+      supportNote: true,
+      prayer,
+      spokenPrayer: prayer,
+      passageId: "none",
+    };
+    const outcome = await writePrayer(request, "key");
+    expect(outcome).toMatchObject({ status: "ok", supportNote: true });
+    const instructions = String(captured.args?.["instructions"]);
+    expect(instructions).toContain("supportNote");
+    expect(instructions).not.toContain('"crisis"');
+  });
+
+  it("still refuses unsafe requests", async () => {
+    expect(await writePrayer(request, "key")).toEqual({ status: "unsafe" });
   });
 });

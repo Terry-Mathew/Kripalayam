@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { speechRequest } from "@/lib/speech";
-import { synthesizeSpeech } from "@/lib/speech.server";
+import { SPEECH_TIMEOUT_MS, synthesizeSpeech } from "@/lib/speech.server";
 
 const mp3 = new Uint8Array([0x49, 0x44, 0x33, 1, 2, 3]);
 const base64 = btoa(String.fromCharCode(...mp3));
@@ -31,6 +31,11 @@ describe("prayer voice request", () => {
 });
 
 describe("synthesizeSpeech", () => {
+  it("waits long enough for a full Malayalam prayer (27 s measured) but below WaveSpeed's 110 s", () => {
+    expect(SPEECH_TIMEOUT_MS).toBeGreaterThanOrEqual(45_000);
+    expect(SPEECH_TIMEOUT_MS).toBeLessThan(110_000);
+  });
+
   it("returns decoded audio and deletes the task from WaveSpeed", async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(completed()).mockResolvedValueOnce(json({}));
     const result = await synthesizeSpeech("[calmly] Amen.", "key", fetcher);

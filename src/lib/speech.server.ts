@@ -1,6 +1,8 @@
 import { speechRequest, WAVESPEED_API } from "./speech";
 
-export const SPEECH_TIMEOUT_MS = 25_000;
+// A full Malayalam prayer (~750 characters) took 27 s on eleven-v3 in testing (2026-12-02).
+// WaveSpeed's sync mode allows ~110 s, so 60 s leaves room without hanging forever.
+export const SPEECH_TIMEOUT_MS = 60_000;
 const DELETE_TIMEOUT_MS = 5_000;
 const INSUFFICIENT_CREDITS = 1407;
 

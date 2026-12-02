@@ -119,3 +119,13 @@ Required before release. None of these has been verified for the direct provider
 - **Not deleted:** the audio file. It stayed downloadable from WaveSpeed's CloudFront storage 30 seconds after deletion, which matches WaveSpeed's documented 7-day retention for generated files.
 
 Kripalayam never sends that file link to the browser (audio comes back inline as base64), so only WaveSpeed holds it. The privacy text now says so. The next step is to ask WaveSpeed support in writing whether deletion also purges stored files (Kanban `P-1`).
+
+## Light crisis handling — 2026-12-02 (owner decision)
+
+Kripalayam is a prayer app, not a crisis service.
+
+- **Before:** self-harm or danger language replaced the prayer with a helpline dialog.
+- **Now:** the prayer is always written. One quiet line under it links 112 and Tele-MANAS 14416. Grief or sadness alone no longer triggers anything.
+- **Still refused:** unsafe requests (curses, stopping treatment, guaranteed cures or wealth).
+- **Where the line is decided:** both on the device (`assessLocalNeed`) and by the model (`supportNote`). The device check means the line shows even when the server fails.
+- **Browser check:** an invented self-harm need produced a fitting prayer plus the line.

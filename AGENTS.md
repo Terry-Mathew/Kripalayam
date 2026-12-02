@@ -36,7 +36,7 @@ Never log, return, or embed any of these values.
 - Never log prayer text or de-identified need text, including in errors, tests, and fixtures.
 - Never persist the need: it stays in transient React state. Device storage holds only language and tradition preferences.
 - No analytics or telemetry without the owner's approval.
-- Do not loosen the prayer safety rules: no quoted Scripture in generated prayers, no promised cures or outcomes, and crisis interruption stays in place. Prayer wording and safety logic change only with the owner's approval.
+- Do not loosen the prayer safety rules: no quoted Scripture in generated prayers, no promised cures or outcomes, and the prayer is always written: self-harm or danger language adds one quiet helpline line (112, Tele-MANAS 14416) under the prayer and never replaces it (owner decision 2026-12-02; Kripalayam is a prayer app, not a crisis service). Prayer wording and safety logic change only with the owner's approval.
 - Tests must pass before a commit (`bun run test`, `bun run lint`, `bun run build`).
 
 ## Project architecture

@@ -8,12 +8,12 @@ A personal sanctuary, not a church website, a religious social network or a gene
 
 ## Releases
 
-| Release | Pillar                   | What ships                                                                                | Record                                               |
-| ------- | ------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **1**   | Private spiritual refuge | Personal prayer + Listen, verse beside it, crisis safety, story-led home, Privacy & Trust | This plan                                            |
-| 2       | Daily spiritual practice | Daily scripture + reflection, 3 nine-day programmes, prayer library, blessings            | [0008](decisions/0008-product-scope-and-releases.md) |
-| 3       | Relationships            | Original bilingual articles on preparing for and living in marriage                       | [0008](decisions/0008-product-scope-and-releases.md) |
-| Later   | —                        | Membership, voice input, saved progress (each needs its own decision first)               | [0008](decisions/0008-product-scope-and-releases.md) |
+| Release | Pillar                   | What ships                                                                                                             | Record                                               |
+| ------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **1**   | Private spiritual refuge | Personal prayer + Listen, verse beside it, quiet helpline line for self-harm language, story-led home, Privacy & Trust | This plan                                            |
+| 2       | Daily spiritual practice | Daily scripture + reflection, 3 nine-day programmes, prayer library, blessings                                         | [0008](decisions/0008-product-scope-and-releases.md) |
+| 3       | Relationships            | Original bilingual articles on preparing for and living in marriage                                                    | [0008](decisions/0008-product-scope-and-releases.md) |
+| Later   | —                        | Membership, voice input, saved progress (each needs its own decision first)                                            | [0008](decisions/0008-product-scope-and-releases.md) |
 
 **Cut:** live two-way voice conversation, pay-per-prayer pricing, and a separate "Narrate" mode. Reasons are in [0008](decisions/0008-product-scope-and-releases.md).
 
@@ -64,7 +64,7 @@ Nothing personal is stored anywhere. Device storage holds only language and trad
 
 ## Where we are
 
-**Built (about 70% of a first release):** prayer writing in both languages, de-identification, validation, crisis interruption, 70 sourced verses, voice, Turnstile, rate limits, 81 passing tests.
+**Built (about 70% of a first release):** prayer writing in both languages, de-identification, validation, a quiet helpline line for self-harm language, 70 sourced verses, voice, Turnstile, rate limits, 81 passing tests.
 
 **Missing:** timeouts, security headers, new categories, a prayer-quality eval, CI, browser tests, staging and production deploys, public privacy/terms pages, pastoral review.
 

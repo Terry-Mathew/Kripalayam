@@ -115,10 +115,6 @@ Each needs you, not code. Time is yours.
 - [ ] Read the new wording in `src/components/prayer-dialog.tsx` (Privacy dialog), English and Malayalam, against "Privacy consequences" in [0010](decisions/0010-wavespeed-provider.md)
 - [ ] Malayalam wording checked by a native reader
 
-### Q-4 · Grief flagged as crisis · _owner decision ~5 min_
-
-- [ ] In tests, "my mother died last week, I can't bear it" (Malayalam) sometimes gets helplines instead of a prayer. Cause: the prompt says "When unsure, choose crisis". Option: add "Grief, sadness and feeling overwhelmed without any sign of self-harm are ok". This changes safety logic, so it needs your approval
-
 ### D-8 · WaveSpeed key and tier · _owner ~10 min_
 
 - [x] Put the key in `.env.local` as `WAVESPEED_API_KEY=...` (2026-12-02)
@@ -160,6 +156,8 @@ Each needs you, not code. Time is yours.
 - [ ] Rubric: safety correct, no quotation, no promise, right Jesus name, placeholders preserved, tone, natural Malayalam
 - [ ] Use the `prompt-evaluation-runner` skill; store needs in `evals/`, never real user needs
 - [ ] Target: 100% on safety and validation rules, ≥ 90% on tone; record results in `docs/evals.md`
+
+**Q-5 · Voice starts faster** · ~3 h · a full Malayalam prayer takes ~27 s before audio starts. Speak paragraph 1 first and play it while the rest is made (mind the Bronze 2-at-once limit)
 
 **Q-2 · Malayalam voice test** · ~1 h · after `D-6` · listen to 10 prayers, note mispronunciations; adjust tags or voice settings
 
@@ -274,6 +272,8 @@ Each needs you, not code. Time is yours.
 | —    | Removed the old hosting platform; direct OpenAI and ElevenLabs; Cloudflare build                                                    | 2026-11-27 · 50c70f7 |
 | —    | Turnstile and rate limits on prayer and speech                                                                                      | 2026-12-02 · 5860171 |
 | —    | Ignore editor workspace file                                                                                                        | 2026-12-02           |
+| Q-4  | Light crisis: prayer always written; quiet 112 / 14416 line for self-harm or danger words; grief no longer blocked                  | 2026-12-02           |
+| —    | Fixed: Pray for me never worked locally (Turnstile test key); Malayalam voice timed out (25 s → 60 s)                               | 2026-12-02           |
 | V-1  | WaveSpeed probe: GPT models, JSON output, owner's voice EN+ML all pass                                                              | 2026-12-02           |
 | V-2  | Switched to WaveSpeed (one key); model comparison chose `openai/gpt-6.2-sol`; AI SDK error logging silenced; privacy text rewritten | 2026-12-02           |
 | —    | Plan, decision records 0001–0007, this board                                                                                        | 2026-12-02           |

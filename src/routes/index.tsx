@@ -93,6 +93,8 @@ function Index() {
     shared: string;
     grant: PlaybackGrant;
   } | null>(null);
+  // Self-harm or danger language adds one quiet helpline line; it never replaces the prayer.
+  const [supportNote, setSupportNote] = useState(false);
   const requestCount = useRef(0);
   const pray = useServerFn(requestPrayer);
   const [dialog, setDialog] = useState<PrayerDialogKind>(null);
@@ -143,6 +145,7 @@ function Index() {
     setNotice(null);
     setDialog(null);
     setResult(null);
+    setSupportNote(false);
     setPending(false);
     inputRef.current?.focus();
   }
@@ -161,10 +164,11 @@ function Index() {
     if (pending) return;
     setSample(false);
     const decision = assessLocalNeed(need);
-    if (decision === "crisis" || decision === "unsafe") {
-      setDialog(decision);
+    if (decision === "unsafe") {
+      setDialog("unsafe");
       return;
     }
+    setSupportNote(decision === "crisis");
     if (!tradition) {
       setNotice("tradition");
       return;
@@ -209,9 +213,9 @@ function Index() {
             signature: response.signature,
           },
         });
+        if (response.supportNote) setSupportNote(true);
         reveal();
-      } else if (response.status === "crisis" || response.status === "unsafe")
-        setDialog(response.status);
+      } else if (response.status === "unsafe") setDialog("unsafe");
       else setNotice(response.status);
     } catch {
       if (id === requestCount.current) setNotice("unavailable");
@@ -526,6 +530,7 @@ function Index() {
                 </div>
               )}
             </form>
+            {supportNote && !result && <SupportNote ml={ml} />}
             <div className="mt-8 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
               <HeartHandshake className="mt-0.5 size-3.5 shrink-0" />
               <p>
@@ -574,6 +579,7 @@ function Index() {
                     <p key={index}>{paragraph}</p>
                   ))}
                 </div>
+                {supportNote && <SupportNote ml={ml} />}
                 <PrayerPlayer language={language} grant={result.grant} />
                 <details className="mt-4 text-[11px] leading-5 text-muted-foreground">
                   <summary className="cursor-pointer">
@@ -723,5 +729,28 @@ function Index() {
       </footer>
       <PrayerDialog kind={dialog} language={language} onClose={() => setDialog(null)} />
     </div>
+  );
+}
+
+// One quiet line, shown when the need mentions self-harm or danger. Kripalayam is a prayer app,
+// not a crisis service: the prayer is always written, and this line points to real help.
+function SupportNote({ ml }: { ml: boolean }) {
+  return (
+    <p
+      className="mt-6 rounded-md border border-border bg-secondary/60 px-4 py-3 text-xs leading-6"
+      role="note"
+    >
+      {ml
+        ? "നിങ്ങൾ അപകടത്തിലാണെങ്കിലോ ജീവിതം അവസാനിപ്പിക്കാൻ ചിന്തിക്കുന്നുണ്ടെങ്കിലോ, ദയവായി "
+        : "If you are in danger or thinking of ending your life, please call "}
+      <a className="font-medium underline" href="tel:112">
+        112
+      </a>
+      {ml ? " (അടിയന്തരം) അല്ലെങ്കിൽ ടെലി-മനസ് " : " (emergency) or Tele-MANAS "}
+      <a className="font-medium underline" href="tel:14416">
+        14416
+      </a>
+      {ml ? " (സൗജന്യം, എപ്പോഴും) വിളിക്കുക." : " (free, any time)."}
+    </p>
   );
 }

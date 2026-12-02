@@ -20,7 +20,7 @@ Each prayer costs one OpenAI call, and each Listen costs up to two ElevenLabs ca
 
 ## Rules
 
-- **Crisis needs are never blocked.** The crisis check runs before Turnstile and rate limits, so a person in crisis always sees helpline numbers. Keep that order.
+- **The helpline line never depends on the server.** The device detects self-harm or danger words and shows the 112 / Tele-MANAS 14416 line even if the prayer request is rate-limited or fails. (Owner decision 2026-12-02: the prayer is always written; the line is added, never a replacement.)
 - **Fail closed in production.** If the rate-limit binding is missing on a deployed Worker, refuse the request. Local dev skips it.
 - **No IPs in logs.** The IP is used only as the rate-limit key and never written anywhere.
 - **Friendly limits.** A limited user sees "Many people are praying right now, please try again in a minute", never an error code. The player still lacks a 429 message (card `H-3`).

@@ -24,21 +24,21 @@ export type PrayerResponse =
       passageId: string | null;
       expires: number;
       signature: string;
+      supportNote: boolean;
     }
-  | { status: "crisis" | "unsafe" | "unavailable" | "busy" | "credits" };
+  | { status: "unsafe" | "unavailable" | "busy" | "credits" };
 
 export const requestPrayer = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => input.parse(data))
   .handler(async ({ data }): Promise<PrayerResponse> => {
     setResponseHeader("Cache-Control", "no-store");
-    // Defense in depth: the device already removed details; strip any contact
-    // details again and re-run the crisis prefilter before any AI call.
-    // Crisis and unsafe needs are answered before the rate limit and the human check, so nobody in
-    // crisis is blocked by a CAPTCHA or a busy limiter.
+    // Defense in depth: the device already removed details; strip any contact details again and
+    // re-run the local check. Unsafe requests are refused before any AI call. Self-harm or danger
+    // language never blocks the prayer; it only adds the quiet helpline line (supportNote).
     const { turnstileToken, ...prayerInput } = data;
     const need = protectNeed(prayerInput.need).text;
     const local = assessLocalNeed(need);
-    if (local !== "unavailable") return { status: local };
+    if (local === "unsafe") return { status: "unsafe" };
     const apiKey = process.env["WAVESPEED_API_KEY"];
     const signingSecret = process.env["PLAYBACK_SIGNING_SECRET"];
     const turnstileSecret = process.env["TURNSTILE_SECRET_KEY"];
@@ -54,6 +54,7 @@ export const requestPrayer = createServerFn({ method: "POST" })
       apiKey,
     );
     if (outcome.status !== "ok") return outcome;
+    const supportNote = outcome.supportNote || local === "crisis";
     const expires = Date.now() + PLAYBACK_LIFETIME_MS;
     const signature = await signPlayback(signingSecret, {
       spoken: outcome.spoken,
@@ -61,5 +62,5 @@ export const requestPrayer = createServerFn({ method: "POST" })
       passageId: outcome.passageId,
       expires,
     });
-    return { ...outcome, expires, signature };
+    return { ...outcome, supportNote, expires, signature };
   });
