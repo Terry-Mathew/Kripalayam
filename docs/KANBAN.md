@@ -47,6 +47,7 @@ Done when: securityheaders.com grade A on staging, nothing broken in the browser
 
 - [ ] Player: handle 429 (busy) and 504 (timeout) with translated copy
 - [ ] Form: if the Turnstile token is not ready, show "Just a moment, checking you're not a robot…" instead of "unavailable"
+- [ ] "Choose your Bible tradition first" is easy to miss under the button; make it obvious (or pre-select / ask inline)
 - [ ] Offline: detect `navigator.onLine === false` and show an offline message
 - [ ] Test each state in English and Malayalam
 
@@ -112,6 +113,7 @@ Each needs you, not code. Time is yours.
 
 ### S-2 · Review the rewritten privacy text · _owner ~5 min_
 
+- [x] Owner approved the English wording (2026-12-02)
 - [ ] Read the new wording in `src/components/prayer-dialog.tsx` (Privacy dialog), English and Malayalam, against "Privacy consequences" in [0010](decisions/0010-wavespeed-provider.md)
 - [ ] Malayalam wording checked by a native reader
 

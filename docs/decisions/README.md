@@ -13,6 +13,7 @@ Each file records one engineering decision: what was chosen, why, what was rejec
 | [0007](0007-prayer-categories.md)              | Prayer categories: add exams, relationships, travel/accidents | Proposed (owner confirms the list)        |
 | [0008](0008-product-scope-and-releases.md)     | Product scope and releases                                    | Proposed (owner confirms)                 |
 | [0009](0009-editorial-content-architecture.md) | Editorial content architecture                                | Proposed (Release 2)                      |
-| [0010](0010-wavespeed-provider.md)             | WaveSpeed as the single AI provider                           | Proposed (probe + owner privacy decision) |
+| [0010](0010-wavespeed-provider.md)             | WaveSpeed as the single AI provider                           | Accepted (switched; voice on eleven-v4)   |
+| [0011](0011-backend-architecture.md)           | Backend architecture: one Worker, cache only public files     | Proposed (owner approves uptime + deploy) |
 
 Statuses: **Proposed** (waiting for the owner), **Accepted**, **Replaced by #NNNN**.

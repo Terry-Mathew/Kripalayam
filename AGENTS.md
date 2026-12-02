@@ -1,5 +1,7 @@
 # Kripalayam — project guide
 
+**Start with `docs/HANDOVER.md`**: current state, next work, open owner decisions, and how agents (Claude, Gemini, others) coordinate. Live tasks are on `docs/KANBAN.md`.
+
 ## Stack
 
 - TanStack Start (file-based routes in `src/routes/`, server functions, `src/server.ts` SSR error wrapper)
