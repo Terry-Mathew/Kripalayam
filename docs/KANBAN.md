@@ -7,7 +7,7 @@ Single source of truth for what is done, in progress, and next. Update it in the
 - One card in **In progress** at a time.
 - A card moves to **Done** only when every task box is ticked and its "Done when" check passes. Write the date and commit.
 - Anything found mid-work that is out of scope goes to **Fix later** with a one-line reason. Never drop it silently.
-- Card IDs never change. Letters: `D` deploy/accounts · `H` hardening · `C` content · `Q` quality · `E` engineering process · `P` privacy/legal · `L` launch · `F` fix later.
+- Card IDs never change. Letters: `S` scope · `W` website · `R2`/`R3` later releases · `D` deploy/accounts · `H` hardening · `C` content · `Q` quality · `E` engineering process · `P` privacy/legal · `L` launch · `F` fix later.
 - Estimates are for the agent doing the work, unless marked _owner_.
 
 Last updated: 2026-12-02
@@ -108,10 +108,19 @@ Each needs you, not code. Time is yours.
 
 - [ ] Choose an option in [0003](decisions/0003-bible-editions.md) "Open question"
 
+### S-0 · Confirm product scope · _owner ~10 min_
+
+- [ ] Approve or edit the release split and the "Cut" list in [0008](decisions/0008-product-scope-and-releases.md) (Converse cut, pay-per-prayer cut, 3 programmes first)
+
+### S-1 · Default language · _owner ~2 min_
+
+- [ ] Kerala-first launch with Malayalam as the default? (yes / no)
+
 ### P-3 · Pastoral reviewer · _owner, time varies_
 
 - [ ] Find a priest or pastor (ideally one who reads Malayalam) to review every passage and 10 sample prayers per language
 - [ ] Their approval flips `reviewStatus` to `approved`; record their name/role in `docs/privacy-release.md` with their permission
+- [ ] Ask whether they can also review Release 2 content (54 programme pieces + library prayers), using the framework in [0008](decisions/0008-product-scope-and-releases.md)
 
 ---
 
@@ -176,6 +185,23 @@ Each needs you, not code. Time is yours.
 
 **P-4 · Lawyer check** · _owner_ · 30-min consult on CC BY-SA attribution and the India DPDP Act notice
 
+### Phase 6b — Website (Release 1 additions from [0008](decisions/0008-product-scope-and-releases.md))
+
+**W-1 · Story-led home page** · ~4 h · after `S-0`
+
+- [ ] Draft 4–5 short sections in English: hero, how a prayer works, the philosophy in one paragraph, privacy promise, start praying
+- [ ] Malayalam written natively by the owner or a writer, not translated by machine
+- [ ] Use the `frontend-design` skill; keep the sanctuary feel (no service catalogue)
+- [ ] Phone first: check at 390 px
+
+**W-2 · Privacy & Trust page** · ~2 h · merges with `P-2`; plain words: what leaves the device, what each provider sees, what is never kept, what we cannot promise
+
+**W-3 · Malayalam AI disclosure matches English** · ~15 min · the Malayalam line under each prayer lacks "not a substitute for your pastor or priest" (`src/routes/index.tsx:589`)
+
+**W-4 · Malayalam default** · ~30 min · after `S-1`; default `useState<Language>` to `ml` when no saved preference; update tests
+
+**W-5 · Footer** · ~1 h · language switch, Privacy, Terms, Scripture credits, helplines
+
 ### Phase 7 — Launch
 
 **L-1 · Pre-release gate** · ~1 h · run the `pre-release-verification` skill on the exact release commit
@@ -185,16 +211,39 @@ Each needs you, not code. Time is yours.
 
 ---
 
+## Release 2 — Daily practice (after launch; see [0008](decisions/0008-product-scope-and-releases.md), [0009](decisions/0009-editorial-content-architecture.md))
+
+**R2-1 · Content system** · ~4 h · `content/` folder, frontmatter schema, tests (both languages, approved-only in production, valid passage IDs, prayer bodies pass `validatePrayer`)
+**R2-2 · Language in the URL** · ~3 h · `/en/…` and `/ml/…` routes; switch keeps the page
+**R2-3 · Grow the Scripture collection** · ~2 h · passages for daily rotation and the 3 programmes, imported by script, never typed
+**R2-4 · Daily scripture + reflection page** · ~3 h · date-based pick; reflections written and reviewed
+**R2-5 · Nine-day programmes: Peace, Strength in difficult times, Gratitude** · writing: _owner/writer_; build ~4 h · one link per day, no stored progress
+**R2-6 · Prayer library** · writing: _owner/writer_; build ~2 h · morning, evening, family, marriage, children, difficult times, health, thanksgiving
+**R2-7 · Pre-recorded audio** · ~3 h · script generates each approved piece once with the owner's voice; served as static files
+**R2-8 · Blessing mode** · ~4 h · new mode in the prayer pipeline for occasions; same validation, eval set extended
+**R2-9 · Our Philosophy page** · ~1 h
+
+## Release 3 — Relationships library
+
+**R3-1 · Topic list and outlines** · _owner_ · 9 topics from [0008](decisions/0008-product-scope-and-releases.md); source reading only, nothing copied
+**R3-2 · Article template** · ~2 h · every article ends with real-help links; abuse/infidelity articles show domestic-violence helplines
+**R3-3 · Verify domestic-violence helplines** · ~30 min · e.g. women's helpline 181 and Kerala services; official sources only
+**R3-4 · Relationships section** · ~3 h · list + article pages, both languages
+
+---
+
 ## Fix later
 
-| ID  | Item                                                                                | Why it waits                                      |
-| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------- |
-| F-1 | Git history still holds an old `.claude/settings.json` (commit 66681d8)             | Contains no secrets; rewrite only if it ever does |
-| F-2 | Remove ~20 unused UI dependencies (recharts, embla, cmdk, input-otp, …)             | No user impact; do before launch                  |
-| F-3 | `src/routes/index.tsx` is 727 lines; split into form, result and dialogs components | Works; refactor once tests cover the UI (`E-3`)   |
-| F-4 | `scripts/import-scripture.py` is dense one-letter Python; make it readable          | Runs correctly; tidy when adding categories       |
-| F-5 | Speaking a need (transcription) stays off                                           | Recordings can't be de-identified on the device   |
-| F-6 | Installable app (PWA manifest + offline page)                                       | After launch, if people ask                       |
+| ID  | Item                                                                                | Why it waits                                                                         |
+| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| F-1 | Git history still holds an old `.claude/settings.json` (commit 66681d8)             | Contains no secrets; rewrite only if it ever does                                    |
+| F-2 | Remove ~20 unused UI dependencies (recharts, embla, cmdk, input-otp, …)             | No user impact; do before launch                                                     |
+| F-3 | `src/routes/index.tsx` is 727 lines; split into form, result and dialogs components | Works; refactor once tests cover the UI (`E-3`)                                      |
+| F-4 | `scripts/import-scripture.py` is dense one-letter Python; make it readable          | Runs correctly; tidy when adding categories                                          |
+| F-5 | Speaking a need (transcription) stays off                                           | Recordings can't be de-identified on the device                                      |
+| F-6 | Installable app (PWA manifest + offline page)                                       | After launch, if people ask                                                          |
+| F-7 | Kripalayam Plus membership (accounts, Razorpay, GST)                                | Needs its own decision record replacing 0004; only after free users return regularly |
+| F-8 | Add nine-day programmes 4–10                                                        | In batches of 3 after Release 2, as review capacity allows                           |
 
 ---
 

@@ -1,6 +1,23 @@
 # Kripalayam — build plan
 
-## What the app does
+## Positioning
+
+> **A quiet place for faith, relationships and life's important moments.**
+
+A personal sanctuary, not a church website, a religious social network or a generic AI chatbot. Christian in its values, without a Bible answer to every question. English and Malayalam are equal, each written natively. The AI is always disclosed as an AI companion, never as a priest.
+
+## Releases
+
+| Release | Pillar                   | What ships                                                                                | Record                                               |
+| ------- | ------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **1**   | Private spiritual refuge | Personal prayer + Listen, verse beside it, crisis safety, story-led home, Privacy & Trust | This plan                                            |
+| 2       | Daily spiritual practice | Daily scripture + reflection, 3 nine-day programmes, prayer library, blessings            | [0008](decisions/0008-product-scope-and-releases.md) |
+| 3       | Relationships            | Original bilingual articles on preparing for and living in marriage                       | [0008](decisions/0008-product-scope-and-releases.md) |
+| Later   | —                        | Membership, voice input, saved progress (each needs its own decision first)               | [0008](decisions/0008-product-scope-and-releases.md) |
+
+**Cut:** live two-way voice conversation, pay-per-prayer pricing, and a separate "Narrate" mode. Reasons are in [0008](decisions/0008-product-scope-and-releases.md).
+
+## What Release 1 does
 
 A person writes what they are going through (an exam, an illness, a relationship, an accident, grief, anything), chooses English or Malayalam, and receives a short prayer written as a pastor or priest praying for them. A comforting Bible verse from a checked source is shown beside it, and the prayer can be read aloud.
 
@@ -33,15 +50,17 @@ Nothing personal is stored anywhere. Device storage holds only language and trad
 
 ## Decisions (read these first)
 
-| Question                     | Answer                                                             | Record                                              |
-| ---------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- |
-| Which tech stack?            | Keep TanStack Start + React on Cloudflare Workers                  | [0001](decisions/0001-tech-stack.md)                |
-| Do we need RAG?              | No. About 5 reviewed verses per category, stored in the repo       | [0002](decisions/0002-no-rag.md)                    |
-| Do we need a Bible licence?  | Not for the editions chosen; attribution is required for Malayalam | [0003](decisions/0003-bible-editions.md)            |
-| Database or login?           | Not for the first release                                          | [0004](decisions/0004-no-database-no-auth.md)       |
-| How do we stop credit abuse? | Seven layers, from Turnstile to hard spend caps                    | [0005](decisions/0005-abuse-and-cost-protection.md) |
-| How do we stop crashes?      | Timeouts, security headers, a message for every failure, CI        | [0006](decisions/0006-reliability-and-security.md)  |
-| Which categories?            | 10, adding exams, relationships, travel/accidents                  | [0007](decisions/0007-prayer-categories.md)         |
+| Question                           | Answer                                                             | Record                                                   |
+| ---------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| Which tech stack?                  | Keep TanStack Start + React on Cloudflare Workers                  | [0001](decisions/0001-tech-stack.md)                     |
+| Do we need RAG?                    | No. About 5 reviewed verses per category, stored in the repo       | [0002](decisions/0002-no-rag.md)                         |
+| Do we need a Bible licence?        | Not for the editions chosen; attribution is required for Malayalam | [0003](decisions/0003-bible-editions.md)                 |
+| Database or login?                 | Not for the first release                                          | [0004](decisions/0004-no-database-no-auth.md)            |
+| How do we stop credit abuse?       | Seven layers, from Turnstile to hard spend caps                    | [0005](decisions/0005-abuse-and-cost-protection.md)      |
+| How do we stop crashes?            | Timeouts, security headers, a message for every failure, CI        | [0006](decisions/0006-reliability-and-security.md)       |
+| Which categories?                  | 10, adding exams, relationships, travel/accidents                  | [0007](decisions/0007-prayer-categories.md)              |
+| What ships when; what is cut?      | Three releases; Converse and pay-per-prayer cut                    | [0008](decisions/0008-product-scope-and-releases.md)     |
+| Where does editorial content live? | Markdown in the repo, reviewed, audio recorded once                | [0009](decisions/0009-editorial-content-architecture.md) |
 
 ## Where we are
 
@@ -53,17 +72,17 @@ Nothing personal is stored anywhere. Device storage holds only language and trad
 
 Times are agent working time, excluding owner tasks and waiting.
 
-| Phase | Goal                                              | Cards                       | Time   |
-| ----- | ------------------------------------------------- | --------------------------- | ------ |
-| 1     | Harden: nothing hangs, nothing leaks              | H-1…H-5, E-1                | ~6 h   |
-| 2     | Content: new categories and the Catholic decision | C-1…C-3                     | ~4 h   |
-| 3     | Quality: prayers measured, voice tested           | Q-1…Q-3                     | ~4 h   |
-| 4     | Deploy to staging, behind caps and WAF            | D-2, D-3, D-5, D-7          | ~2.5 h |
-| 5     | Test: browser, accessibility, load                | E-2…E-5                     | ~6 h   |
-| 6     | Privacy and legal pages                           | P-1, P-2 (+ owner P-3, P-4) | ~3 h   |
-| 7     | Launch                                            | L-1…L-4                     | ~2 h   |
+| Phase | Goal                                              | Cards                                | Time   |
+| ----- | ------------------------------------------------- | ------------------------------------ | ------ |
+| 1     | Harden: nothing hangs, nothing leaks              | H-1…H-5, E-1                         | ~6 h   |
+| 2     | Content: new categories and the Catholic decision | C-1…C-3                              | ~4 h   |
+| 3     | Quality: prayers measured, voice tested           | Q-1…Q-3                              | ~4 h   |
+| 4     | Deploy to staging, behind caps and WAF            | D-2, D-3, D-5, D-7                   | ~2.5 h |
+| 5     | Test: browser, accessibility, load                | E-2…E-5                              | ~6 h   |
+| 6     | Privacy, legal, story-led home page               | P-1, P-2, W-1…W-5 (+ owner P-3, P-4) | ~12 h  |
+| 7     | Launch                                            | L-1…L-4                              | ~2 h   |
 
-**Total about 28 hours of build work**, roughly 4–5 working days, plus owner tasks. The longest external wait is usually the pastoral reviewer (`P-3`), so start that now.
+**Release 1 total: about 37 hours of build work** (28 h + 9 h website cards), roughly 5–6 working days, plus owner tasks. The longest external wait is usually the pastoral reviewer (`P-3`), so start that now.
 
 The live board is [KANBAN.md](KANBAN.md).
 
