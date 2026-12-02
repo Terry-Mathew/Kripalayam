@@ -110,3 +110,12 @@ Required before release. None of these has been verified for the direct provider
 - The in-app privacy text no longer says providers keep no copy. It now says Kripalayam keeps none, and that WaveSpeed and the model provider may keep request records under their own terms. Malayalam wording needs native review.
 - Fixed: the AI SDK's default error handler printed failed requests, including the de-identified need, to the console. It is now silenced and tested.
 - Still to verify before release: WaveSpeed's actual retention for LLM requests, and Cloudflare logging (Kanban `P-1`).
+
+## Voice deletion verified — 2026-12-02
+
+`bun scripts/verify-voice-deletion.ts` made one recording of invented text, then deleted it the way the app does.
+
+- **Deleted:** the task record. It returns `status: "deleted"` with no outputs.
+- **Not deleted:** the audio file. It stayed downloadable from WaveSpeed's CloudFront storage 30 seconds after deletion, which matches WaveSpeed's documented 7-day retention for generated files.
+
+Kripalayam never sends that file link to the browser (audio comes back inline as base64), so only WaveSpeed holds it. The privacy text now says so. The next step is to ask WaveSpeed support in writing whether deletion also purges stored files (Kanban `P-1`).

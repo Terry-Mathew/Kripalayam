@@ -18,6 +18,16 @@ describe("Turnstile verification", () => {
     expect(await verifyTurnstile(TOKEN, SECRET)).toBe(true);
   });
 
+  it("accepts Cloudflare's always-pass test secret, which returns no action, for local development", async () => {
+    stubSiteverify({ success: true, hostname: "example.com" });
+    expect(await verifyTurnstile(TOKEN, "1x0000000000000000000000000000000AA")).toBe(true);
+  });
+
+  it("still requires the action for a real secret", async () => {
+    stubSiteverify({ success: true, hostname: "example.com" });
+    expect(await verifyTurnstile(TOKEN, SECRET)).toBe(false);
+  });
+
   it("rejects a token issued for a different action", async () => {
     stubSiteverify({ success: true, action: "login" });
     expect(await verifyTurnstile(TOKEN, SECRET)).toBe(false);
