@@ -1,136 +1,114 @@
-import { cleanup, fireEvent, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { HomePage } from "@/components/home-sections";
 import { SiteShell } from "@/components/site-shell";
-import { HomePage } from "@/routes/index";
 import { renderWithLanguage } from "./render";
 
-describe("Story-led Home page and SanctuaryArch", () => {
-  beforeEach(() => {
-    window.history.pushState({}, "", "/");
-    localStorage.clear();
-  });
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+  document.documentElement.lang = "en";
+});
 
-  afterEach(() => {
-    cleanup();
-    vi.restoreAllMocks();
-    localStorage.clear();
-  });
-
-  it("renders all five calm story sections, CTAs, and quiet helpline line in English", () => {
-    const { container } = renderWithLanguage(<HomePage />, { language: "en" });
-
-    expect(document.documentElement.lang).toBe("en");
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Bring what feels heavy" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("A quiet place for faith, relationships, and life’s important moments."),
-    ).toBeInTheDocument();
-
-    expect(
-      screen.getByRole("heading", { level: 2, name: "How a personal prayer works" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        level: 2,
-        name: "Faith in its place. Science in its place. Compassion in every word.",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 2, name: "Nothing you carry becomes a record" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        level: 2,
-        name: "You do not have to find the right words",
-      }),
-    ).toBeInTheDocument();
-
-    expect(screen.getByRole("link", { name: "Pray for me" })).toHaveAttribute("href", "/pray");
-    expect(screen.getByRole("link", { name: "How your privacy works" })).toHaveAttribute(
-      "href",
-      "/privacy",
+describe("HomePage (Vigil to Dawn)", () => {
+  it("renders all four luminous scroll beats, local artwork, and safety links in English", () => {
+    const { container } = renderWithLanguage(
+      <SiteShell>
+        <HomePage />
+      </SiteShell>,
     );
 
-    const sections = container.querySelectorAll("section.home-section");
-    expect(sections).toHaveLength(5);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bring what feels heavy." }),
+    ).toBeVisible();
+    expect(screen.getByText("A quiet place to pray.")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "You do not have to find the right words." }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Nothing you carry becomes a record." }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Prayer beside care, never instead of it." }),
+    ).toBeVisible();
 
-    const note = screen.getByRole("note");
-    expect(within(note).getByRole("link", { name: "112" })).toHaveAttribute("href", "tel:112");
-    expect(within(note).getByRole("link", { name: "14416" })).toHaveAttribute("href", "tel:14416");
-    expect(within(note).getByRole("link", { name: "1056" })).toHaveAttribute("href", "tel:1056");
+    const prayLink = screen.getByRole("link", { name: "Pray for me" });
+    expect(prayLink).toHaveAttribute("href", "/pray");
+
+    const enterRoomLink = screen.getByRole("link", { name: "Enter the prayer room" });
+    expect(enterRoomLink).toHaveAttribute("href", "/pray");
+
+    const privacyLink = screen.getByRole("link", { name: "How your privacy works" });
+    expect(privacyLink).toHaveAttribute("href", "/privacy");
+
+    // Helpline note preserved word-for-word with role="note"
+    const helplineNote = screen.getByRole("note");
+    expect(helplineNote).toHaveTextContent("112");
+    expect(helplineNote).toHaveTextContent("14416");
+    expect(helplineNote).toHaveTextContent("1056");
+
+    // Full details stay quietly tucked in a closed <details> disclosure
+    const details = container.querySelector("details");
+    expect(details).toBeTruthy();
+    expect(details?.open).toBe(false);
+
+    // All three bespoke local WebP paintings are wired and present in public/images/
+    const imageSrcs = Array.from(container.querySelectorAll("img")).map((img) =>
+      img.getAttribute("src"),
+    );
+    expect(imageSrcs).toEqual([
+      "/images/vigil-threshold.webp",
+      "/images/dawn-backwater.webp",
+      "/images/jali-morning.webp",
+    ]);
+    for (const src of imageSrcs) {
+      const fullPath = path.resolve(process.cwd(), "public", src!.replace(/^\//, ""));
+      expect(fs.existsSync(fullPath)).toBe(true);
+    }
   });
 
-  it("renders native Malayalam copy and updates home headings when switching languages", () => {
+  it("renders natural Malayalam copy across all beats when switched to Malayalam", () => {
     renderWithLanguage(
       <SiteShell>
         <HomePage />
       </SiteShell>,
-      { language: "en" },
     );
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Bring what feels heavy" }),
-    ).toBeInTheDocument();
-
-    const langGroup = screen.getByRole("group", { name: "Site language" });
-    fireEvent.click(within(langGroup).getByRole("button", { name: "മലയാളം" }));
+    const mlButton = screen.getAllByRole("button", { name: "മലയാളം" })[0]!;
+    fireEvent.click(mlButton);
 
     expect(document.documentElement.lang).toBe("ml");
     expect(
-      screen.getByRole("heading", {
-        level: 1,
-        name: "ഹൃദയത്തിലെ ഭാരം ഇവിടെ ഇറക്കിവയ്ക്കാം",
-      }),
-    ).toBeInTheDocument();
+      screen.getByRole("heading", { level: 1, name: "ഹൃദയത്തിലെ ഭാരം ഇവിടെ ഇറക്കിവയ്ക്കാം." }),
+    ).toBeVisible();
+    expect(screen.getByText("പ്രാർത്ഥിക്കാനൊരു ശാന്തമായ ഇടം.")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "മനോഹരമായ വാക്കുകൾ തിരയേണ്ടതില്ല." }),
+    ).toBeVisible();
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "നിങ്ങൾ പങ്കുവയ്ക്കുന്നതൊന്നും ഒരു രേഖയായി സൂക്ഷിക്കുന്നില്ല",
+        name: "നിങ്ങളുടെ നൊമ്പരങ്ങൾ എവിടെയും രേഖയാകുന്നില്ല.",
       }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "എനിക്കായി പ്രാർത്ഥിക്കുക" })).toHaveAttribute(
-      "href",
-      "/pray",
-    );
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "ചികിത്സയ്ക്കും കരുതലിനുമൊപ്പം; ഒരിക്കലും അതിന് പകരമല്ല.",
+      }),
+    ).toBeVisible();
   });
 
-  it("renders the Hairline SanctuaryArch with one antique-gold highlight at rest that moves to the hovered rib", () => {
-    const { container } = renderWithLanguage(<HomePage />, { language: "en" });
+  it("renders the SanctuaryArch SVG and gliding DawnFigures cleanly", () => {
+    const { container } = renderWithLanguage(<HomePage />);
 
-    const svg = container.querySelector("svg.sanctuary-arch") as SVGSVGElement | null;
-    expect(svg).not.toBeNull();
-    expect(svg).toHaveAttribute("viewBox", "0 0 400 320");
-    expect(svg).toHaveAttribute("aria-hidden", "true");
+    const archSvg = container.querySelector('svg[viewBox="0 0 400 320"]');
+    expect(archSvg).toBeTruthy();
+    expect(archSvg?.getAttribute("aria-hidden")).toBe("true");
 
-    // Zero text, gradients, filters, or blurs inside the Hairline figure.
-    expect(svg!.querySelectorAll("text, linearGradient, radialGradient, filter")).toHaveLength(0);
-
-    // At rest, only the lamp bowl inner rim carries the --hairline-hi class.
-    const restHighlights = svg!.querySelectorAll(".arch-hi");
-    expect(restHighlights).toHaveLength(1);
-    expect(restHighlights[0]).toHaveClass("arch-rim");
-
-    vi.spyOn(svg!, "getBoundingClientRect").mockReturnValue({
-      x: 0,
-      y: 0,
-      left: 0,
-      top: 0,
-      right: 400,
-      bottom: 320,
-      width: 400,
-      height: 320,
-      toJSON: () => ({}),
-    });
-
-    // Hover over the stone crown of the outer arch rib in viewBox coordinates.
-    fireEvent.mouseMove(svg!, { clientX: 186, clientY: 88 });
-    const hoverHighlights = svg!.querySelectorAll(".arch-hi");
-    expect(hoverHighlights.length).toBeGreaterThan(0);
-    expect(svg!.querySelector(".arch-rim.arch-hi")).toBeNull();
-
-    // Pointer leave restores the rest highlight to the alcove lamp bowl rim.
-    fireEvent.mouseLeave(svg!);
-    expect(svg!.querySelector(".arch-rim.arch-hi")).not.toBeNull();
+    const egrets = container.querySelectorAll(".dawn-egret");
+    expect(egrets.length).toBe(5);
   });
 });

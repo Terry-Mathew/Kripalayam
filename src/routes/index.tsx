@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HomeSections } from "@/components/home-sections";
+import { HomePage } from "@/components/home-sections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -8,25 +8,29 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A quiet place for faith, relationships, and life’s important moments. Personal Christian prayer in English and Malayalam with on-device privacy and sourced Scripture.",
+          "A quiet Christian prayer companion in English and Malayalam. Bring what feels heavy, with privacy on your device and sourced Scripture.",
       },
       { property: "og:title", content: "Kripalayam — A quiet place for prayer" },
       {
         property: "og:description",
         content:
-          "Bring what feels heavy. Personal Christian prayer in English and Malayalam, grounded in privacy, compassion, and care.",
+          "A quiet place for faith, relationships, and life’s important moments in English and Malayalam.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        href: "/images/vigil-threshold.webp",
+        type: "image/webp",
+      },
+    ],
   }),
-  component: HomePage,
+  component: IndexRoute,
 });
 
-export function HomePage() {
-  return (
-    <main className="home-page">
-      <HomeSections />
-    </main>
-  );
+function IndexRoute() {
+  return <HomePage />;
 }

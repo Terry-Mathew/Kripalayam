@@ -13,9 +13,11 @@ function isPrayLocation(): boolean {
 export function SiteHeader({
   onOpenHelp,
   protectLegalLinks,
+  overVigil = false,
 }: {
   onOpenHelp: () => void;
   protectLegalLinks?: boolean;
+  overVigil?: boolean;
 }) {
   const { language } = useLanguage();
   const ml = language === "ml";
@@ -23,7 +25,7 @@ export function SiteHeader({
   const legalProps = onPray ? { target: "_blank" as const, rel: "noopener noreferrer" } : {};
 
   return (
-    <header className="app-header sticky top-0 z-40">
+    <header className={`app-header sticky top-0 z-40${overVigil ? " app-header--vigil" : ""}`}>
       <div className="page-width site-header-bar min-h-16 sm:min-h-[72px]">
         <a
           href="/"
@@ -50,10 +52,10 @@ export function SiteHeader({
             </svg>
           </span>
           <span className="min-w-0">
-            <span className="block font-display text-xl font-normal leading-tight text-foreground sm:text-[22px]">
+            <span className="site-brand-name block font-display text-xl font-normal leading-tight text-foreground sm:text-[22px]">
               Kripalayam
             </span>
-            <span className="mt-1 block text-xs leading-snug text-muted-foreground">
+            <span className="site-brand-sub mt-1 block text-xs leading-snug text-muted-foreground">
               {ml ? "പ്രാർത്ഥനയ്ക്കൊരു ശാന്തമായ ഇടം" : "A quiet place for prayer"}
             </span>
           </span>

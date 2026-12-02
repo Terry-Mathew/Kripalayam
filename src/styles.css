@@ -116,6 +116,13 @@
 
   --color-background: var(--background);
   --color-parchment: var(--parchment);
+  --color-vigil: var(--vigil);
+  --color-vigil-2: var(--vigil-2);
+  --color-laterite: var(--laterite);
+  --color-dawn-gold: var(--dawn-gold);
+  --color-alabaster: var(--alabaster);
+  --color-celadon-mist: var(--celadon-mist);
+  --color-celadon-ink: var(--celadon-ink);
   --color-foreground: var(--foreground);
   --color-ink-soft: var(--ink-soft);
   --color-cover-foreground: var(--ink-soft);
@@ -145,37 +152,46 @@
 :root {
   --radius: 0.5rem;
 
-  /* Warm Ivory & Parchment Surfaces */
-  --background: oklch(0.982 0.008 82);
-  --parchment: oklch(0.955 0.015 80);
-  --card: oklch(0.994 0.004 84);
-  --popover: oklch(0.994 0.004 84);
-  --secondary: oklch(0.955 0.015 80);
-  --muted: oklch(0.955 0.015 80);
-  --accent: oklch(0.942 0.024 81);
+  /* Vigil-to-Dawn Sanctuary Palette (velvet indigo -> laterite ember -> dawn gold -> celadon mist -> alabaster) */
+  --vigil: oklch(0.165 0.046 272);
+  --vigil-2: oklch(0.245 0.054 278);
+  --laterite: oklch(0.59 0.112 42);
+  --dawn-gold: oklch(0.84 0.105 80);
+  --alabaster: oklch(0.978 0.011 85);
+  --celadon-mist: oklch(0.915 0.028 168);
+  --celadon-ink: oklch(0.43 0.058 170);
 
-  /* Deep Sanctuary Navy Ink Hierarchy */
-  --foreground: oklch(0.235 0.042 258);
-  --card-foreground: oklch(0.235 0.042 258);
-  --popover-foreground: oklch(0.235 0.042 258);
-  --ink-soft: oklch(0.345 0.036 258);
-  --secondary-foreground: oklch(0.285 0.04 258);
-  --muted-foreground: oklch(0.485 0.026 256);
-  --accent-foreground: oklch(0.235 0.042 258);
+  /* Warm Alabaster & Morning Room Surfaces */
+  --background: oklch(0.978 0.011 85);
+  --parchment: oklch(0.952 0.015 84);
+  --card: oklch(0.994 0.004 86);
+  --popover: oklch(0.994 0.004 86);
+  --secondary: oklch(0.948 0.016 90);
+  --muted: oklch(0.948 0.016 90);
+  --accent: oklch(0.928 0.026 164);
 
-  /* Primary Navy Action & Muted Antique Gold */
-  --primary: oklch(0.265 0.048 258);
-  --primary-foreground: oklch(0.982 0.008 82);
-  --gold: oklch(0.64 0.105 80);
-  --gold-ink: oklch(0.47 0.088 78);
+  /* Deep Vigil Indigo Ink Hierarchy */
+  --foreground: oklch(0.235 0.042 272);
+  --card-foreground: oklch(0.235 0.042 272);
+  --popover-foreground: oklch(0.235 0.042 272);
+  --ink-soft: oklch(0.34 0.036 272);
+  --secondary-foreground: oklch(0.28 0.04 272);
+  --muted-foreground: oklch(0.47 0.028 270);
+  --accent-foreground: oklch(0.235 0.042 272);
+
+  /* Primary Indigo Action & Burnished Gold */
+  --primary: oklch(0.255 0.05 272);
+  --primary-foreground: oklch(0.978 0.011 85);
+  --gold: oklch(0.66 0.105 78);
+  --gold-ink: oklch(0.47 0.09 72);
 
   /* Semantic & Hairline Borders */
   --destructive: oklch(0.52 0.175 26);
   --destructive-foreground: oklch(0.985 0.005 82);
-  --border: oklch(0.235 0.042 258 / 10%);
-  --input: oklch(0.235 0.042 258 / 16%);
-  --ring: oklch(0.47 0.088 78);
-  --shadow-editor: 0 2px 10px oklch(0.235 0.042 258 / 4%);
+  --border: oklch(0.235 0.042 272 / 10%);
+  --input: oklch(0.235 0.042 272 / 16%);
+  --ring: oklch(0.47 0.09 72);
+  --shadow-editor: 0 2px 12px oklch(0.235 0.042 272 / 5%);
 
   /* Hairline Architectural SVG Tokens */
   --hairline-plate: oklch(0.968 0.011 81);

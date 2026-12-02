@@ -1,4 +1,4 @@
-/* Shared site shell, header, footer, interactive archway, and story-led home styles (Worktree A). */
+/* Shared site shell, header, footer, interactive archway, and "Vigil to Dawn" scroll journey. */
 
 .page-width {
   width: min(1120px, calc(100% - 96px));
@@ -27,9 +27,78 @@
   outline-offset: 2px;
 }
 
+/* ── Header: calm alabaster by default, translucent velvet-indigo over the night hero ── */
 .app-header {
-  background: var(--background);
+  background: color-mix(in oklab, var(--alabaster) 92%, transparent);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    color 320ms ease;
+}
+
+.app-header--vigil {
+  background: oklch(0.165 0.046 272 / 58%);
+  border-bottom-color: oklch(0.978 0.011 85 / 12%);
+  color: var(--alabaster);
+}
+
+.app-header--vigil .brand-symbol {
+  background: oklch(0.978 0.011 85 / 8%);
+  border-color: oklch(0.84 0.105 80 / 35%);
+  color: var(--alabaster);
+}
+
+.app-header--vigil .site-brand-name {
+  color: var(--alabaster);
+}
+
+.app-header--vigil .site-brand-sub {
+  color: oklch(0.84 0.105 80 / 88%);
+}
+
+.app-header--vigil .site-nav-link {
+  color: oklch(0.96 0.012 85 / 84%);
+}
+
+.app-header--vigil .site-nav-link:hover {
+  color: var(--dawn-gold);
+}
+
+.app-header--vigil .site-language-toggle {
+  background: oklch(0.978 0.011 85 / 10%);
+  border-color: oklch(0.978 0.011 85 / 18%);
+}
+
+.app-header--vigil .site-language-btn {
+  color: oklch(0.96 0.012 85 / 78%);
+}
+
+.app-header--vigil .site-language-btn:hover {
+  color: var(--alabaster);
+}
+
+.app-header--vigil .site-language-btn-active {
+  background: var(--alabaster);
+  color: var(--vigil);
+}
+
+.app-header--vigil .site-help-btn {
+  color: var(--alabaster);
+}
+
+.app-header--vigil .site-help-btn:hover {
+  background: oklch(0.978 0.011 85 / 12%);
+  color: var(--dawn-gold);
+}
+
+.app-header--vigil .site-help-btn svg {
+  color: var(--dawn-gold);
+}
+
+.app-header--vigil .site-header-menu button {
+  color: var(--alabaster);
 }
 
 .site-header-bar {
@@ -58,6 +127,10 @@
   background: var(--parchment);
   border: 1px solid var(--border);
   border-radius: 18px 18px 4px 4px;
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease;
 }
 
 .brand-symbol svg {
@@ -178,7 +251,7 @@
   text-underline-offset: 4px;
 }
 
-/* Interactive Hairline SanctuaryArch tokens */
+/* ── Interactive Hairline SanctuaryArch tokens ── */
 .sanctuary-arch {
   max-width: 440px;
   margin-inline: auto;
@@ -190,27 +263,13 @@
   stroke: none;
 }
 
-.sanctuary-arch .arch-plate {
-  fill: var(--hairline-plate);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.sanctuary-arch .arch-outline {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.sanctuary-arch .arch-rim {
-  fill: var(--hairline-plate);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .sanctuary-arch .arch-sil {
+  fill: none;
   stroke: var(--hairline-sil);
   stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 160ms ease;
 }
 
 .sanctuary-arch .arch-crease {
@@ -219,171 +278,729 @@
   stroke-width: 1;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke 160ms ease;
 }
 
 .sanctuary-arch .arch-hi {
+  fill: none;
   stroke: var(--hairline-hi);
-  stroke-width: 1.25;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Story-led Home Page layout */
-.home-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+.sanctuary-arch [data-hi="true"] .arch-sil {
+  stroke: var(--hairline-hi);
+  stroke-width: 1.45;
+}
+
+.sanctuary-arch [data-hi="true"] .arch-crease {
+  stroke: color-mix(in oklab, var(--hairline-hi) 42%, transparent);
+}
+
+/* ============================================================================
+   VIGIL TO DAWN — 4-Beat Cinematic Scroll Walk on Home (/)
+   ============================================================================ */
+
+.home-walk {
+  --p: 0;
+  background: var(--alabaster);
+}
+
+/* ── Beat 1 · Vigil (Sticky 155svh camera dolly toward the open golden doorway) ── */
+.vigil-stage {
+  --p: 0;
+  position: relative;
+  min-height: 155svh;
+  margin-top: -73px; /* Sit seamlessly behind the translucent sticky header */
+  background: var(--vigil);
+  color: var(--alabaster);
+}
+
+.vigil-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--vigil);
+}
+
+.vigil-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vigil-scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transform-origin: 50% 62%;
+  transform: scale(calc(1 + var(--p) * 0.28)) translate3d(0, calc(var(--p) * -3%), 0);
+  will-change: transform;
+}
+
+/* Dark velvety sky scrim in the top 55% guarantees >= 11:1 contrast for hero text */
+.vigil-sky-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    oklch(0.14 0.045 272 / 78%) 0%,
+    oklch(0.165 0.046 272 / 54%) 36%,
+    oklch(0.165 0.046 272 / 14%) 64%,
+    oklch(0.14 0.044 272 / 65%) 100%
+  );
+}
+
+/* Subtle warm lamplight bloom brightening as you step closer to the doorway */
+.vigil-door-halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 34% 42% at 50% 64%,
+    oklch(0.84 0.105 80 / 22%) 0%,
+    oklch(0.59 0.112 42 / 10%) 44%,
+    transparent 74%
+  );
+  opacity: calc(0.45 + var(--p) * 0.55);
+  transform: scale(calc(1 + var(--p) * 0.35));
+  will-change: transform, opacity;
+}
+
+.vigil-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vigil-content {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(72px, 8.5svh, 96px);
+  text-align: center;
+  max-width: 780px;
+  transform: translate3d(0, calc(var(--p) * -44px), 0);
+  opacity: calc(1 - var(--p) * 0.65);
+  will-change: transform, opacity;
+}
+
+.vigil-kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--dawn-gold);
+}
+
+.vigil-headline {
+  margin: 16px auto 0;
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--alabaster);
+}
+
+html[lang="ml"] .vigil-headline {
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4.6vw, 3.15rem);
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.vigil-lead {
+  margin: 16px auto 0;
+  max-width: 40ch;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: oklch(0.95 0.014 85 / 86%);
+}
+
+.vigil-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 48px;
+  justify-content: center;
+  gap: 14px 24px;
 }
 
-.hero-alcove-panel {
-  background: var(--parchment);
-  border: 1px solid var(--border);
-  border-radius: 20px 20px 8px 8px;
-  padding: 24px 20px 16px;
-}
-
-.home-btn-primary {
+.vigil-primary-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--alabaster);
+  color: var(--vigil);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 30px oklch(0.12 0.04 272 / 42%);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.vigil-primary-cta:hover {
+  background: var(--dawn-gold);
+  transform: translateY(-1px);
+}
+
+.vigil-primary-cta:focus-visible {
+  outline: 2px solid var(--dawn-gold);
+  outline-offset: 3px;
+}
+
+.vigil-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dawn-gold);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: oklch(0.84 0.105 80 / 50%);
+  transition:
+    text-decoration-color 160ms ease,
+    color 160ms ease;
+}
+
+.vigil-secondary-link:hover {
+  color: var(--alabaster);
+  text-decoration-color: var(--alabaster);
+}
+
+.vigil-scroll-cue {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 24px;
+  font-size: 12px;
+  color: oklch(0.96 0.012 85 / 78%);
+  opacity: calc(1 - var(--p) * 3.5);
+  transform: translate3d(0, calc(var(--p) * 16px), 0);
+}
+
+/* ── Beat 2 · Threshold (Indigo night -> Kerala laterite ember -> burnished dawn gold) ── */
+.threshold-stage {
+  --p: 0.5;
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 12vw, 136px);
+  color: var(--alabaster);
+  background: linear-gradient(
+    180deg,
+    var(--vigil) 0%,
+    oklch(0.23 0.052 280) 26%,
+    oklch(0.38 0.088 32) 64%,
+    oklch(0.56 0.102 52) 84%,
+    oklch(0.91 0.032 95) 100%
+  );
+}
+
+.threshold-glow {
+  position: absolute;
+  inset: -10% 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 52% 46% at 50% 48%,
+    oklch(0.84 0.105 80 / 26%) 0%,
+    oklch(0.59 0.112 42 / 14%) 46%,
+    transparent 74%
+  );
+  transform: scale(calc(0.85 + var(--p) * 0.45));
+  opacity: calc(0.4 + var(--p) * 0.6);
+  will-change: transform, opacity;
+}
+
+.threshold-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.threshold-arch-frame {
+  --hairline-plate: oklch(0.21 0.045 274 / 86%);
+  --hairline-sil: oklch(0.96 0.015 84 / 72%);
+  --hairline-crease: oklch(0.96 0.015 84 / 24%);
+  --hairline-hi: var(--dawn-gold);
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid oklch(0.96 0.015 84 / 16%);
+  background: oklch(0.18 0.044 274 / 45%);
+  backdrop-filter: blur(8px);
+  transform: scale(calc(0.94 + var(--p) * 0.12)) translate3d(0, calc((0.5 - var(--p)) * 28px), 0);
+  will-change: transform;
+}
+
+.threshold-copy {
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: oklch(0.165 0.046 272 / 64%);
+  backdrop-filter: blur(8px);
+  border: 1px solid oklch(0.978 0.011 85 / 14%);
+}
+
+.threshold-heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--alabaster);
+}
+
+.threshold-whispers {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.threshold-whisper {
+  font-size: clamp(1rem, 1.7vw, 1.1875rem);
+  line-height: 1.65;
+  color: oklch(0.97 0.012 85 / 92%);
+  padding-left: 16px;
+  border-left: 1.5px solid oklch(0.84 0.105 80 / 68%);
+  will-change: transform, opacity;
+}
+
+.threshold-whisper-1 {
+  transform: translate3d(0, calc((1 - clamp(0, (var(--p) - 0.12) * 3.2, 1)) * 18px), 0);
+  opacity: calc(0.25 + clamp(0, (var(--p) - 0.12) * 3.2, 1) * 0.75);
+}
+
+.threshold-whisper-2 {
+  transform: translate3d(0, calc((1 - clamp(0, (var(--p) - 0.24) * 3.2, 1)) * 22px), 0);
+  opacity: calc(0.2 + clamp(0, (var(--p) - 0.24) * 3.2, 1) * 0.8);
+}
+
+.threshold-whisper-3 {
+  transform: translate3d(0, calc((1 - clamp(0, (var(--p) - 0.36) * 3.2, 1)) * 26px), 0);
+  opacity: calc(0.15 + clamp(0, (var(--p) - 0.36) * 3.2, 1) * 0.85);
+}
+
+/* ── Beat 3 · Dawn on Water (Kerala backwater, gliding egrets & expanding water ripples) ── */
+.dawn-stage {
+  --p: 0.5;
+  position: relative;
+  min-height: 82svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(80px, 12vw, 144px);
+  background: var(--celadon-mist);
+  color: var(--foreground);
+}
+
+.dawn-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dawn-scene-img {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 55%;
+  transform: translate3d(0, calc((0.5 - var(--p)) * 4%), 0) scale(calc(1.03 + var(--p) * 0.04));
+  will-change: transform;
+}
+
+/* Seamless edge blends so Beat 2 flows into Beat 3 and Beat 3 flows into Beat 4 with zero hard borders */
+.dawn-edge-blend {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    oklch(0.91 0.032 95) 0%,
+    oklch(0.94 0.02 95 / 12%) 18%,
+    transparent 55%,
+    oklch(0.978 0.011 85 / 88%) 96%,
+    var(--alabaster) 100%
+  );
+}
+
+.dawn-figures {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dawn-mist-layer {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: 44%;
+  height: 22%;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 50%,
+    oklch(0.96 0.024 166 / 52%) 0%,
+    transparent 72%
+  );
+  transform: translate3d(calc((var(--p) - 0.5) * 90px), 0, 0);
+  will-change: transform;
+}
+
+.dawn-egrets-layer {
+  position: absolute;
+  inset: 0;
+  color: oklch(0.28 0.045 268 / 68%);
+}
+
+.dawn-egret {
+  position: absolute;
+  transform: translate3d(
+      calc((var(--p) - 0.25) * var(--dx, 200px)),
+      calc((var(--p) - 0.25) * var(--dy, -36px)),
+      0
+    )
+    scale(var(--s, 1));
+  opacity: calc(0.35 + clamp(0, var(--p) * 1.4, 0.65));
+  will-change: transform, opacity;
+}
+
+.dawn-egret-svg {
+  overflow: visible;
+  animation: egret-float 3.6s ease-in-out infinite;
+}
+
+.dawn-egret-wing-front {
+  transform-origin: 25px 14px;
+  animation: egret-wing-front 1.9s ease-in-out infinite;
+}
+
+.dawn-egret-wing-back {
+  transform-origin: 30px 14px;
+  animation: egret-wing-back 1.9s ease-in-out infinite;
+}
+
+@keyframes egret-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes egret-wing-front {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes egret-wing-back {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(13deg);
+  }
+}
+
+.dawn-ripples {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: min(560px, 92vw);
+  height: auto;
+  color: oklch(0.47 0.09 72 / 46%);
+  transform: translateX(-50%) scale(calc(0.72 + var(--p) * 0.45));
+  opacity: calc(clamp(0, (var(--p) - 0.15) * 2.1, 0.85));
+  will-change: transform, opacity;
+}
+
+.dawn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.dawn-scrim-card {
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 32px;
+  border-radius: 20px;
+  background: oklch(0.985 0.008 85 / 80%);
+  backdrop-filter: blur(10px);
+  border: 1px solid oklch(0.235 0.042 272 / 10%);
+  box-shadow: 0 14px 40px oklch(0.235 0.042 272 / 6%);
+}
+
+.dawn-heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--foreground);
+}
+
+.dawn-facts {
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--celadon-ink);
+}
+
+.dawn-privacy-link {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  transition: color 160ms ease;
+}
+
+.dawn-privacy-link:hover {
+  color: var(--foreground);
+}
+
+/* ── Beat 4 · Morning Room (Sunlit teak jali lattice light sliding across alabaster wall) ── */
+.morning-stage {
+  --p: 0.5;
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(80px, 11vw, 136px);
+  background: var(--alabaster);
+  color: var(--foreground);
+}
+
+.morning-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.morning-scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.92;
+  transform: translate3d(calc((var(--p) - 0.5) * -28px), 0, 0) scale(1.04);
+  will-change: transform;
+}
+
+/* Moving golden sunlight sweep across the alabaster wall as you scroll */
+.morning-jali-sweep {
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(
+    118deg,
+    transparent 26%,
+    oklch(0.84 0.105 80 / 18%) 48%,
+    oklch(0.915 0.028 168 / 12%) 62%,
+    transparent 78%
+  );
+  transform: translate3d(calc((var(--p) - 0.5) * 140px), calc((var(--p) - 0.5) * -24px), 0);
+  will-change: transform;
+}
+
+/* Quiet alabaster wash on the left keeps dark indigo ink effortlessly legible (> 12:1) */
+.morning-wall-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    oklch(0.978 0.011 85 / 92%) 0%,
+    oklch(0.978 0.011 85 / 78%) 48%,
+    oklch(0.978 0.011 85 / 26%) 100%
+  );
+}
+
+.morning-content {
+  position: relative;
+  z-index: 2;
+}
+
+.morning-copy {
+  max-width: 580px;
+}
+
+.morning-heading {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--foreground);
+}
+
+.morning-traditions {
+  margin: 20px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--celadon-ink);
+}
+
+.morning-honesty {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.morning-actions {
+  margin-top: 28px;
+}
+
+.morning-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px oklch(0.235 0.042 272 / 18%);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+.morning-primary-cta:hover {
+  opacity: 0.93;
+  transform: translateY(-1px);
+}
+
+.morning-primary-cta:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.morning-details {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.morning-details-summary {
+  cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.3;
-  text-decoration: none;
-  transition: opacity 160ms ease;
-}
-
-.home-btn-primary:hover {
-  opacity: 0.92;
-}
-
-.home-btn-primary:focus-visible,
-.home-btn-secondary:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.home-btn-secondary {
+  color: var(--gold-ink);
+  list-style: none;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 12px 20px;
-  border-radius: 8px;
-  border: 1px solid var(--input);
-  background: var(--card);
-  color: var(--foreground);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
-  text-decoration: none;
-  transition: background-color 160ms ease;
 }
 
-.home-btn-secondary:hover {
-  background: var(--accent);
+.morning-details-summary::-webkit-details-marker {
+  display: none;
 }
 
-.home-steps-list {
+.morning-details-summary::after {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+}
+
+.morning-details[open] .morning-details-summary::after {
+  content: "−";
+}
+
+.morning-details-list {
+  margin: 16px 0 0;
+  padding-left: 0;
   list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft);
 }
 
-.home-step-row {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 20px;
-  padding-block: 28px;
-  border-bottom: 1px solid var(--border);
-}
-
-.home-step-num {
-  font-size: 24px;
-  line-height: 1.2;
-  color: var(--gold-ink);
-}
-
-.home-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.home-pillar-card {
-  min-width: 0;
-  padding: 24px;
+.morning-helpline {
+  margin: 28px 0 0;
+  padding: 16px 20px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: oklch(0.985 0.008 85 / 88%);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
 }
 
-.home-privacy-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+.morning-tel-link {
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.home-privacy-item {
-  min-width: 0;
-  padding: 20px 24px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--card);
-}
-
+/* ── Responsive rules (900px tablet, 640px / 390px phone) ── */
 @media (max-width: 960px) {
-  .site-header-bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "brand menu"
-      "actions actions";
-    gap: 8px 12px;
-    padding-block: 12px;
-  }
-
-  .site-header-brand {
-    grid-area: brand;
-  }
-
-  .site-header-menu {
-    grid-area: menu;
-    display: flex;
-    align-items: center;
-  }
-
-  .site-header-nav {
+  .site-header-nav,
+  .site-header-actions {
     display: none;
   }
 
-  .site-header-actions {
-    grid-area: actions;
+  .site-header-menu {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
   }
 
-  .home-hero-grid {
+  .threshold-inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 32px;
   }
 
-  .home-pillars-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  .threshold-arch-frame {
+    max-width: 360px;
+    margin-inline: auto;
   }
 }
 
@@ -398,23 +1015,80 @@
     width: calc(100% - 40px);
   }
 
-  .home-privacy-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  .vigil-stage {
+    min-height: 135svh;
+    margin-top: -65px;
   }
 
-  .home-step-row {
-    grid-template-columns: 32px minmax(0, 1fr);
+  .vigil-scene-img {
+    transform: scale(calc(1 + var(--p) * 0.14)) translate3d(0, calc(var(--p) * -2%), 0);
+  }
+
+  .vigil-content {
+    padding-top: 88px;
+  }
+
+  .vigil-actions {
+    flex-direction: column;
     gap: 12px;
-    padding-block: 24px;
   }
 
-  .home-btn-primary,
-  .home-btn-secondary {
+  .vigil-primary-cta,
+  .morning-primary-cta {
     width: 100%;
   }
 
-  .hero-alcove-panel {
-    padding: 16px 16px 12px;
+  .threshold-copy {
+    padding: 24px 20px;
+  }
+
+  .dawn-egret-desktop-only {
+    display: none;
+  }
+
+  .dawn-scrim-card {
+    padding: 28px 20px;
+  }
+
+  .morning-wall-scrim {
+    background: linear-gradient(
+      180deg,
+      oklch(0.978 0.011 85 / 92%) 0%,
+      oklch(0.978 0.011 85 / 86%) 68%,
+      oklch(0.978 0.011 85 / 55%) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vigil-stage {
+    min-height: 100svh;
+  }
+
+  .vigil-sticky {
+    position: relative;
+  }
+
+  .vigil-scene-img,
+  .vigil-content,
+  .vigil-door-halo,
+  .threshold-glow,
+  .threshold-arch-frame,
+  .threshold-whisper,
+  .dawn-scene-img,
+  .dawn-mist-layer,
+  .dawn-egret,
+  .dawn-ripples,
+  .morning-scene-img,
+  .morning-jali-sweep {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .dawn-egret-svg,
+  .dawn-egret-wing-front,
+  .dawn-egret-wing-back {
+    animation: none !important;
   }
 }
