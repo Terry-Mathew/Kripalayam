@@ -2,6 +2,23 @@
 
 **Start with `docs/HANDOVER.md`**: current state, next work, open owner decisions, and how agents (Claude, Gemini, others) coordinate. Live tasks are on `docs/KANBAN.md`.
 
+## Communication with the owner
+
+The owner is not from a software developer background. Apply these rules to every reply unless the owner asks for raw technical detail:
+
+1. **Use ASD-STE100 Simplified Technical English** for all technical topics:
+   - Write short sentences (maximum 20 words for instructions, 25 words for explanations).
+   - Use active voice ("The server checks the request", not "The request is checked by the server").
+   - Put one idea in each sentence.
+   - Use plain, common words. Replace developer jargon with simple words (for example, write "online host" instead of "serverless edge isolate", and "database" instead of "relational persistence layer"). If you must name a technical term, explain it in one short phrase right next to it.
+2. **Use the `i-have-adhd` output structure** (installed in `.agents/skills/i-have-adhd/SKILL.md`, active until the owner says `stop adhd mode` or `normal mode`):
+   - Start with the answer or the next action. Do not write greetings, filler, or closing pleasantries.
+   - Number multi-step tasks, with one clear action per step.
+   - Keep each visible list to at most 5 items.
+   - State current progress each turn (for example, "Step 2 of 4 done").
+   - Give concrete time estimates (minutes, hours, or days), never vague words like "a bit".
+   - End with **one** clear next action the owner can do in under 2 minutes.
+
 ## Stack
 
 - TanStack Start (file-based routes in `src/routes/`, server functions, `src/server.ts` SSR error wrapper)

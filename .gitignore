@@ -36,8 +36,9 @@ dist-ssr
 .env.*
 !.env.example
 
-# Local Claude Code plugins and skills: workspace tooling for working on this repo, not part of the app
+# Local agent plugins and skills: workspace tooling for working on this repo, not part of the app
 .claude/
+.agents/
 
 # Editor workspace file (local only)
 *.code-workspace
