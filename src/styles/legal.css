@@ -1,4 +1,386 @@
-/* Legal, privacy, terms, and Scripture credits prose styles (owned by Worktree C). */
-.legal-prose {
-  max-width: 68ch;
+/*
+ * Legal pages: privacy, terms, and Scripture credits (owned by Worktree C).
+ * Colours come only from the Kripalayam tokens in src/styles.css, so light and dark modes follow.
+ * Reading measure is 65ch. Phone width keeps a 16px gutter and never scrolls sideways.
+ */
+
+.legal-page {
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 3rem 4rem;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+  .legal-page {
+    width: min(72rem, calc(100% - 4rem));
+    padding-block: 4.5rem 5rem;
+  }
+}
+
+.legal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.legal-subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+}
+
+.legal-intro {
+  max-width: 65ch;
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.legal-intro + .legal-intro {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
+/* Banners: a hairline frame with a gold edge. The draft banner is dashed to show it is unfinished. */
+.legal-banner {
+  max-width: 65ch;
+  margin-top: 1.5rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-md);
+  background: var(--parchment);
+}
+
+.legal-banner p {
+  margin: 0;
+}
+
+.legal-banner p + p {
+  margin-top: 0.5rem;
+}
+
+.legal-banner-draft {
+  border-style: dashed;
+  border-color: var(--gold);
+  border-left-width: 3px;
+}
+
+.legal-banner-review {
+  border-left-color: var(--primary);
+}
+
+/* Summary cards: plain hairline boxes with a thin gold top rule. No shadows. */
+.legal-cards {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .legal-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.legal-card {
+  margin: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.legal-card-title {
+  margin: 0;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.legal-card-body {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+/* Layout: table of contents above the text on phones, beside it on wide screens. */
+.legal-layout {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 60rem) {
+  .legal-layout {
+    grid-template-columns: 14rem minmax(0, 65ch);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.legal-toc {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.legal-toc-title {
+  margin: 0 0 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.legal-toc ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-content {
+  min-width: 0;
+  max-width: 65ch;
+}
+
+.legal-section {
+  scroll-margin-top: 6rem;
+  padding-bottom: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-section:last-child {
+  border-bottom: 0;
+}
+
+.legal-heading {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.legal-heading-ml {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-malayalam);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.legal-ml-summary {
+  margin: 1rem 0 0;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--parchment);
+  font-size: 1.02rem;
+}
+
+.legal-label {
+  margin: 1.25rem 0 0.25rem;
+  color: var(--gold-ink);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.legal-clauses {
+  margin-top: 0.75rem;
+}
+
+.legal-p {
+  margin: 0 0 1rem;
+}
+
+.legal-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.legal-list li {
+  margin-bottom: 0.45rem;
+}
+
+.legal-callout {
+  margin: 1rem 0;
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: color-mix(in oklab, var(--gold) 9%, transparent);
+}
+
+.legal-callout p {
+  margin: 0;
+}
+
+.legal-callout-draft {
+  border: 1px dashed var(--gold);
+  border-left-width: 1px;
+  background: transparent;
+  border-radius: var(--radius-md);
+}
+
+/* Owner placeholder: calm antique-gold badge, not an alarm. */
+.legal-owner-pending {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px dashed var(--gold);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--gold) 16%, var(--card));
+  color: var(--gold-ink);
+  font-size: 0.92em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.legal-page code {
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  background: var(--parchment);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.legal-page a {
+  color: var(--primary);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.legal-page a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Tables: a hairline grid on wide screens; each row becomes a stacked block on phones. */
+.legal-table-wrap {
+  margin: 1rem 0 1.25rem;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.legal-table caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 0.65rem 0.75rem 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .legal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .legal-table,
+  .legal-table tbody,
+  .legal-table tr,
+  .legal-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .legal-table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legal-table td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .legal-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+  }
+}
+
+/* Scripture credit blocks: one bordered block per edition, with a definition list inside. */
+.legal-credits {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.legal-credit {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.legal-credit-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.legal-credit-list {
+  display: grid;
+  gap: 0.25rem 0;
+  margin: 0.75rem 0 0;
+}
+
+.legal-credit-list dt {
+  margin-top: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.legal-credit-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
