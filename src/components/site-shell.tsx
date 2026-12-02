@@ -14,15 +14,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const { language } = useLanguage();
   const ml = language === "ml";
   const [dialog, setDialog] = useState<PrayerDialogKind>(null);
-  const [, setLocationTick] = useState(0);
+  const [protectLegalLinks, setProtectLegalLinks] = useState(false);
 
   useEffect(() => {
-    const onNavigate = () => setLocationTick((n) => n + 1);
-    window.addEventListener("popstate", onNavigate);
-    return () => window.removeEventListener("popstate", onNavigate);
+    const sync = () => setProtectLegalLinks(readPrayLocation());
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
   }, []);
-
-  const protectLegalLinks = readPrayLocation();
 
   return (
     <div className="site-shell flex min-h-screen flex-col bg-background text-foreground">

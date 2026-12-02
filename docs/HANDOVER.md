@@ -28,7 +28,7 @@ Positioning, from the owner: _"A quiet place for faith, relationships and life's
 | Safety           | The prayer is always written. Self-harm or danger words add one quiet 112 / Tele-MANAS 14416 line. Curses, stopping treatment and guaranteed cures are refused |
 | Scripture        | 70 static passages: 35 World English Bible + 35 Malayalam IRV, hashed from publisher files, all `reviewStatus: pending`                                        |
 | Abuse protection | Cloudflare Turnstile (prod guard + 5 s timeout) + per-visitor rate limits (IPv6 `/64`, fixed built-Worker `env` reading) + 10-min 2-use playback guard + kill switches |
-| Tests            | 213 passing across 18 files (`bun run test`); `tsc --noEmit` 0 errors; lint 0 errors / 6 warnings; build passes |
+| Tests            | 276 passing (1 release-gate skipped) across 23 files (`bun run test`); `tsc --noEmit` 0 errors; lint 0 errors / 6 warnings; build passes |
 | Deploy           | Not done. Cloudflare Workers build exists (`bun run build`)                                                                                                    |
 
 **Cost per prayer** (measured): writing ~$0.007; voice ~$0.06–0.07 with v4 if Listen is pressed. About ₹6–7 total.
@@ -78,11 +78,11 @@ Useful scripts (all use invented text and print metrics only):
 
 Full task lists with "Done when" checks are on `docs/KANBAN.md`. **Claim a card before starting** (see §8).
 
-1. Browser verification pass on `H-2`, `H-3`, and `H-4` (390 px / 1280 px Malayalam font rendering, zero Google requests, tradition highlight, CSP checks), then enforce CSP on staging (`D-3`).
-2. `F-12` Durable Object for global playback grant tracking + daily spend cap.
-3. `F-13` Pre-generate the 70 static Scripture MP3s (`scripts/generate-scripture-audio.ts --run`) and serve them statically.
-4. `Q-5` Voice starts faster: speak paragraph 1 first.
-5. Then the content, quality, deploy, test and privacy phases in `docs/PLAN.md`.
+1. Fill in the 13 owner facts in `src/content/legal/owner-facts.ts` (removes `noindex` and `[OWNER TO CONFIRM]` banners on `/privacy`, `/terms`, `/scripture`).
+2. `D-3` Deploy staging Worker on Cloudflare (Wrangler is already logged in as `Terry.perangat@gmail.com's Account`), then enforce CSP (`H-2`).
+3. `F-12` Durable Object for global playback grant tracking + daily spend cap.
+4. `F-13` Pre-generate the 70 static Scripture MP3s (`scripts/generate-scripture-audio.ts --run`) and serve them statically.
+5. Native Malayalam review of Home, new error notices, and legal summaries + pastoral reviewer (`P-3`).
 
 ## 6. Decisions waiting on the owner
 

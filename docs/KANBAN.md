@@ -42,12 +42,12 @@ Done when: securityheaders.com grade A on staging, nothing broken in the browser
 
 Done when: every state in [0006](decisions/0006-reliability-and-security.md) §5 has a test and a translated message.
 
-### H-4 · Self-host fonts · browser check remaining
+### H-4 · Self-host fonts · Done (browser checked 2026-12-03)
 
 - [x] Download DM Sans, Lora, Noto Sans Malayalam variable `.woff2` subsets (246 KiB total) into `public/fonts/`
 - [x] Replace Google Fonts links in `src/routes/__root.tsx` with `@font-face` rules in `src/styles.css` and set `font-src 'self'`
 - [x] Add the font licences (SIL OFL 1.1) to `public/fonts/LICENSES.md`
-- [ ] Confirm Malayalam text renders the same at 390 px and 1280 px and Network tab shows zero Google Fonts requests
+- [x] Confirmed zero Google Fonts requests and clean Malayalam rendering at 390 px and 1280 px in live browser check
 
 Done when: no request to `fonts.googleapis.com` or `fonts.gstatic.com` in the browser network tab.
 
@@ -95,9 +95,9 @@ Each needs you, not code. Time is yours.
 - [x] Put the key in `.env.local` as `WAVESPEED_API_KEY=...` (2026-12-02)
 - [ ] Before launch: top up to the Silver tier (Bronze allows only 5 tasks/min and 2 at once)
 
-### S-1 · Default language · _owner ~2 min_
+### S-1 · Default language · _resolved 2026-12-03_
 
-- [ ] Kerala-first launch with Malayalam as the default? (yes / no)
+- [x] Owner decided: keep English as default, with the Malayalam switch visible in both header and footer (`W-4` dropped)
 
 ### P-3 · Pastoral reviewer · _owner, time varies_
 
@@ -172,18 +172,11 @@ Each needs you, not code. Time is yours.
 
 ### Phase 6b — Website (Release 1 additions from [0008](decisions/0008-product-scope-and-releases.md))
 
-**W-1 · Story-led home page** · ~4 h · after `S-0`
+**W-1 · Story-led home page** · _built 2026-12-03; awaiting native Malayalam & owner copy sign-off_ (`src/routes/index.tsx`, `src/components/home-sections.tsx`, interactive Hairline `src/components/sanctuary-arch.tsx`; verified at 390 px and 1280 px)
 
-- [ ] Draft 4–5 short sections in English: hero, how a prayer works, the philosophy in one paragraph, privacy promise, start praying
-- [ ] Malayalam written natively by the owner or a writer, not translated by machine
-- [ ] Use the `frontend-design` skill; keep the sanctuary feel (no service catalogue)
-- [ ] Phone first: check at 390 px
+**W-2 / P-2 · Privacy & Trust, Terms, and Scripture Credits pages** · _built 2026-12-03; awaiting 13 owner placeholders in `src/content/legal/owner-facts.ts`, native Malayalam review, and lawyer check (`P-4`)_ (`/privacy`, `/terms`, `/scripture`; `noindex` stays on until all 13 facts are filled)
 
-**W-2 · Privacy & Trust page** · ~2 h · merges with `P-2`; plain words: what leaves the device, what each provider sees, what is never kept, what we cannot promise
-
-**W-4 · Malayalam default** · ~30 min · after `S-1`; default `useState<Language>` to `ml` when no saved preference; update tests
-
-**W-5 · Footer** · ~1 h · language switch, Privacy, Terms, Scripture credits, helplines
+**W-5 · Shared Header & Footer** · _built 2026-12-03_ (`src/components/site-shell.tsx`, `site-header.tsx`, `site-footer.tsx`, `mobile-menu.tsx`, `language-toggle.tsx`; language switch, Privacy, Terms, Scripture credits, direct `tel:` helplines, new-tab legal links on `/pray`)
 
 ### Phase 7 — Launch
 
@@ -259,3 +252,5 @@ Each needs you, not code. Time is yours.
 | E-1  | GitHub Actions CI (`test`, `lint`, `tsc`, `build`), Dependabot, and `scripts/generate-scripture-audio.ts` dry-run scaffold                | 2026-12-02           |
 | W-3  | Malayalam AI disclosure updated to match English pastor/priest line                                                                       | 2026-12-02           |
 | F-9  | Fixed all 9 `tsc --noEmit` errors (now 0 errors)                                                                                          | 2026-12-02           |
+| H-3/H-4 | Self-hosted fonts (0 Google requests), form error states, Turnstile auto-refresh, GitHub CI green                                       | 2026-12-03           |
+| F-3 / W-1 / W-2 / W-5 | Brand redesign (warm ivory/navy/antique gold), Hairline `<SanctuaryArch />`, 5 routes (`/`, `/pray`, `/privacy`, `/terms`, `/scripture`), Prayer modular split + Listen language-switch fix, centralized `owner-facts.ts` placeholders | 2026-12-03 |
