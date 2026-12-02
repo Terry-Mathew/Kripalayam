@@ -19,6 +19,21 @@ import { helplines, type Language } from "@/lib/prayer";
 export type PrayerDialogKind =
   "privacy" | "scripture" | "audio" | "help" | "crisis" | "unsafe" | null;
 
+// Full pages open in a new tab: leaving this page would erase the prayer and anything typed.
+const fullPages = {
+  privacy: {
+    href: "/privacy",
+    en: "Read full Privacy & Trust page",
+    // The Malayalam link wording awaits native review.
+    ml: "സ്വകാര്യതയെക്കുറിച്ചുള്ള പൂർണ്ണ പേജ് വായിക്കുക",
+  },
+  scripture: {
+    href: "/scripture",
+    en: "Read Scripture Credits",
+    ml: "തിരുവചന കടപ്പാടുകൾ വായിക്കുക",
+  },
+} as const;
+
 export function PrayerDialog({
   kind,
   language,
@@ -30,6 +45,7 @@ export function PrayerDialog({
 }) {
   const ml = language === "ml";
   const help = kind === "help" || kind === "crisis";
+  const fullPage = kind === "privacy" || kind === "scripture" ? fullPages[kind] : null;
   const title = help
     ? ml
       ? "നിങ്ങൾ ഒറ്റയ്ക്കല്ല"
@@ -94,7 +110,7 @@ export function PrayerDialog({
         </DialogHeader>
         {help ? (
           <div className="mt-3 space-y-3">
-            <p className="text-xs font-medium uppercase text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {ml ? "ഇന്ത്യയിലെ സഹായം" : "Support in India"}
             </p>
             {helplines.map((line) => (
@@ -164,6 +180,17 @@ export function PrayerDialog({
             <Button className="mt-3" onClick={onClose}>
               {ml ? "മനസ്സിലായി" : "I understand"}
             </Button>
+            {fullPage && (
+              <a
+                href={fullPage.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 text-xs text-primary underline underline-offset-4"
+              >
+                {ml ? fullPage.ml : fullPage.en}
+                <ExternalLink className="size-3" />
+              </a>
+            )}
           </>
         )}
       </DialogContent>
