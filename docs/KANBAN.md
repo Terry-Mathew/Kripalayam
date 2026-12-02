@@ -255,6 +255,7 @@ Each needs you, not code. Time is yours.
 | F-7  | Kripalayam Plus membership (accounts, Razorpay, GST)                                                             | Needs its own decision record replacing 0004; only after free users return regularly |
 | F-9  | 9 TypeScript errors under `tsc --noEmit` (Turnstile env access, ErrorPage typing in tests); build and tests pass | Pre-existing; add `tsc --noEmit` to CI (`E-1`) and fix then                          |
 | F-10 | AI SDK retries a failed LLM call twice by default (`maxRetries: 2`)                                              | Fine for 503s (unbilled); revisit if latency during outages is a problem             |
+| F-11 | Try ElevenLabs v4 Turbo (same voice, half of v4's price, faster)                                                 | Owner chose v4; samples in `voice-samples/`                                          |
 | F-8  | Add nine-day programmes 4–10                                                                                     | In batches of 3 after Release 2, as review capacity allows                           |
 
 ---
