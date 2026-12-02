@@ -1,59 +1,52 @@
-/* Prayer sanctuary layout and control styles (owned by Worktree B). */
-.sanctuary-cover {
-  position: relative;
-  overflow: hidden;
-  background: var(--parchment);
-  min-height: 280px;
-}
-.cover-copy {
-  width: max-content;
-  max-width: 100%;
-  color: var(--foreground);
+/*
+ * Prayer sanctuary layout and control styles (owned by Worktree B).
+ * Colours come from the brand tokens in styles.css. Sizes and spacing follow a 4px grid;
+ * one-pixel hairlines and two-pixel focus rings are the only exceptions.
+ */
+.prayer-main {
+  padding-block: 32px 48px;
 }
 .preferences-row {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 36px;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
 }
-.language-control {
+.tradition-field {
   display: flex;
-  align-items: center;
-  padding: 4px;
-  background: var(--secondary);
-  border-radius: 8px;
-}
-.language-control button {
-  padding-inline: 16px;
-  height: 32px;
-  font-size: 13px;
-  color: var(--muted-foreground);
-}
-.language-control .language-active {
-  background: var(--card);
-  color: var(--primary);
-  box-shadow: var(--shadow-editor);
+  flex-direction: column;
+  gap: 8px;
+  width: 360px;
+  max-width: 100%;
+  min-width: 0;
 }
 .tradition-select {
   display: flex;
   align-items: center;
   gap: 8px;
-  max-width: 360px;
   min-width: 0;
-  padding: 10px 12px;
+  height: 48px;
+  padding-inline: 12px;
   border: 1px solid var(--input);
   border-radius: 8px;
   background: var(--card);
 }
+.tradition-select-required {
+  border-color: var(--destructive);
+  background: color-mix(in oklch, var(--destructive) 8%, var(--card));
+}
 .tradition-select select {
   appearance: none;
   background: transparent;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--foreground);
-  max-width: 100%;
-  min-width: 0;
   width: 100%;
+  min-width: 0;
+  height: 100%;
   outline: none;
   cursor: pointer;
 }
@@ -61,28 +54,61 @@
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.language-control button {
+  height: 40px;
+  padding-inline: 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+}
+.language-control .language-active {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-editor);
+}
 .prayer-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
   gap: 48px;
 }
-.situation-button {
-  border-radius: 6px;
-  background: transparent;
-  font-size: 13px;
+.need-heading {
+  font-size: 32px;
   font-weight: 400;
-  height: 36px;
+  line-height: 40px;
+}
+.situation-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 24px 20px;
+}
+.situation-button {
+  height: 40px;
   padding-inline: 12px;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
   box-shadow: none;
   color: var(--muted-foreground);
 }
-.situation-button svg {
-  width: 14px;
-  height: 14px;
+.situation-button:hover {
+  background: var(--parchment);
+  color: var(--foreground);
 }
-.situation-selected {
+.situation-button.situation-selected {
   background: var(--accent);
-  color: var(--primary);
+  color: var(--foreground);
   border-color: var(--gold);
 }
 .need-editor {
@@ -104,7 +130,7 @@
   border-radius: 0;
   padding: 20px;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 28px;
   box-shadow: none;
 }
 .need-textarea:focus-visible {
@@ -113,22 +139,29 @@
 }
 .need-textarea::placeholder {
   color: var(--muted-foreground);
-  opacity: 0.7;
+  opacity: 0.8;
 }
 .pray-button {
   height: 48px;
   padding-inline: 24px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
   box-shadow: none;
 }
+.pray-button .pray-arrow {
+  margin-left: 16px;
+}
 .sample-button {
-  font-size: 13px;
+  height: 48px;
+  font-size: 14px;
 }
 .reflection-column {
   min-width: 0;
-  border-left: 1px solid var(--border);
-  padding-left: 44px;
+  padding: 32px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 .reflection-intro {
   text-align: center;
@@ -139,24 +172,40 @@
   justify-content: center;
   color: var(--gold);
 }
-.eyebrow {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gold-ink);
+.reflection-title {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
 }
 .reflection-divider {
   display: block;
-  width: 28px;
+  width: 32px;
   height: 1px;
   background: var(--gold);
   margin: 24px auto 20px;
 }
+.prayer-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--gold-ink);
+}
+.prayer-sheet {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 12px;
+}
+/* Keyed to the prayer's own language, which can differ from the interface language. */
+.prayer-prose:lang(ml) {
+  line-height: 32px;
+}
 .scripture-section {
   border-top: 1px solid var(--border);
   padding-top: 24px;
-}
-.sample-prayer {
-  padding-bottom: 28px;
 }
 .animate-arrive {
   animation: arrive 360ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -173,41 +222,49 @@
 }
 @media (max-width: 900px) {
   .prayer-layout {
-    gap: 32px;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 24px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
   .reflection-column {
-    padding-left: 24px;
-  }
-  .preferences-row {
-    align-items: flex-start;
+    padding: 24px;
   }
 }
 @media (max-width: 640px) {
+  .prayer-main {
+    padding-block: 16px 32px;
+  }
   .preferences-row {
-    margin-bottom: 24px;
     gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
   }
-  .preferences-row > div {
+  .tradition-field {
     width: 100%;
   }
-  .tradition-select {
+  .language-control {
     width: 100%;
-    max-width: none;
+  }
+  .language-control button {
+    flex: 1;
+  }
+  .need-heading {
+    font-size: 28px;
+    line-height: 36px;
   }
   .prayer-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 32px;
   }
   .reflection-column {
-    padding: 24px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--border);
+    padding: 20px;
+  }
+  .prayer-sheet {
+    padding: 20px;
   }
   .pray-button {
     width: 100%;
   }
-  .pray-button svg:last-child {
+  .pray-button .pray-arrow {
     margin-left: auto;
   }
   .sample-button {

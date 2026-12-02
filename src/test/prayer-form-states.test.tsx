@@ -168,6 +168,51 @@ describe("Turnstile widget", () => {
   });
 });
 
+describe("Prayer page frame", () => {
+  it("renders one main area and leaves the header and footer to the site shell", () => {
+    renderWithLanguage(<PrayerSanctuary />);
+
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(screen.queryByRole("banner")).toBeNull();
+    expect(screen.queryByRole("contentinfo")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("What is on your heart?");
+  });
+
+  it.each([
+    ["How this works", "Read full Privacy & Trust page", "/privacy"],
+    ["Our Scripture promise", "Read Scripture Credits", "/scripture"],
+  ])("opens the full page behind “%s” in a new tab", (opener, name, href) => {
+    renderWithLanguage(<PrayerSanctuary />);
+
+    fireEvent.click(screen.getByRole("button", { name: opener }));
+
+    // A same-tab visit would erase the prayer and anything typed.
+    const link = screen.getByRole("link", { name });
+    expect(link).toHaveAttribute("href", href);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("saves nothing typed to device storage", async () => {
+    const widget = fakeTurnstile();
+    localStorage.setItem(preferenceKeys.tradition, "protestant");
+    renderWithLanguage(<PrayerSanctuary />);
+    const options = await renderedOptions(widget);
+    act(() => options.callback("fixture-token"));
+    fireEvent.change(screen.getByRole("textbox", { name: /heart/ }), {
+      target: { value: ORDINARY_NEED },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: /Names you mention/ }), {
+      target: { value: "Fixturename" },
+    });
+
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Pray for me" })));
+
+    expect(Object.keys(localStorage)).toEqual([preferenceKeys.tradition]);
+    expect(Object.keys(sessionStorage)).toEqual([]);
+  });
+});
+
 describe.each(["en", "ml"] as const)("Prayer form states (%s)", (language) => {
   const text = copy[language];
 
