@@ -85,6 +85,15 @@ The app stays on the **Responses** endpoint. Eight cases is a smoke test, not an
 
 Voice is about 96% of the cost. ElevenLabs v4 Turbo with the same voice costs $0.04 per 1,000 characters instead of $0.20, and samples are in `voice-samples/` (not committed). Revisit it if voice cost matters (Kanban `F-11`).
 
+## Voice model update — 2026-12-02
+
+**Owner decision:** voice moves to `elevenlabs/eleven-v4`, keeping voice `9vXHtvwThRIkqqC4GqoK`.
+
+- **Price:** $0.08 per 1,000 characters, against $0.20 on v3.
+- **Voice cost per prayer** with Listen: about $0.07 for English and $0.06 for Malayalam, roughly ₹6–7 including writing.
+- **Live check:** the speech route returned valid MP3 audio for English (6.0 s) and a short Malayalam prayer (7.5 s), and still rejected a forged grant (403).
+- **Speed:** a full Malayalam prayer took about 30 s on v4 in the earlier timing test. That is within the 60 s limit.
+
 ## Revisit when
 
 - WaveSpeed publishes a zero-retention option or a no-training commitment (it improves the privacy row), or

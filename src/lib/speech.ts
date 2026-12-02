@@ -1,7 +1,7 @@
 // Browser-safe description of the voice request. The WaveSpeed key is added by
 // the server only (src/lib/speech.server.ts).
 export const WAVESPEED_API = "https://api.wavespeed.ai/api/v3";
-export const SPEECH_MODEL = "elevenlabs/eleven-v3";
+export const SPEECH_MODEL = "elevenlabs/eleven-v4"; // owner choice 2026-12-02
 export const VOICE_ID = "9vXHtvwThRIkqqC4GqoK"; // Amal Suresh — calm (owner's chosen ElevenLabs voice)
 
 // Sync mode returns the finished audio in the same response; base64 avoids a

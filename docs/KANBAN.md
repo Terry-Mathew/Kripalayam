@@ -275,6 +275,7 @@ Each needs you, not code. Time is yours.
 | Q-4  | Light crisis: prayer always written; quiet 112 / 14416 line for self-harm or danger words; grief no longer blocked                        | 2026-12-02           |
 | —    | Fixed: Pray for me never worked locally (Turnstile test key); Malayalam voice timed out (25 s → 60 s)                                     | 2026-12-02           |
 | —    | Voice kept: ElevenLabs v3, voice 9vXHtvwThRIkqqC4GqoK (owner choice); Seed Audio rejected; cost measured (~₹13–16 per prayer with Listen) | 2026-12-02           |
+| —    | Voice model → ElevenLabs v4 (same voice); about 2.5× cheaper than v3; live EN+ML check passed                                             | 2026-12-02           |
 | V-1  | WaveSpeed probe: GPT models, JSON output, owner's voice EN+ML all pass                                                                    | 2026-12-02           |
 | V-2  | Switched to WaveSpeed (one key); model comparison chose `openai/gpt-6.2-sol`; AI SDK error logging silenced; privacy text rewritten       | 2026-12-02           |
 | —    | Plan, decision records 0001–0007, this board                                                                                              | 2026-12-02           |

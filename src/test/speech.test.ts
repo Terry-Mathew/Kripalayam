@@ -17,9 +17,9 @@ function completed() {
 }
 
 describe("prayer voice request", () => {
-  it("asks WaveSpeed's ElevenLabs v3 for the owner's voice, synchronously, as base64", () => {
+  it("asks WaveSpeed's ElevenLabs v4 for the owner's voice, synchronously, as base64", () => {
     const request = speechRequest("[calmly] Loving Father. Amen.");
-    expect(request.url).toBe("https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v3");
+    expect(request.url).toBe("https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4");
     expect(request.body).toEqual({
       text: "[calmly] Loving Father. Amen.",
       voice_id: "9vXHtvwThRIkqqC4GqoK",
@@ -41,7 +41,7 @@ describe("synthesizeSpeech", () => {
     const result = await synthesizeSpeech("[calmly] Amen.", "key", fetcher);
     expect(result).toEqual({ status: "ok", audio: mp3 });
     const [submitUrl, submit] = fetcher.mock.calls[0]!;
-    expect(submitUrl).toBe("https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v3");
+    expect(submitUrl).toBe("https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4");
     expect(submit.headers.Authorization).toBe("Bearer key");
     expect(submit.signal).toBeInstanceOf(AbortSignal);
     const [deleteUrl, remove] = fetcher.mock.calls[1]!;
