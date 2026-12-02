@@ -23,6 +23,12 @@ Names only. Values live in `.env.local` (local) or Cloudflare secrets (productio
 - `OPENAI_API_KEY` — prayer generation (`src/lib/ai-provider.server.ts`, `src/lib/prayer.server.ts`)
 - `ELEVENLABS_API_KEY` — speech (`src/routes/api/speech.ts`)
 - `PLAYBACK_SIGNING_SECRET` — signs and verifies playback grants; random, at least 32 bytes; separate from the API keys
+- `TURNSTILE_SECRET_KEY` — server-side verification of the human-check token before a prayer is written (`src/lib/turnstile.server.ts`)
+- `VITE_TURNSTILE_SITE_KEY` — public widget key, read by the browser (`src/components/turnstile.tsx`). It is not a secret, but it must match the secret's widget.
+
+Local development can use Cloudflare's test keys: site key `1x00000000000000000000AA` and secret `1x0000000000000000000000000000000AA`. Those always pass and must never be used in production.
+
+Rate limits use Cloudflare bindings `PRAYER_RATE_LIMIT` and `SPEECH_RATE_LIMIT`, defined in `vite.config.ts` and written to the Worker config at build time. Without Cloudflare (local dev) they are skipped; in a deployed Worker a missing binding fails closed.
 
 Never log, return, or embed any of these values.
 

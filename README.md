@@ -19,21 +19,25 @@ Open http://localhost:8080.
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Local dev server on port 8080 |
-| `bun run build` | Production build for Cloudflare Workers |
-| `bun run test` | Vitest test suite |
-| `bun run lint` | ESLint, including Prettier formatting checks |
-| `bun run format` | Format the project with Prettier |
+| Command          | What it does                                 |
+| ---------------- | -------------------------------------------- |
+| `bun run dev`    | Local dev server on port 8080                |
+| `bun run build`  | Production build for Cloudflare Workers      |
+| `bun run test`   | Vitest test suite                            |
+| `bun run lint`   | ESLint, including Prettier formatting checks |
+| `bun run format` | Format the project with Prettier             |
 
 ## Environment variables
 
-| Name | Used for | Where it is set |
-| --- | --- | --- |
-| `OPENAI_API_KEY` | Writing prayers through the OpenAI Responses API | `.env.local` locally; Cloudflare secret in production |
-| `ELEVENLABS_API_KEY` | Spoken playback through the owner's ElevenLabs account | `.env.local` locally; Cloudflare secret in production |
+| Name                      | Used for                                                  | Where it is set                                       |
+| ------------------------- | --------------------------------------------------------- | ----------------------------------------------------- |
+| `OPENAI_API_KEY`          | Writing prayers through the OpenAI Responses API          | `.env.local` locally; Cloudflare secret in production |
+| `ELEVENLABS_API_KEY`      | Spoken playback through the owner's ElevenLabs account    | `.env.local` locally; Cloudflare secret in production |
 | `PLAYBACK_SIGNING_SECRET` | Signing and verifying playback grants (at least 32 bytes) | `.env.local` locally; Cloudflare secret in production |
+| `TURNSTILE_SECRET_KEY`    | Verifying the human check before a prayer is written      | `.env.local` locally; Cloudflare secret in production |
+| `VITE_TURNSTILE_SITE_KEY` | Public Turnstile widget key shown in the browser          | `.env.local` locally; build variable in production    |
+
+Local development can use Cloudflare's Turnstile test keys: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`. Never use them in production.
 
 Values are never committed. `.env`, `.env.*` and `.dev.vars` are git-ignored; only `.env.example` (names, empty values) is tracked.
 
