@@ -71,6 +71,20 @@ The app stays on the **Responses** endpoint. Eight cases is a smoke test, not an
 
 **Privacy fix found during the switch:** the AI SDK's default `onError` printed the whole failed request, including the need, to the console. `writePrayer` now passes `onError: () => {}`, covered by `src/test/prayer-provider.test.ts`.
 
+## Voice and cost decision — 2026-12-02
+
+**Owner decision:** keep `elevenlabs/eleven-v3` with voice `9vXHtvwThRIkqqC4GqoK` for now. Seed Audio 1.5 is not used: it designs a new voice on every request, so the priest could sound different each time, and it costs about $0.54 per prayer.
+
+**Measured cost per prayer** (`bun scripts/measure-prayer-cost.ts`, two runs per language):
+
+| Part                             | English    | Malayalam |
+| -------------------------------- | ---------- | --------- |
+| Writing (`openai/gpt-6.2-sol`)   | $0.006     | $0.007    |
+| Voice, only if Listen is pressed | $0.18–0.19 | $0.15     |
+| Total                            | about ₹16  | about ₹13 |
+
+Voice is about 96% of the cost. ElevenLabs v4 Turbo with the same voice costs $0.04 per 1,000 characters instead of $0.20, and samples are in `voice-samples/` (not committed). Revisit it if voice cost matters (Kanban `F-11`).
+
 ## Revisit when
 
 - WaveSpeed publishes a zero-retention option or a no-training commitment (it improves the privacy row), or

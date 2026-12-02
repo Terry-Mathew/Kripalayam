@@ -261,19 +261,20 @@ Each needs you, not code. Time is yours.
 
 ## Done
 
-| Card | What                                                                                                                                | When / commit        |
-| ---- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| —    | Bilingual companion, preferences, sample prayer, clear-session flow                                                                 | 2026-11-26           |
-| —    | Local crisis safeguards and verified helplines                                                                                      | 2026-11-26           |
-| —    | 35 passages each in WEB (English) and IRV (Malayalam), hashed from publisher files                                                  | 2026-11-26           |
-| —    | Content-free error reporting                                                                                                        | 2026-11-26           |
-| —    | AI prayer with on-device removal of names, places, contacts                                                                         | 2026-11-26           |
-| —    | Minister-voiced prayers, ElevenLabs voice with emotion tags                                                                         | 2026-11-26           |
-| —    | Removed the old hosting platform; direct OpenAI and ElevenLabs; Cloudflare build                                                    | 2026-11-27 · 50c70f7 |
-| —    | Turnstile and rate limits on prayer and speech                                                                                      | 2026-12-02 · 5860171 |
-| —    | Ignore editor workspace file                                                                                                        | 2026-12-02           |
-| Q-4  | Light crisis: prayer always written; quiet 112 / 14416 line for self-harm or danger words; grief no longer blocked                  | 2026-12-02           |
-| —    | Fixed: Pray for me never worked locally (Turnstile test key); Malayalam voice timed out (25 s → 60 s)                               | 2026-12-02           |
-| V-1  | WaveSpeed probe: GPT models, JSON output, owner's voice EN+ML all pass                                                              | 2026-12-02           |
-| V-2  | Switched to WaveSpeed (one key); model comparison chose `openai/gpt-6.2-sol`; AI SDK error logging silenced; privacy text rewritten | 2026-12-02           |
-| —    | Plan, decision records 0001–0007, this board                                                                                        | 2026-12-02           |
+| Card | What                                                                                                                                      | When / commit        |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| —    | Bilingual companion, preferences, sample prayer, clear-session flow                                                                       | 2026-11-26           |
+| —    | Local crisis safeguards and verified helplines                                                                                            | 2026-11-26           |
+| —    | 35 passages each in WEB (English) and IRV (Malayalam), hashed from publisher files                                                        | 2026-11-26           |
+| —    | Content-free error reporting                                                                                                              | 2026-11-26           |
+| —    | AI prayer with on-device removal of names, places, contacts                                                                               | 2026-11-26           |
+| —    | Minister-voiced prayers, ElevenLabs voice with emotion tags                                                                               | 2026-11-26           |
+| —    | Removed the old hosting platform; direct OpenAI and ElevenLabs; Cloudflare build                                                          | 2026-11-27 · 50c70f7 |
+| —    | Turnstile and rate limits on prayer and speech                                                                                            | 2026-12-02 · 5860171 |
+| —    | Ignore editor workspace file                                                                                                              | 2026-12-02           |
+| Q-4  | Light crisis: prayer always written; quiet 112 / 14416 line for self-harm or danger words; grief no longer blocked                        | 2026-12-02           |
+| —    | Fixed: Pray for me never worked locally (Turnstile test key); Malayalam voice timed out (25 s → 60 s)                                     | 2026-12-02           |
+| —    | Voice kept: ElevenLabs v3, voice 9vXHtvwThRIkqqC4GqoK (owner choice); Seed Audio rejected; cost measured (~₹13–16 per prayer with Listen) | 2026-12-02           |
+| V-1  | WaveSpeed probe: GPT models, JSON output, owner's voice EN+ML all pass                                                                    | 2026-12-02           |
+| V-2  | Switched to WaveSpeed (one key); model comparison chose `openai/gpt-6.2-sol`; AI SDK error logging silenced; privacy text rewritten       | 2026-12-02           |
+| —    | Plan, decision records 0001–0007, this board                                                                                              | 2026-12-02           |
