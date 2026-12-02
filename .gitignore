@@ -38,3 +38,6 @@ dist-ssr
 
 # Local Claude Code plugins and skills: workspace tooling for working on this repo, not part of the app
 .claude/
+
+# Editor workspace file (local only)
+*.code-workspace
