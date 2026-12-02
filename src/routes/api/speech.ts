@@ -90,8 +90,15 @@ export const Route = createFileRoute("/api/speech")({
         const { synthesizeSpeech } = await import("@/lib/speech.server");
         const speech = await synthesizeSpeech(words, voiceKey);
         if (speech.status !== "ok") {
-          // 403 is reserved for an expired playback grant; provider problems are 402/429/502.
-          const status = speech.status === "credits" ? 402 : speech.status === "busy" ? 429 : 502;
+          // 403 is reserved for an expired playback grant; provider problems are 402/429/502/504.
+          const status =
+            speech.status === "credits"
+              ? 402
+              : speech.status === "busy"
+                ? 429
+                : speech.status === "timeout"
+                  ? 504
+                  : 502;
           return Response.json({ error: speech.status }, { status, headers: noStore });
         }
         return new Response(speech.audio, {

@@ -22,34 +22,22 @@ _(none)_
 
 ## Next up (in order)
 
-### H-1 · Timeouts on every outside call · ~1 h
+### H-2 · Security headers · ~45 min remaining
 
-Why: without them a slow provider leaves the user staring at a spinner ([0006](decisions/0006-reliability-and-security.md)).
-
-- [ ] Write failing tests: LLM and Turnstile calls abort after their limit
-- [x] ElevenLabs → WaveSpeed voice: 25 s timeout in `src/lib/speech.server.ts` (done with V-2)
-- [ ] LLM: pass `AbortSignal.timeout(25_000)` per attempt in `writePrayer`; map abort to `unavailable`
-- [ ] Turnstile: `AbortSignal.timeout(5_000)` in `src/lib/turnstile.server.ts`; timeout counts as failed check
-- [ ] test, lint, build pass
-
-Done when: tests prove each call gives up and the user sees the unavailable message.
-
-### H-2 · Security headers · ~1.5 h
-
-- [ ] Test: every HTML and API response carries the headers listed in [0006](decisions/0006-reliability-and-security.md)
-- [ ] Add headers in `src/server.ts` (CSP in report-only mode first)
-- [ ] Check in the browser that Turnstile, audio playback and fonts still work with CSP on
-- [ ] Switch CSP to enforcing after staging check (depends on `D-3`)
+- [x] Test: every HTML and API response carries the headers listed in [0006](decisions/0006-reliability-and-security.md) (`src/test/server-headers.test.ts`)
+- [x] Add headers in `src/server.ts` (CSP in report-only mode first; 5xx responses set `Cache-Control: no-store`)
+- [ ] Check in the browser that Turnstile, audio playback and fonts still work with CSP on (finish `H-4` self-hosted fonts first)
+- [ ] Switch CSP to enforcing after staging check (depends on `D-3` and `H-4`)
 
 Done when: securityheaders.com grade A on staging, nothing broken in the browser.
 
-### H-3 · Friendly messages for every failure state · ~1.5 h
+### H-3 · Friendly messages for every failure state · ~45 min remaining
 
-- [ ] Player: handle 429 (busy) and 504 (timeout) with translated copy
-- [ ] Form: if the Turnstile token is not ready, show "Just a moment, checking you're not a robot…" instead of "unavailable"
+- [x] Player: handle 429 (busy), 504 (timeout), and offline with translated copy (`src/test/prayer-player.test.tsx`; Malayalam wording awaits native review)
+- [ ] Form: if the Turnstile token is not ready (or expired after 300 s), refresh or show "Just a moment, checking you're not a robot…" instead of "unavailable"
 - [ ] "Choose your Bible tradition first" is easy to miss under the button; make it obvious (or pre-select / ask inline)
-- [ ] Offline: detect `navigator.onLine === false` and show an offline message
-- [ ] Test each state in English and Malayalam
+- [ ] Form: detect `navigator.onLine === false` on prayer submit and show an offline message
+- [ ] Test each remaining form state in English and Malayalam
 
 Done when: every state in [0006](decisions/0006-reliability-and-security.md) §5 has a test and a translated message.
 
@@ -61,22 +49,6 @@ Done when: every state in [0006](decisions/0006-reliability-and-security.md) §5
 - [ ] Add the font licences (SIL OFL) to `public/fonts/LICENSES.md`
 
 Done when: no request to `fonts.googleapis.com` or `fonts.gstatic.com` in the browser network tab.
-
-### H-5 · Kill switches · ~30 min
-
-- [ ] `PRAYER_ENABLED` and `SPEECH_ENABLED` env vars (default on); when `"false"`, return `unavailable` before any outside call
-- [ ] Crisis check still runs when prayer is switched off
-- [ ] Document in `AGENTS.md`, `README.md`, `.env.example`
-
-Done when: tests cover on, off and missing.
-
-### E-1 · CI on GitHub Actions · ~45 min
-
-- [ ] `.github/workflows/ci.yml`: install with Bun, then test, lint, build on push and PR
-- [ ] Enable Dependabot security updates
-- [ ] Run the `secret-leak-preflight` skill before the first push
-
-Done when: a PR shows a green check.
 
 ---
 
@@ -208,8 +180,6 @@ Each needs you, not code. Time is yours.
 
 **W-2 · Privacy & Trust page** · ~2 h · merges with `P-2`; plain words: what leaves the device, what each provider sees, what is never kept, what we cannot promise
 
-**W-3 · Malayalam AI disclosure matches English** · ~15 min · the Malayalam line under each prayer lacks "not a substitute for your pastor or priest" (`src/routes/index.tsx:589`)
-
 **W-4 · Malayalam default** · ~30 min · after `S-1`; default `useState<Language>` to `ml` when no saved preference; update tests
 
 **W-5 · Footer** · ~1 h · language switch, Privacy, Terms, Scripture credits, helplines
@@ -255,9 +225,10 @@ Each needs you, not code. Time is yours.
 | F-5  | Speaking a need (transcription) stays off                                                                        | Recordings can't be de-identified on the device                                      |
 | F-6  | Installable app (PWA manifest + offline page)                                                                    | After launch, if people ask                                                          |
 | F-7  | Kripalayam Plus membership (accounts, Razorpay, GST)                                                             | Needs its own decision record replacing 0004; only after free users return regularly |
-| F-9  | 9 TypeScript errors under `tsc --noEmit` (Turnstile env access, ErrorPage typing in tests); build and tests pass | Pre-existing; add `tsc --noEmit` to CI (`E-1`) and fix then                          |
-| F-10 | AI SDK retries a failed LLM call twice by default (`maxRetries: 2`)                                              | Fine for 503s (unbilled); revisit if latency during outages is a problem             |
+| F-10 | AI SDK `onError` swallows provider 429/402 into `unavailable` on prayer stream; needs silent capture inside `onError` | Found in Track A testing; needs careful no-log test before changing `onError` |
 | F-11 | Try ElevenLabs v4 Turbo (same voice, half of v4's price, faster)                                                 | Owner chose v4; samples in `voice-samples/`                                          |
+| F-12 | Global Durable Object for `PLAYBACK_GUARD` + daily spend cap (today replay guard is per-isolate in memory)        | Prevents cross-isolate replay and adds a global daily cap; needs Wrangler DO config  |
+| F-13 | Serve pre-generated static Scripture MP3s instead of calling `/api/speech` live on every Listen                   | Script scaffold added (`scripts/generate-scripture-audio.ts`); await owner run + R2/public choice |
 | F-8  | Add nine-day programmes 4–10                                                                                     | In batches of 3 after Release 2, as review capacity allows                           |
 
 ---
@@ -282,3 +253,8 @@ Each needs you, not code. Time is yours.
 | V-1  | WaveSpeed probe: GPT models, JSON output, owner's voice EN+ML all pass                                                                    | 2026-12-02           |
 | V-2  | Switched to WaveSpeed (one key); model comparison chose `openai/gpt-6.2-sol`; AI SDK error logging silenced; privacy text rewritten       | 2026-12-02           |
 | —    | Plan, decision records 0001–0007, this board                                                                                              | 2026-12-02           |
+| H-1  | Timeouts on LLM (25 s, `maxRetries: 1`) and Turnstile (5 s); voice timeout maps to HTTP 504; fixed built-Worker `env` rate-limit bug      | 2026-12-02           |
+| H-5  | Kill switches (`PRAYER_ENABLED`, `SPEECH_ENABLED`), Turnstile prod guard, 10-min playback grant + replay guard, 16 KB cap, IPv6 /64, `waitUntil` | 2026-12-02     |
+| E-1  | GitHub Actions CI (`test`, `lint`, `tsc`, `build`), Dependabot, and `scripts/generate-scripture-audio.ts` dry-run scaffold                | 2026-12-02           |
+| W-3  | Malayalam AI disclosure updated to match English pastor/priest line                                                                       | 2026-12-02           |
+| F-9  | Fixed all 9 `tsc --noEmit` errors (now 0 errors)                                                                                          | 2026-12-02           |

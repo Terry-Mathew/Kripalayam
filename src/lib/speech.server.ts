@@ -8,7 +8,8 @@ const DELETE_TIMEOUT_MS = 5_000;
 const INSUFFICIENT_CREDITS = 1407;
 
 export type SpeechOutcome =
-  { status: "ok"; audio: Uint8Array<ArrayBuffer> } | { status: "busy" | "credits" | "unavailable" };
+  | { status: "ok"; audio: Uint8Array<ArrayBuffer> }
+  | { status: "busy" | "credits" | "timeout" | "unavailable" };
 
 type Envelope = {
   code?: number;
@@ -41,12 +42,18 @@ export async function synthesizeSpeech(
   fetcher: typeof fetch = fetch,
 ): Promise<SpeechOutcome> {
   const request = speechRequest(text);
+  let timedOut = false;
   const response = await fetcher(request.url, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify(request.body),
     signal: AbortSignal.timeout(SPEECH_TIMEOUT_MS),
-  }).catch(() => null);
+  }).catch((error: unknown) => {
+    if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError"))
+      timedOut = true;
+    return null;
+  });
+  if (timedOut) return { status: "timeout" };
   if (!response) return { status: "unavailable" };
   if (response.status === 429) return { status: "busy" };
   const envelope = (await response.json().catch(() => null)) as Envelope | null;

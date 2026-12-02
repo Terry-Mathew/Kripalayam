@@ -27,8 +27,8 @@ Positioning, from the owner: _"A quiet place for faith, relationships and life's
 | Privacy          | Names, places and contacts are replaced on the device before sending. Nothing is stored. Device storage holds only language and tradition                      |
 | Safety           | The prayer is always written. Self-harm or danger words add one quiet 112 / Tele-MANAS 14416 line. Curses, stopping treatment and guaranteed cures are refused |
 | Scripture        | 70 static passages: 35 World English Bible + 35 Malayalam IRV, hashed from publisher files, all `reviewStatus: pending`                                        |
-| Abuse protection | Cloudflare Turnstile + per-visitor rate limits (Cloudflare bindings; skipped in local dev)                                                                     |
-| Tests            | 95 passing (`bun run test`); lint 0 errors / 6 warnings; build passes                                                                                          |
+| Abuse protection | Cloudflare Turnstile (prod guard + 5 s timeout) + per-visitor rate limits (IPv6 `/64`, fixed built-Worker `env` reading) + 10-min 2-use playback guard + kill switches |
+| Tests            | 173 passing across 17 files (`bun run test`); `tsc --noEmit` 0 errors; lint 0 errors / 6 warnings; build passes |
 | Deploy           | Not done. Cloudflare Workers build exists (`bun run build`)                                                                                                    |
 
 **Cost per prayer** (measured): writing ~$0.007; voice ~$0.06–0.07 with v4 if Listen is pressed. About ₹6–7 total.
@@ -78,14 +78,13 @@ Useful scripts (all use invented text and print metrics only):
 
 Full task lists with "Done when" checks are on `docs/KANBAN.md`. **Claim a card before starting** (see §8).
 
-1. `H-1` Timeouts on the LLM call (25 s per attempt) and Turnstile (5 s). Voice is already done.
-2. `H-2` Security headers (CSP report-only first).
-3. `H-3` A clear message for every failure state; also make "choose a Bible tradition first" obvious.
-4. `H-4` Self-host fonts (currently Google Fonts).
-5. `H-5` Kill switches (`PRAYER_ENABLED`, `SPEECH_ENABLED`).
-6. `E-1` CI on GitHub Actions (test, lint, build).
-7. `Q-5` Voice starts faster: speak paragraph 1 first.
-8. Then the content, quality, deploy, test and privacy phases in `docs/PLAN.md`.
+1. `H-4` Self-host fonts (currently Google Fonts) — unblocks enforcing CSP in `H-2`.
+2. `H-3` Finish form failure states (slow Turnstile refresh, clearer tradition picker, form offline message).
+3. `H-2` Check CSP in browser on staging and switch from report-only to enforcing.
+4. `F-12` Durable Object for global playback grant tracking + daily spend cap.
+5. `F-13` Pre-generate the 70 static Scripture MP3s (`scripts/generate-scripture-audio.ts --run`) and serve them statically.
+6. `Q-5` Voice starts faster: speak paragraph 1 first.
+7. Then the content, quality, deploy, test and privacy phases in `docs/PLAN.md`.
 
 ## 6. Decisions waiting on the owner
 

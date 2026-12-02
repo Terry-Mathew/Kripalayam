@@ -85,9 +85,14 @@ describe("synthesizeSpeech", () => {
     expect(JSON.parse(fetcher.mock.calls[1]![1].body)).toEqual({ ids: ["t2"] });
   });
 
-  it("is unavailable on a network error, a timeout, bad JSON, or a URL instead of audio", async () => {
+  it("maps a request timeout to timeout", async () => {
+    const fetcher = vi.fn().mockRejectedValue(new DOMException("timed out", "TimeoutError"));
+    expect(await synthesizeSpeech("Amen.", "key", fetcher)).toEqual({ status: "timeout" });
+  });
+
+  it("is unavailable on a network error, bad JSON, or a URL instead of audio", async () => {
     const cases = [
-      vi.fn().mockRejectedValue(new DOMException("timed out", "TimeoutError")),
+      vi.fn().mockRejectedValue(new Error("network failed")),
       vi.fn().mockResolvedValue(new Response("not json", { status: 200 })),
       vi.fn().mockResolvedValue(json({ code: 401 }, 401)),
       vi

@@ -43,6 +43,10 @@ Names only. Values live in `.env.local` (local) or Cloudflare secrets (productio
 - `PLAYBACK_SIGNING_SECRET` — signs and verifies playback grants; random, at least 32 bytes; separate from the API key
 - `TURNSTILE_SECRET_KEY` — server-side verification of the human-check token before a prayer is written (`src/lib/turnstile.server.ts`)
 - `VITE_TURNSTILE_SITE_KEY` — public widget key, read by the browser (`src/components/turnstile.tsx`). It is not a secret, but it must match the secret's widget.
+- `TURNSTILE_ALLOWED_HOSTNAMES` — optional comma-separated hostnames accepted from Turnstile verification
+- `ALLOW_TEST_TURNSTILE` — set to `"true"` only on a staging Worker when testing with Cloudflare's test keys (production Workers refuse test keys by default)
+- `PRAYER_ENABLED` — optional kill switch (default on; set to `"false"` to stop prayer spending while keeping local unsafe/crisis checks active)
+- `SPEECH_ENABLED` — optional kill switch (default on; set to `"false"` to stop voice spending)
 
 Local development can use Cloudflare's test keys: site key `1x00000000000000000000AA` and secret `1x0000000000000000000000000000000AA`. Those always pass and must never be used in production.
 
