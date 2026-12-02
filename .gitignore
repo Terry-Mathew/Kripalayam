@@ -35,3 +35,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local Claude Code plugins and skills: workspace tooling for working on this repo, not part of the app
+.claude/
