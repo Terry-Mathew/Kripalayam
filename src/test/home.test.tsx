@@ -12,8 +12,8 @@ afterEach(() => {
   document.documentElement.lang = "en";
 });
 
-describe("HomePage (Vigil to Dawn)", () => {
-  it("renders all four luminous scroll beats, local artwork, and safety links in English", () => {
+describe("HomePage (Through the Door candlelit sanctuary)", () => {
+  it("renders all four chapters, portal paintings, safety links, and accessible stage in English", () => {
     const { container } = renderWithLanguage(
       <SiteShell>
         <HomePage />
@@ -34,14 +34,19 @@ describe("HomePage (Vigil to Dawn)", () => {
       screen.getByRole("heading", { level: 2, name: "Prayer beside care, never instead of it." }),
     ).toBeVisible();
 
-    const prayLink = screen.getByRole("link", { name: "Pray for me" });
-    expect(prayLink).toHaveAttribute("href", "/pray");
-
-    const enterRoomLink = screen.getByRole("link", { name: "Enter the prayer room" });
-    expect(enterRoomLink).toHaveAttribute("href", "/pray");
-
-    const privacyLink = screen.getByRole("link", { name: "How your privacy works" });
-    expect(privacyLink).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Pray for me" })).toHaveAttribute("href", "/pray");
+    expect(screen.getByRole("link", { name: "Enter the prayer room" })).toHaveAttribute(
+      "href",
+      "/pray",
+    );
+    expect(screen.getByRole("link", { name: "How your privacy works" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
+    expect(screen.getByRole("link", { name: "Read Privacy & Trust" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
 
     // Helpline note preserved word-for-word with role="note"
     const helplineNote = screen.getByRole("note");
@@ -60,16 +65,27 @@ describe("HomePage (Vigil to Dawn)", () => {
     );
     expect(imageSrcs).toEqual([
       "/images/vigil-threshold.webp",
-      "/images/dawn-backwater.webp",
-      "/images/jali-morning.webp",
+      "/images/sanctuary-nave.webp",
+      "/images/sanctuary-altar.webp",
     ]);
     for (const src of imageSrcs) {
       const fullPath = path.resolve(process.cwd(), "public", src!.replace(/^\//, ""));
       expect(fs.existsSync(fullPath)).toBe(true);
     }
+
+    // The sticky visual stage is purely decorative: aria-hidden with zero focusable children
+    const stage = container.querySelector(".portal-stage");
+    expect(stage).toBeTruthy();
+    expect(stage?.getAttribute("aria-hidden")).toBe("true");
+    expect(stage?.querySelectorAll("a, button, [tabindex]").length).toBe(0);
+
+    // Chapters are never forced invisible with inline opacity: 0
+    for (const chapter of container.querySelectorAll<HTMLElement>(".chapter")) {
+      expect(chapter.style.opacity).not.toBe("0");
+    }
   });
 
-  it("renders natural Malayalam copy across all beats when switched to Malayalam", () => {
+  it("renders natural Malayalam copy across all chapters when switched to Malayalam", () => {
     renderWithLanguage(
       <SiteShell>
         <HomePage />
@@ -99,16 +115,10 @@ describe("HomePage (Vigil to Dawn)", () => {
         name: "ചികിത്സയ്ക്കും കരുതലിനുമൊപ്പം; ഒരിക്കലും അതിന് പകരമല്ല.",
       }),
     ).toBeVisible();
-  });
 
-  it("renders the SanctuaryArch SVG and gliding DawnFigures cleanly", () => {
-    const { container } = renderWithLanguage(<HomePage />);
-
-    const archSvg = container.querySelector('svg[viewBox="0 0 400 320"]');
-    expect(archSvg).toBeTruthy();
-    expect(archSvg?.getAttribute("aria-hidden")).toBe("true");
-
-    const egrets = container.querySelectorAll(".dawn-egret");
-    expect(egrets.length).toBe(5);
+    const helplineNote = screen.getByRole("note");
+    expect(helplineNote).toHaveTextContent("112");
+    expect(helplineNote).toHaveTextContent("14416");
+    expect(helplineNote).toHaveTextContent("1056");
   });
 });

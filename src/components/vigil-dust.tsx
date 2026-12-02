@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 type Particle = {
   x: number;
@@ -12,7 +12,7 @@ type Particle = {
 
 // Warm golden lamplight dust motes rising gently from the sanctuary doorway.
 // Respects WCAG 2.2.2: ambient drift settles after 5 seconds of stillness and wakes softly on scroll.
-export function VigilDust() {
+export function VigilDust({ activeRef }: { activeRef?: RefObject<boolean> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export function VigilDust() {
 
     const drawFrame = (now: number) => {
       rafId = 0;
-      if (!inView || document.hidden) return;
+      if (!inView || document.hidden || (activeRef && !activeRef.current)) return;
 
       const remaining = activeUntil - now;
       const speedScale = remaining > 0 ? Math.min(1, remaining / 1200) : 0;
@@ -111,6 +111,7 @@ export function VigilDust() {
     };
 
     const wake = (durationMs = 1600) => {
+      if (activeRef && !activeRef.current) return;
       activeUntil = Math.max(activeUntil, performance.now() + durationMs);
       if (inView && !document.hidden && !rafId) {
         rafId = window.requestAnimationFrame(drawFrame);
@@ -143,7 +144,7 @@ export function VigilDust() {
       document.removeEventListener("visibilitychange", onVisibility);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [activeRef]);
 
   return <canvas ref={canvasRef} className="vigil-dust-canvas" aria-hidden="true" />;
 }

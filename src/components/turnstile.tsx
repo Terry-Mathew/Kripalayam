@@ -78,6 +78,7 @@ export function Turnstile({ siteKey, onToken, onStateChange, resetKey }: Props) 
         if (!active || !window.turnstile) return;
         widgetId.current = window.turnstile.render(element, {
           sitekey: siteKey,
+          theme: "dark",
           action: TURNSTILE_ACTION_NAME,
           callback: (token: string) => {
             tokenListener.current(token);

@@ -26,6 +26,12 @@ export const Route = createFileRoute("/")({
         href: "/images/vigil-threshold.webp",
         type: "image/webp",
       },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/images/sanctuary-nave.webp",
+        type: "image/webp",
+      },
     ],
   }),
   component: IndexRoute,

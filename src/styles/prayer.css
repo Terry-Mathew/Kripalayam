@@ -103,7 +103,7 @@
   color: var(--muted-foreground);
 }
 .situation-button:hover {
-  background: var(--parchment);
+  background: var(--secondary);
   color: var(--foreground);
 }
 .situation-button.situation-selected {
@@ -121,6 +121,7 @@
 .need-editor:focus-within {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px oklch(0.84 0.105 80 / 14%);
 }
 .need-textarea {
   height: 168px;
@@ -131,6 +132,7 @@
   padding: 20px;
   font-size: 16px;
   line-height: 28px;
+  caret-color: var(--gold);
   box-shadow: none;
 }
 .need-textarea:focus-visible {
@@ -196,12 +198,18 @@
   padding: 24px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-top-color: var(--gold);
+  border-top: 2px solid var(--gold);
   border-radius: 12px;
+}
+.prayer-prose {
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: var(--foreground);
 }
 /* Keyed to the prayer's own language, which can differ from the interface language. */
 .prayer-prose:lang(ml) {
-  line-height: 32px;
+  line-height: 1.95;
 }
 .scripture-section {
   border-top: 1px solid var(--border);

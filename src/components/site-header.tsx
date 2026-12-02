@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LanguageToggle } from "@/components/language-toggle";
@@ -11,13 +12,13 @@ function isPrayLocation(): boolean {
 }
 
 export function SiteHeader({
+  ref,
   onOpenHelp,
   protectLegalLinks,
-  overVigil = false,
 }: {
+  ref?: Ref<HTMLElement>;
   onOpenHelp: () => void;
   protectLegalLinks?: boolean;
-  overVigil?: boolean;
 }) {
   const { language } = useLanguage();
   const ml = language === "ml";
@@ -25,7 +26,7 @@ export function SiteHeader({
   const legalProps = onPray ? { target: "_blank" as const, rel: "noopener noreferrer" } : {};
 
   return (
-    <header className={`app-header sticky top-0 z-40${overVigil ? " app-header--vigil" : ""}`}>
+    <header ref={ref} className="app-header sticky top-0 z-40">
       <div className="page-width site-header-bar min-h-16 sm:min-h-[72px]">
         <a
           href="/"

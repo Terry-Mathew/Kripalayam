@@ -3,7 +3,7 @@
 export function SupportNote({ ml }: { ml: boolean }) {
   return (
     <p
-      className="mt-6 rounded-md border border-border bg-secondary px-4 py-3 text-xs leading-6"
+      className="mt-6 rounded-md border border-border border-l-2 border-l-gold bg-[oklch(0.84_0.105_80/8%)] px-4 py-3 text-xs leading-6"
       role="note"
     >
       {ml
