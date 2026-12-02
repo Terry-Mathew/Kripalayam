@@ -22,31 +22,32 @@ _(none)_
 
 ## Next up (in order)
 
-### H-2 · Security headers · ~45 min remaining
+### H-2 · Security headers · ~30 min remaining
 
 - [x] Test: every HTML and API response carries the headers listed in [0006](decisions/0006-reliability-and-security.md) (`src/test/server-headers.test.ts`)
-- [x] Add headers in `src/server.ts` (CSP in report-only mode first; 5xx responses set `Cache-Control: no-store`)
-- [ ] Check in the browser that Turnstile, audio playback and fonts still work with CSP on (finish `H-4` self-hosted fonts first)
-- [ ] Switch CSP to enforcing after staging check (depends on `D-3` and `H-4`)
+- [x] Add headers in `src/server.ts` (CSP in report-only mode first; `font-src 'self'`; 5xx responses set `Cache-Control: no-store`)
+- [ ] Check in the browser that Turnstile, audio playback and self-hosted fonts still work with CSP on
+- [ ] Switch CSP to enforcing after staging check (depends on `D-3`)
 
 Done when: securityheaders.com grade A on staging, nothing broken in the browser.
 
-### H-3 · Friendly messages for every failure state · ~45 min remaining
+### H-3 · Friendly messages for every failure state · browser + native Malayalam check remaining
 
-- [x] Player: handle 429 (busy), 504 (timeout), and offline with translated copy (`src/test/prayer-player.test.tsx`; Malayalam wording awaits native review)
-- [ ] Form: if the Turnstile token is not ready (or expired after 300 s), refresh or show "Just a moment, checking you're not a robot…" instead of "unavailable"
-- [ ] "Choose your Bible tradition first" is easy to miss under the button; make it obvious (or pre-select / ask inline)
-- [ ] Form: detect `navigator.onLine === false` on prayer submit and show an offline message
-- [ ] Test each remaining form state in English and Malayalam
+- [x] Player: handle 429 (busy), 504 (timeout), and offline with translated copy (`src/test/prayer-player.test.tsx`)
+- [x] Form: auto-refresh expired Turnstile tokens and show "Just a moment, checking you're not a robot…" instead of "unavailable"
+- [x] Form: highlight, alert, and focus the Bible tradition picker when submitting without a tradition
+- [x] Form: detect `navigator.onLine === false` on submit and show a calm offline message (keeping local unsafe/crisis checks active)
+- [x] Unit tests cover every state in English and Malayalam (`src/test/prayer-form-states.test.tsx`)
+- [ ] Native Malayalam review of new robot-check, busy, timeout, and offline messages + quick browser check at 390 px / 1280 px
 
 Done when: every state in [0006](decisions/0006-reliability-and-security.md) §5 has a test and a translated message.
 
-### H-4 · Self-host fonts · ~45 min
+### H-4 · Self-host fonts · browser check remaining
 
-- [ ] Download DM Sans, Lora, Noto Sans Malayalam (woff2, needed weights only) into `public/fonts/`
-- [ ] Replace the Google Fonts links in `src/routes/__root.tsx` with `@font-face` rules
-- [ ] Confirm the Malayalam text renders the same at 390 px and 1280 px
-- [ ] Add the font licences (SIL OFL) to `public/fonts/LICENSES.md`
+- [x] Download DM Sans, Lora, Noto Sans Malayalam variable `.woff2` subsets (246 KiB total) into `public/fonts/`
+- [x] Replace Google Fonts links in `src/routes/__root.tsx` with `@font-face` rules in `src/styles.css` and set `font-src 'self'`
+- [x] Add the font licences (SIL OFL 1.1) to `public/fonts/LICENSES.md`
+- [ ] Confirm Malayalam text renders the same at 390 px and 1280 px and Network tab shows zero Google Fonts requests
 
 Done when: no request to `fonts.googleapis.com` or `fonts.gstatic.com` in the browser network tab.
 
