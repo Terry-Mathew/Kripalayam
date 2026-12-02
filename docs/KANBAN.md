@@ -22,6 +22,20 @@ _(none)_
 
 ## Next up (in order)
 
+### V-1 · Probe WaveSpeed · ~15 min · after `D-8` key step
+
+- [ ] Run `bun scripts/probe-wavespeed.ts`; record results in [0010](decisions/0010-wavespeed-provider.md)
+- [ ] Go/no-go on the four conditions in 0010
+
+### V-2 · Switch to WaveSpeed · ~3 h · after `V-1` go and `S-2`
+
+- [ ] Tests first: LLM base URL and model, voice task request shape, base64 decode, task deletion, error mapping (1407 → credits, 429 → busy, sync timeout → unavailable)
+- [ ] `src/lib/ai-provider.server.ts`: `baseURL: "https://llm.wavespeed.ai/v1"`; update `PRAYER_MODEL`
+- [ ] `src/lib/speech.ts` + `src/routes/api/speech.ts`: WaveSpeed task API with 20 s timeout; delete the task after decoding
+- [ ] Replace `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` with `WAVESPEED_API_KEY` in code, `AGENTS.md`, `README.md`
+- [ ] Rewrite the privacy text in `src/components/prayer-dialog.tsx` per the owner's `S-2` answer; update `docs/privacy-release.md`
+- [ ] test, lint, build; one live prayer EN + ML and one Listen with the real key
+
 ### H-1 · Timeouts on every outside call · ~1 h
 
 Why: without them a slow provider leaves the user staring at a spinner ([0006](decisions/0006-reliability-and-security.md)).
@@ -111,6 +125,15 @@ Each needs you, not code. Time is yours.
 ### S-0 · Confirm product scope · _owner ~10 min_
 
 - [ ] Approve or edit the release split and the "Cut" list in [0008](decisions/0008-product-scope-and-releases.md) (Converse cut, pay-per-prayer cut, 3 programmes first)
+
+### S-2 · WaveSpeed privacy trade-off · _owner ~5 min_
+
+- [ ] Read "Privacy consequences" in [0010](decisions/0010-wavespeed-provider.md) and accept or reject routing de-identified needs through WaveSpeed
+
+### D-8 · WaveSpeed key and tier · _owner ~10 min_
+
+- [ ] Put the key in `.env.local` as `WAVESPEED_API_KEY=...` (never paste it in chat)
+- [ ] Before launch: top up to the Silver tier (Bronze allows only 5 tasks/min and 2 at once)
 
 ### S-1 · Default language · _owner ~2 min_
 
