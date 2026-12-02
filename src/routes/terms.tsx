@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LegalBlocks, LegalPageLayout, LegalSection } from "@/components/legal-page-layout";
+import { hasPendingOwnerFacts } from "@/content/legal/owner-facts";
+import { termsPage } from "@/content/legal/terms";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -7,9 +10,10 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "Terms of use for Kripalayam, including AI disclosure and important care disclaimers.",
+          "Terms of use for Kripalayam, including the AI disclosure and important care disclaimers.",
       },
-      { name: "robots", content: "noindex" },
+      // Hidden from search engines until every owner placeholder is confirmed.
+      ...(hasPendingOwnerFacts() ? [{ name: "robots", content: "noindex" }] : []),
     ],
   }),
   component: TermsPage,
@@ -17,8 +21,12 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <main className="page-width py-16">
-      <h1 className="font-display text-3xl font-normal">Terms and Conditions</h1>
-    </main>
+    <LegalPageLayout page={termsPage}>
+      {termsPage.sections.map((section) => (
+        <LegalSection key={section.id} section={section}>
+          <LegalBlocks blocks={section.blocks} />
+        </LegalSection>
+      ))}
+    </LegalPageLayout>
   );
 }

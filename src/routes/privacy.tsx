@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LegalBlocks, LegalPageLayout, LegalSection } from "@/components/legal-page-layout";
+import { hasPendingOwnerFacts } from "@/content/legal/owner-facts";
+import { privacyPage } from "@/content/legal/privacy";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -7,9 +10,10 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How Kripalayam protects personal needs on your device, what AI services receive, and what is never stored.",
+          "What Kripalayam keeps, what leaves your device, and your rights under Indian law, in English and Malayalam.",
       },
-      { name: "robots", content: "noindex" },
+      // Hidden from search engines until every owner placeholder is confirmed.
+      ...(hasPendingOwnerFacts() ? [{ name: "robots", content: "noindex" }] : []),
     ],
   }),
   component: PrivacyPage,
@@ -17,8 +21,12 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <main className="page-width py-16">
-      <h1 className="font-display text-3xl font-normal">Privacy and Trust</h1>
-    </main>
+    <LegalPageLayout page={privacyPage}>
+      {privacyPage.sections.map((section) => (
+        <LegalSection key={section.id} section={section}>
+          <LegalBlocks blocks={section.blocks} />
+        </LegalSection>
+      ))}
+    </LegalPageLayout>
   );
 }
