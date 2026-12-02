@@ -9,6 +9,8 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { LanguageProvider } from "@/components/language-context";
+import { SiteShell } from "@/components/site-shell";
 
 import appCss from "../styles.css?url";
 
@@ -126,8 +128,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+        <SiteShell>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </SiteShell>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

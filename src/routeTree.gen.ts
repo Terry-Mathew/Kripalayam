@@ -10,11 +10,35 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrayRouteImport } from './routes/pray'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ScriptureRouteImport } from './routes/scripture'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiSpeechRouteImport } from './routes/api/speech'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrayRoute = PrayRouteImport.update({
+  id: '/pray',
+  path: '/pray',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScriptureRoute = ScriptureRouteImport.update({
+  id: '/scripture',
+  path: '/scripture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSpeechRoute = ApiSpeechRouteImport.update({
@@ -25,27 +49,51 @@ const ApiSpeechRoute = ApiSpeechRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pray': typeof PrayRoute
+  '/privacy': typeof PrivacyRoute
+  '/scripture': typeof ScriptureRoute
+  '/terms': typeof TermsRoute
   '/api/speech': typeof ApiSpeechRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pray': typeof PrayRoute
+  '/privacy': typeof PrivacyRoute
+  '/scripture': typeof ScriptureRoute
+  '/terms': typeof TermsRoute
   '/api/speech': typeof ApiSpeechRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pray': typeof PrayRoute
+  '/privacy': typeof PrivacyRoute
+  '/scripture': typeof ScriptureRoute
+  '/terms': typeof TermsRoute
   '/api/speech': typeof ApiSpeechRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/speech'
+  fullPaths:
+    '/' | '/pray' | '/privacy' | '/scripture' | '/terms' | '/api/speech'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/speech'
-  id: '__root__' | '/' | '/api/speech'
+  to: '/' | '/pray' | '/privacy' | '/scripture' | '/terms' | '/api/speech'
+  id:
+    | '__root__'
+    | '/'
+    | '/pray'
+    | '/privacy'
+    | '/scripture'
+    | '/terms'
+    | '/api/speech'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrayRoute: typeof PrayRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ScriptureRoute: typeof ScriptureRoute
+  TermsRoute: typeof TermsRoute
   ApiSpeechRoute: typeof ApiSpeechRoute
 }
 
@@ -56,6 +104,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pray': {
+      id: '/pray'
+      path: '/pray'
+      fullPath: '/pray'
+      preLoaderRoute: typeof PrayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scripture': {
+      id: '/scripture'
+      path: '/scripture'
+      fullPath: '/scripture'
+      preLoaderRoute: typeof ScriptureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/speech': {
@@ -70,6 +146,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrayRoute: PrayRoute,
+  PrivacyRoute: PrivacyRoute,
+  ScriptureRoute: ScriptureRoute,
+  TermsRoute: TermsRoute,
   ApiSpeechRoute: ApiSpeechRoute,
 }
 export const routeTree = rootRouteImport

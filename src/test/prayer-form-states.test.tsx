@@ -1,9 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { ComponentType } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PrayerSanctuary } from "@/components/prayer-sanctuary";
 import { Turnstile } from "@/components/turnstile";
 import { preferenceKeys, type Language } from "@/lib/prayer";
-import { Route } from "@/routes/index";
+import { renderWithLanguage } from "./render";
 
 const server = vi.hoisted(() => ({ requestPrayer: vi.fn() }));
 
@@ -13,7 +13,6 @@ vi.mock("@tanstack/react-start", async (importOriginal) => ({
   useServerFn: (fn: unknown) => fn,
 }));
 
-const Home = Route.options.component as ComponentType;
 // Cloudflare's public "always passes" test site key.
 const SITE_KEY = "1x00000000000000000000AA";
 
@@ -175,7 +174,7 @@ describe.each(["en", "ml"] as const)("Prayer form states (%s)", (language) => {
   function openForm({ tradition = true }: { tradition?: boolean } = {}) {
     localStorage.setItem(preferenceKeys.language, language);
     if (tradition) localStorage.setItem(preferenceKeys.tradition, "protestant");
-    return render(<Home />);
+    return renderWithLanguage(<PrayerSanctuary />);
   }
 
   function writeNeed(need: string) {

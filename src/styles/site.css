@@ -1,0 +1,37 @@
+/* Shared site shell, header, footer, and story-led home styles (owned by Worktree A). */
+.page-width {
+  width: min(1120px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.app-header {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-symbol {
+  width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 4px 4px;
+}
+.brand-symbol svg {
+  width: 22px;
+  height: 26px;
+}
+@media (max-width: 900px) {
+  .page-width {
+    width: calc(100% - 48px);
+  }
+}
+@media (max-width: 640px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+}
