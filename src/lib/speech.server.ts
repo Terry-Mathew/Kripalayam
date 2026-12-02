@@ -1,3 +1,4 @@
+import { getWaitUntil } from "./edge-env.server";
 import { speechRequest, WAVESPEED_API } from "./speech";
 
 // A full Malayalam prayer (~750 characters) took 27 s on eleven-v3 and 30 s on eleven-v4 in testing (2026-12-02).
@@ -22,7 +23,7 @@ function decode(base64: string) {
 }
 
 // WaveSpeed keeps finished outputs for up to 7 days; delete the task as soon as
-// the audio is in hand. A failed delete never blocks playback.
+// the audio is in hand. A failed delete never blocks playback, and this never rejects.
 async function deleteTask(id: string, apiKey: string, fetcher: typeof fetch) {
   await fetcher(`${WAVESPEED_API}/predictions/delete`, {
     method: "POST",
@@ -60,7 +61,13 @@ export async function synthesizeSpeech(
     !/^https?:/.test(output)
       ? output
       : null;
-  if (task?.id) await deleteTask(task.id, apiKey, fetcher);
+  if (task?.id) {
+    // On Cloudflare the delete finishes after the response, so the listener does not wait for it.
+    const removal = deleteTask(task.id, apiKey, fetcher);
+    const waitUntil = getWaitUntil();
+    if (waitUntil) waitUntil(removal);
+    else await removal;
+  }
   if (credits) return { status: "credits" };
   if (!audio) return { status: "unavailable" };
   try {

@@ -84,7 +84,7 @@
 - On the device, listed names, recognised names after relationship words/honorifics, hospital/place names become placeholders; phone numbers, emails, links, and handles are dropped. Names are restored only in the browser. The server repeats contact removal and the crisis prefilter.
 - Encryption or hashing before sending is not possible for this purpose: the model must read the words to write the prayer. Transport is HTTPS.
 - Model endpoints used at review time (openai/gpt-6-astra Responses through the earlier model gateway; elevenlabs/eleven_v3 speech) are listed with zero provider data retention. Gateway request logs may still hold the de-identified text; the privacy copy states this. The current endpoints are gpt-6-luna (OpenAI direct) and ElevenLabs direct; see "Re-verification needed".
-- Speech receives a server-signed, placeholder-free spoken version; the signature covers a hash of the text, passage, language, and a 30-minute expiry. Audio stays in memory and is released on clear.
+- Speech receives a server-signed, placeholder-free spoken version; the signature covers a hash of the text, passage, language, and a 10-minute expiry. Audio stays in memory and is released on clear.
 - Residual risk: automatic detection can miss names (especially Malayalam names typed outside the names box) and other identifying details. "What was shared" shows the exact text sent.
 - Transcription remains off because recordings cannot be de-identified on the device.
 

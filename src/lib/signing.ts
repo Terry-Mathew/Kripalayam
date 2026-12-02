@@ -51,7 +51,7 @@ export async function verifyPlayback(
     encoder.encode(await payload(claim)),
   );
 }
-export const PLAYBACK_LIFETIME_MS = 30 * 60 * 1000;
+export const PLAYBACK_LIFETIME_MS = 10 * 60 * 1000;
 
 // PLAYBACK_SIGNING_SECRET must be a random string of at least 32 bytes. Anything shorter counts as
 // missing, so the routes answer "unavailable" instead of signing with a weak key.

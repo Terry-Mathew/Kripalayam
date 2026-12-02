@@ -22,6 +22,7 @@ vi.mock("ai", async (importOriginal) => {
   };
 });
 
+const { streamText } = await import("ai");
 const { writePrayer, PRAYER_MODEL } = await import("@/lib/prayer.server");
 const { LLM_BASE_URL } = await import("@/lib/ai-provider.server");
 
@@ -86,5 +87,30 @@ describe("prayer provider", () => {
 
   it("still refuses unsafe requests", async () => {
     expect(await writePrayer(request, "key")).toEqual({ status: "unsafe" });
+  });
+
+  it("gives the correction attempt its own time limit", async () => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    // Too short on purpose, so validation fails and the one correction runs.
+    captured.output = {
+      safety: "ok",
+      supportNote: false,
+      prayer: "Amen.",
+      spokenPrayer: "Amen.",
+      passageId: "none",
+    };
+    const signals: unknown[] = [];
+    vi.mocked(streamText).mockClear();
+    expect(await writePrayer(request, "key")).toEqual({ status: "unavailable" });
+    for (const [args] of vi.mocked(streamText).mock.calls) signals.push(args.abortSignal);
+    expect(signals).toHaveLength(2);
+    expect(signals[0]).toBeInstanceOf(AbortSignal);
+    expect(signals[0]).not.toBe(signals[1]);
+    expect(timeout.mock.calls).toEqual([[25_000], [25_000]]);
+  });
+
+  it("limits the library to a single retry", async () => {
+    await writePrayer(request, "key");
+    expect(captured.args?.["maxRetries"]).toBe(1);
   });
 });

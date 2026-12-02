@@ -15,6 +15,9 @@ import { getSourcedPassages } from "./scripture";
 
 // Chosen 2026-12-02 from scripts/compare-models.ts: most reliable safety and validation results.
 export const PRAYER_MODEL = "openai/gpt-6.2-sol";
+// Each attempt (including the library's one retry) gets its own budget, so two attempts stay under
+// the 55 s total in ADR 0006.
+export const PRAYER_ATTEMPT_TIMEOUT_MS = 25_000;
 export type PrayerOutcome =
   | { status: "ok"; prayer: string; spoken: string; passageId: string | null; supportNote: boolean }
   | { status: "unsafe" | "unavailable" | "busy" | "credits" };
@@ -120,6 +123,7 @@ export async function writePrayer(
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const userContent: string = correction ? `${userTurn}\n\n${correction}` : userTurn;
+      const timeout = AbortSignal.timeout(PRAYER_ATTEMPT_TIMEOUT_MS);
       const result = streamText({
         // WaveSpeed's Responses endpoint: in the 2026-12-02 comparison it gave the most reliable
         // structured output for OpenAI and Gemini models. Anthropic models are not served on it.
@@ -127,7 +131,8 @@ export async function writePrayer(
         instructions: system,
         messages: [{ role: "user", content: userContent }],
         output: Output.object({ schema: outputSchema }),
-        ...(signal ? { abortSignal: signal } : {}),
+        abortSignal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+        maxRetries: 1,
         providerOptions: {
           openai: {
             forceReasoning: true,

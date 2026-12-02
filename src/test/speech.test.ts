@@ -1,4 +1,6 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
+import { getWaitUntil, runWithWaitUntil } from "@/lib/edge-env.server";
 import { speechRequest } from "@/lib/speech";
 import { SPEECH_TIMEOUT_MS, synthesizeSpeech } from "@/lib/speech.server";
 
@@ -100,5 +102,73 @@ describe("synthesizeSpeech", () => {
     ];
     for (const fetcher of cases)
       expect(await synthesizeSpeech("Amen.", "key", fetcher)).toEqual({ status: "unavailable" });
+  });
+});
+
+describe("deleting the WaveSpeed task without delaying audio", () => {
+  // A delete request that stays open until the test releases it.
+  function slowDelete() {
+    let release!: () => void;
+    const pending = new Promise<Response>((resolve) => {
+      release = () => resolve(json({}));
+    });
+    const fetcher = vi.fn().mockResolvedValueOnce(completed()).mockReturnValueOnce(pending);
+    return { fetcher, release };
+  }
+
+  it("hands the delete to waitUntil and returns audio at once", async () => {
+    const { fetcher, release } = slowDelete();
+    const tasks: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (task: Promise<unknown>) => void tasks.push(task) };
+    const result = await runWithWaitUntil(ctx, () => synthesizeSpeech("Amen.", "key", fetcher));
+    expect(result.status).toBe("ok");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(tasks).toHaveLength(1);
+    release();
+    await tasks[0];
+  }, 2_000);
+
+  it("waits for the delete when there is no waitUntil", async () => {
+    const { fetcher, release } = slowDelete();
+    let settled = false;
+    const run = synthesizeSpeech("Amen.", "key", fetcher).then((result) => {
+      settled = true;
+      return result;
+    });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(settled).toBe(false);
+    release();
+    expect((await run).status).toBe("ok");
+  }, 2_000);
+
+  it("calls waitUntil on its own context object", async () => {
+    const ctx = {
+      tasks: [] as Promise<unknown>[],
+      waitUntil(task: Promise<unknown>) {
+        this.tasks.push(task);
+      },
+    };
+    runWithWaitUntil(ctx, () => getWaitUntil()!(Promise.resolve()));
+    expect(ctx.tasks).toHaveLength(1);
+  });
+
+  it("keeps overlapping requests on their own context", async () => {
+    const seen: string[] = [];
+    const ctx = (name: string) => ({ waitUntil: () => void seen.push(name) });
+    const later = (ms: number) => async () => {
+      await new Promise((resolve) => setTimeout(resolve, ms));
+      getWaitUntil()!(Promise.resolve());
+    };
+    await Promise.all([
+      runWithWaitUntil(ctx("slow"), later(20)),
+      runWithWaitUntil(ctx("fast"), later(1)),
+    ]);
+    expect(seen).toEqual(["fast", "slow"]);
+    expect(getWaitUntil()).toBeUndefined();
+  });
+
+  it("offers no waitUntil when the platform gives no context", () => {
+    expect(runWithWaitUntil(undefined, () => getWaitUntil())).toBeUndefined();
+    expect(runWithWaitUntil({}, () => getWaitUntil())).toBeUndefined();
   });
 });

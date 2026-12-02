@@ -39,6 +39,8 @@ export const requestPrayer = createServerFn({ method: "POST" })
     const need = protectNeed(prayerInput.need).text;
     const local = assessLocalNeed(need);
     if (local === "unsafe") return { status: "unsafe" };
+    // Kill switch: stops all spending on prayers. Unsafe requests are still answered as unsafe.
+    if (process.env["PRAYER_ENABLED"] === "false") return { status: "unavailable" };
     const apiKey = process.env["WAVESPEED_API_KEY"];
     const signingSecret = process.env["PLAYBACK_SIGNING_SECRET"];
     const turnstileSecret = process.env["TURNSTILE_SECRET_KEY"];

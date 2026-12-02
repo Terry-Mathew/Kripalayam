@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { signPlayback, usablePlaybackSecret, verifyPlayback } from "@/lib/signing";
+import {
+  PLAYBACK_LIFETIME_MS,
+  signPlayback,
+  usablePlaybackSecret,
+  verifyPlayback,
+} from "@/lib/signing";
 
 // Stand-in for PLAYBACK_SIGNING_SECRET: a random string of at least 32 bytes.
 const SECRET = "test-only-playback-secret-0123456789abcdef";
@@ -11,6 +16,7 @@ const claim = {
 };
 
 describe("listen authorization", () => {
+  it("lasts ten minutes", () => expect(PLAYBACK_LIFETIME_MS).toBe(10 * 60 * 1000));
   it("accepts the prayer it signed", async () =>
     expect(await verifyPlayback(SECRET, claim, await signPlayback(SECRET, claim))).toBe(true));
   it("rejects changed prayer text", async () =>

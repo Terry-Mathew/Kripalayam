@@ -39,7 +39,7 @@ Browser                                   Cloudflare Worker                     
                                           9. Validate: length, no quotes, no
                                              promises, placeholders, Amen,
                                              Jesus name; one correction max
-                                         10. Sign the spoken version (30 min)
+                                         10. Sign the spoken version (10 min)
 11. Names restored in the browser only ◄─
 12. Verse shown from the stored text
 13. Listen ─────────────────────────────► 14. Check signature, rate limit ─────────► ElevenLabs (20 s limit)

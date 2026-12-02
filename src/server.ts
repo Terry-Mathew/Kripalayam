@@ -2,7 +2,8 @@ import "./lib/error-capture";
 
 import { PRIVATE_ERROR_MESSAGE } from "./lib/privacy";
 import { renderErrorPage } from "./lib/error-page";
-import { setEdgeEnv } from "./lib/edge-env.server";
+import { cloudflareRuntime, runWithWaitUntil, setEdgeEnv } from "./lib/edge-env.server";
+import { withSecurityHeaders } from "./lib/security-headers";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -45,22 +46,28 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+async function respond(request: Request, env: unknown, ctx: unknown): Promise<Response> {
+  try {
+    const handler = await getServerEntry();
+    const response = await handler.fetch(request, env, ctx);
+    return await normalizeCatastrophicSsrResponse(response);
+  } catch {
+    console.error(PRIVATE_ERROR_MESSAGE);
+    return new Response(renderErrorPage(), {
+      status: 500,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    try {
-      setEdgeEnv(env);
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
-    } catch {
-      console.error(PRIVATE_ERROR_MESSAGE);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
-    }
+    const cloudflare = cloudflareRuntime(request, env, ctx);
+    setEdgeEnv(cloudflare.env);
+    const response = await runWithWaitUntil(cloudflare.context, () => respond(request, env, ctx));
+    return withSecurityHeaders(response);
   },
 };
