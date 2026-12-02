@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
 import { getEdgeEnv, getWaitUntil, setEdgeEnv } from "@/lib/edge-env.server";
 
 const app = vi.fn<(request: Request, env?: unknown, ctx?: unknown) => Promise<Response>>();
@@ -8,7 +9,7 @@ vi.mock("@tanstack/react-start/server-entry", () => ({ default: { fetch: app } }
 const { default: server } = await import("@/server");
 
 const CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 
 function expectSecurityHeaders(response: Response) {
   expect(response.headers.get("content-security-policy-report-only")).toBe(CSP);
@@ -134,5 +135,42 @@ describe("Cloudflare bindings and waitUntil", () => {
     await visit();
     expect(seen).toEqual({ env: undefined, waits: false });
     expect(getWaitUntil()).toBeUndefined();
+  });
+});
+
+// Fonts are self-hosted (H-4). The Google Fonts host names are written as regular expressions so
+// that these literal strings do not appear anywhere in src/.
+describe("self-hosted fonts", () => {
+  const root = new URL("../../", import.meta.url);
+  const GOOGLE_FONT_HOST = /fonts\.googleapis\.com|fonts\.gstatic\.com/;
+  const read = (path: string) => readFileSync(new URL(path, root), "utf8");
+
+  it("the content policy allows fonts from this site only", async () => {
+    app.mockResolvedValue(new Response("ok"));
+    const policy = (await visit()).headers.get("content-security-policy-report-only") ?? "";
+    expect(policy).toContain("font-src 'self';");
+    expect(policy).not.toMatch(GOOGLE_FONT_HOST);
+  });
+
+  it("the root route does not load fonts from Google", () => {
+    expect(read("src/routes/__root.tsx")).not.toMatch(GOOGLE_FONT_HOST);
+  });
+
+  it("the stylesheet does not load fonts from Google", () => {
+    expect(read("src/styles.css")).not.toMatch(GOOGLE_FONT_HOST);
+  });
+
+  it("every .woff2 file that styles.css references exists in public/fonts/ and is WOFF2", () => {
+    const referenced = [...read("src/styles.css").matchAll(/url\("\/fonts\/([\w.-]+\.woff2)"\)/g)];
+    expect(referenced.length).toBeGreaterThan(0);
+    for (const [, file] of referenced) {
+      const bytes = readFileSync(new URL(`public/fonts/${file}`, root));
+      expect(bytes.length, file).toBeGreaterThan(0);
+      expect(bytes.subarray(0, 4).toString("latin1"), file).toBe("wOF2");
+    }
+  });
+
+  it("the font licence file ships with the fonts", () => {
+    expect(existsSync(new URL("public/fonts/LICENSES.md", root))).toBe(true);
   });
 });
