@@ -41,3 +41,6 @@ dist-ssr
 
 # Editor workspace file (local only)
 *.code-workspace
+
+# Local voice comparison samples (scripts/voice-samples.ts)
+voice-samples/
