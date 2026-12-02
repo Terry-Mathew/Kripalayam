@@ -26,6 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { useServerFn } from "@tanstack/react-start";
 import { PrayerPlayer, type PlaybackGrant } from "@/components/prayer-player";
+import { Turnstile } from "@/components/turnstile";
 import { requestPrayer } from "@/lib/prayer.functions";
 import { protectNeed, restorePlaceholders } from "@/lib/redact";
 import { PrayerDialog, type PrayerDialogKind } from "@/components/prayer-dialog";
@@ -84,6 +85,9 @@ function Index() {
     null,
   );
   const [pending, setPending] = useState(false);
+  // One human-check token per prayer request. It is spent on submit and a fresh one is requested.
+  const [humanToken, setHumanToken] = useState<string | null>(null);
+  const [humanCheck, setHumanCheck] = useState(0);
   const [result, setResult] = useState<{
     paragraphs: string[];
     shared: string;
@@ -165,6 +169,14 @@ function Index() {
       setNotice("tradition");
       return;
     }
+    // Without a human-check token the server would refuse, so fail here and ask for another try.
+    if (!humanToken) {
+      setNotice("unavailable");
+      return;
+    }
+    const turnstileToken = humanToken;
+    setHumanToken(null);
+    setHumanCheck((count) => count + 1);
     // Names, places, and contact details are replaced on this device first.
     const protectedNeed = protectNeed(need, names.split(/[,،\n]/));
     const id = ++requestCount.current;
@@ -178,6 +190,7 @@ function Index() {
           language,
           tradition,
           category: category as (typeof situations)[number]["id"] | null,
+          turnstileToken,
         },
       });
       if (id !== requestCount.current) return;
@@ -455,6 +468,11 @@ function Index() {
                   {ml ? "കൂടുതൽ" : "How this works"}
                 </Button>
               </p>
+              <Turnstile
+                siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                onToken={setHumanToken}
+                resetKey={humanCheck}
+              />
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Button
                   type="submit"

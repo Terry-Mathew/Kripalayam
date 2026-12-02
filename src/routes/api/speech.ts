@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { usablePlaybackSecret, verifyPlayback } from "@/lib/signing";
+import { checkRateLimit } from "@/lib/rate-limit.server";
 import { sourcedPassages } from "@/lib/scripture";
 import { speechRequest } from "@/lib/speech";
 const body = z.object({
@@ -27,9 +28,17 @@ export const Route = createFileRoute("/api/speech")({
       POST: async ({ request }) => {
         const signingSecret = process.env["PLAYBACK_SIGNING_SECRET"];
         const voiceKey = process.env["ELEVENLABS_API_KEY"];
-        const parsed = body.safeParse(await request.json().catch(() => null));
         if (!voiceKey || !usablePlaybackSecret(signingSecret))
           return Response.json({ error: "unavailable" }, { status: 502, headers: noStore });
+        const limit = await checkRateLimit(
+          "speech",
+          request.headers.get("cf-connecting-ip") ?? undefined,
+        );
+        if (limit === "unconfigured")
+          return Response.json({ error: "unavailable" }, { status: 502, headers: noStore });
+        if (limit === "limited")
+          return Response.json({ error: "busy" }, { status: 429, headers: noStore });
+        const parsed = body.safeParse(await request.json().catch(() => null));
         if (!parsed.success)
           return Response.json({ error: "invalid" }, { status: 400, headers: noStore });
         const claim = parsed.data;

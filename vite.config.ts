@@ -28,7 +28,26 @@ export default defineConfig(({ command }) => ({
       ? [
           nitro({
             preset: "cloudflare-module",
-            cloudflare: { nodeCompat: true, deployConfig: true },
+            cloudflare: {
+              nodeCompat: true,
+              deployConfig: true,
+              wrangler: {
+                // Per visitor, per Cloudflare location. Names must match src/lib/rate-limit.server.ts.
+                // Starting values: a prayer is one OpenAI call; listening makes up to two speech calls.
+                ratelimits: [
+                  {
+                    name: "PRAYER_RATE_LIMIT",
+                    namespace_id: "1001",
+                    simple: { limit: 5, period: 60 },
+                  },
+                  {
+                    name: "SPEECH_RATE_LIMIT",
+                    namespace_id: "1002",
+                    simple: { limit: 20, period: 60 },
+                  },
+                ],
+              },
+            },
           }),
         ]
       : []),
