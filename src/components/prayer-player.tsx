@@ -9,8 +9,65 @@ export type PlaybackGrant = {
   expires: number;
   signature: string;
 };
-type Status = "idle" | "loading" | "playing" | "paused" | "error" | "expired" | "credits";
+type Status =
+  | "idle"
+  | "loading"
+  | "playing"
+  | "paused"
+  | "error"
+  | "expired"
+  | "credits"
+  | "busy"
+  | "timeout"
+  | "offline";
 const PAUSE_BEFORE_SCRIPTURE_MS = 1200;
+
+// Maps a failed speech response to the state the listener sees. 429 means the
+// voice service is busy; 504 means it took too long; anything else is generic.
+function statusForFailure(httpStatus: number): Status {
+  if (httpStatus === 403) return "expired";
+  if (httpStatus === 402) return "credits";
+  if (httpStatus === 429) return "busy";
+  if (httpStatus === 504) return "timeout";
+  return "error";
+}
+
+// The browser reports offline only when it knows there is no network.
+function isOffline() {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+// Calm, fixed messages. None of them name the cause or repeat any prayer text.
+function failureMessage(status: Status, ml: boolean): string | null {
+  switch (status) {
+    case "expired":
+      return ml
+        ? "ഈ പ്രാർത്ഥനയുടെ ശ്രവണസമയം കഴിഞ്ഞു. പുതിയ പ്രാർത്ഥന ആരംഭിക്കുക."
+        : "Listening for this prayer has expired. Please start a new prayer.";
+    case "credits":
+      return ml
+        ? "ശബ്ദസേവനം ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക."
+        : "The voice is unavailable right now. Please try again later.";
+    case "busy":
+      return ml
+        ? "ശബ്ദസേവനം ഇപ്പോൾ തിരക്കിലാണ്. ഒരു മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക."
+        : "The voice service is busy right now. Please try again in a minute.";
+    case "timeout":
+      return ml
+        ? "ശബ്ദം തയ്യാറാകാൻ കൂടുതൽ സമയമെടുത്തു. വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ പ്രാർത്ഥന വായിക്കുക."
+        : "The voice took too long to get ready. Please try again, or read the prayer.";
+    case "offline":
+      return ml
+        ? "ഇന്റർനെറ്റ് ബന്ധമില്ല. ബന്ധം വരുമ്പോൾ വീണ്ടും ശ്രമിക്കുക. പ്രാർത്ഥന വായിക്കാം."
+        : "You seem to be offline. Connect to the internet and try again, or read the prayer.";
+    case "error":
+      return ml
+        ? "ശബ്ദം ഇപ്പോൾ ലഭ്യമല്ല. പ്രാർത്ഥന വായിക്കാം, അല്ലെങ്കിൽ വീണ്ടും ശ്രമിക്കുക."
+        : "The voice couldn’t start just now. You can read the prayer or try again.";
+    default:
+      return null;
+  }
+}
 
 // Audio stays in memory as object URLs and is released when the prayer is cleared.
 export function PrayerPlayer({ language, grant }: { language: Language; grant: PlaybackGrant }) {
@@ -52,10 +109,9 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
     })
       .then(async (response) => {
         if (!response.ok) {
-          if (alive.current)
-            setStatus(
-              response.status === 403 ? "expired" : response.status === 402 ? "credits" : "error",
-            );
+          // Only the prayer's failure changes the screen. A failed scripture request
+          // must not replace "playing" with a message, or the button would restart the prayer.
+          if (part === "prayer" && alive.current) setStatus(statusForFailure(response.status));
           return null;
         }
         const url = URL.createObjectURL(await response.blob());
@@ -63,7 +119,7 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
         return url;
       })
       .catch(() => {
-        if (alive.current) setStatus("error");
+        if (part === "prayer" && alive.current) setStatus(isOffline() ? "offline" : "error");
         return null;
       });
   }
@@ -106,6 +162,11 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
       setStatus("playing");
       return;
     }
+    // Audio already in memory can replay offline; only a new download needs the network.
+    if (!urls.current.prayer && isOffline()) {
+      setStatus("offline");
+      return;
+    }
     setStatus("loading");
     urls.current.prayer ??= fetchPart("prayer");
     if (grant.passageId) urls.current.scripture ??= fetchPart("scripture");
@@ -125,6 +186,7 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
   }
 
   const active = status === "playing" || status === "paused";
+  const notice = failureMessage(status, ml);
   const label =
     status === "loading"
       ? ml
@@ -186,19 +248,9 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
           </p>
         </div>
       )}
-      {(status === "error" || status === "expired" || status === "credits") && (
+      {notice && (
         <p role="status" className="text-xs leading-5 text-muted-foreground">
-          {status === "expired"
-            ? ml
-              ? "ഈ പ്രാർത്ഥനയുടെ ശ്രവണസമയം കഴിഞ്ഞു. പുതിയ പ്രാർത്ഥന ആരംഭിക്കുക."
-              : "Listening for this prayer has expired. Please start a new prayer."
-            : status === "credits"
-              ? ml
-                ? "ശബ്ദസേവനം ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക."
-                : "The voice is unavailable right now. Please try again later."
-              : ml
-                ? "ശബ്ദം ഇപ്പോൾ ലഭ്യമല്ല. പ്രാർത്ഥന വായിക്കാം, അല്ലെങ്കിൽ വീണ്ടും ശ്രമിക്കുക."
-                : "The voice couldn’t start just now. You can read the prayer or try again."}
+          {notice}
         </p>
       )}
       <p className="text-[11px] text-muted-foreground">
