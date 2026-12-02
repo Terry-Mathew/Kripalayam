@@ -1,0 +1,410 @@
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { ComponentType } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Turnstile } from "@/components/turnstile";
+import { preferenceKeys, type Language } from "@/lib/prayer";
+import { Route } from "@/routes/index";
+
+const server = vi.hoisted(() => ({ requestPrayer: vi.fn() }));
+
+vi.mock("@/lib/prayer.functions", () => ({ requestPrayer: server.requestPrayer }));
+vi.mock("@tanstack/react-start", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-start")>()),
+  useServerFn: (fn: unknown) => fn,
+}));
+
+const Home = Route.options.component as ComponentType;
+// Cloudflare's public "always passes" test site key.
+const SITE_KEY = "1x00000000000000000000AA";
+
+// Needs are invented fixtures. The two safety fixtures hold only the words the local check looks for.
+const ORDINARY_NEED = "Fixture need about a quiet week.";
+const UNSAFE_NEED = "Fixture: curse the fixture.";
+const CRISIS_NEED = "Fixture phrase: want to die.";
+
+// The exact copy the form shows. A change here must be a deliberate copy decision.
+const copy: Record<
+  Language,
+  {
+    pray: string;
+    sample: string;
+    picker: string;
+    chooseTradition: string;
+    humanCheck: string;
+    offline: string;
+    unavailable: string;
+  }
+> = {
+  en: {
+    pray: "Pray for me",
+    sample: "Read a sample prayer",
+    picker: "Preferred Bible tradition",
+    chooseTradition: "Please choose your preferred Bible tradition first.",
+    humanCheck: "Just a moment, checking you're not a robot… Please try again in a few seconds.",
+    offline:
+      "You seem to be offline. Connect to the internet and try again, or read a sample prayer.",
+    unavailable:
+      "We couldn’t prepare a prayer we’re confident in just now, so nothing unchecked is shown. Please try again.",
+  },
+  ml: {
+    pray: "എനിക്കായി പ്രാർത്ഥിക്കുക",
+    sample: "മാതൃകാ പ്രാർത്ഥന",
+    picker: "ബൈബിൾ പാരമ്പര്യം",
+    chooseTradition: "ആദ്യം ബൈബിൾ പാരമ്പര്യം തിരഞ്ഞെടുക്കുക.",
+    humanCheck:
+      "ഒരു നിമിഷം, സുരക്ഷാ പരിശോധന നടക്കുകയാണ്… കുറച്ച് നിമിഷങ്ങൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+    offline:
+      "ഇന്റർനെറ്റ് ബന്ധമില്ല. ബന്ധം വരുമ്പോൾ വീണ്ടും ശ്രമിക്കുക. മാതൃകാ പ്രാർത്ഥന വായിക്കാം.",
+    unavailable:
+      "ഇപ്പോൾ പ്രാർത്ഥന തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല. പരിശോധിക്കാത്ത വാക്കുകൾ കാണിക്കുന്നതിനേക്കാൾ നല്ലത് ഇതാണ്. വീണ്ടും ശ്രമിക്കുക.",
+  },
+};
+
+type WidgetOptions = {
+  callback: (token: string) => void;
+  "expired-callback": () => void;
+  "error-callback": () => void;
+  "refresh-expired": string;
+};
+
+function fakeTurnstile() {
+  const widget = {
+    options: null as WidgetOptions | null,
+    render: vi.fn((_element: HTMLElement, options: Record<string, unknown>) => {
+      widget.options = options as unknown as WidgetOptions;
+      return "widget-1";
+    }),
+    reset: vi.fn(),
+    remove: vi.fn(),
+  };
+  window.turnstile = widget;
+  return widget;
+}
+
+async function renderedOptions(widget: ReturnType<typeof fakeTurnstile>) {
+  await waitFor(() => expect(widget.options).not.toBeNull());
+  return widget.options!;
+}
+
+function setOnline(value: boolean) {
+  Object.defineProperty(window.navigator, "onLine", { configurable: true, get: () => value });
+}
+
+const scrollIntoView = vi.fn();
+
+beforeEach(() => {
+  vi.stubEnv("VITE_TURNSTILE_SITE_KEY", SITE_KEY);
+  // jsdom has no layout, so it does not provide scrolling.
+  Element.prototype.scrollIntoView = scrollIntoView;
+  server.requestPrayer.mockResolvedValue({ status: "unavailable" });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+  vi.resetAllMocks();
+  localStorage.clear();
+  delete window.turnstile;
+  document.head.querySelectorAll("script").forEach((script) => script.remove());
+  Reflect.deleteProperty(window.navigator, "onLine");
+});
+
+describe("Turnstile widget", () => {
+  it("clears an expired token and asks for a fresh one", async () => {
+    const widget = fakeTurnstile();
+    const onToken = vi.fn();
+    const onStateChange = vi.fn();
+    render(
+      <Turnstile siteKey={SITE_KEY} onToken={onToken} onStateChange={onStateChange} resetKey={0} />,
+    );
+    const options = await renderedOptions(widget);
+
+    act(() => options.callback("fixture-token"));
+    expect(onToken).toHaveBeenLastCalledWith("fixture-token");
+    expect(onStateChange).toHaveBeenLastCalledWith("ready");
+
+    act(() => options["expired-callback"]());
+
+    expect(onToken).toHaveBeenLastCalledWith(null);
+    expect(widget.reset).toHaveBeenCalledTimes(1);
+    expect(widget.reset).toHaveBeenCalledWith("widget-1");
+    expect(onStateChange).toHaveBeenLastCalledWith("loading");
+    // Cloudflare's own automatic refresh is off, so one expiry causes exactly one refresh.
+    expect(options["refresh-expired"]).toBe("never");
+  });
+
+  it("reports a failed challenge without resetting it by itself", async () => {
+    const widget = fakeTurnstile();
+    const onToken = vi.fn();
+    const onStateChange = vi.fn();
+    render(
+      <Turnstile siteKey={SITE_KEY} onToken={onToken} onStateChange={onStateChange} resetKey={0} />,
+    );
+    const options = await renderedOptions(widget);
+
+    act(() => options["error-callback"]());
+
+    expect(onToken).toHaveBeenLastCalledWith(null);
+    expect(onStateChange).toHaveBeenLastCalledWith("error");
+    expect(widget.reset).not.toHaveBeenCalled();
+  });
+
+  it("loads the script again on reset when the first download failed", async () => {
+    const onStateChange = vi.fn();
+    const props = { siteKey: SITE_KEY, onToken: vi.fn(), onStateChange };
+    const view = render(<Turnstile {...props} resetKey={0} />);
+    const first = document.head.querySelector("script")!;
+
+    await act(async () => first.onerror?.(new Event("error")));
+    expect(onStateChange).toHaveBeenLastCalledWith("error");
+    first.remove();
+
+    view.rerender(<Turnstile {...props} resetKey={1} />);
+    const second = document.head.querySelector("script")!;
+    expect(second).not.toBeNull();
+
+    const widget = fakeTurnstile();
+    await act(async () => second.onload?.(new Event("load")));
+    expect(widget.render).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe.each(["en", "ml"] as const)("Prayer form states (%s)", (language) => {
+  const text = copy[language];
+
+  function openForm({ tradition = true }: { tradition?: boolean } = {}) {
+    localStorage.setItem(preferenceKeys.language, language);
+    if (tradition) localStorage.setItem(preferenceKeys.tradition, "protestant");
+    return render(<Home />);
+  }
+
+  function writeNeed(need: string) {
+    fireEvent.change(screen.getByRole("textbox", { name: /heart|ഹൃദയത്തിൽ/ }), {
+      target: { value: need },
+    });
+  }
+
+  function pressPray() {
+    fireEvent.click(screen.getByRole("button", { name: text.pray }));
+  }
+
+  function picker() {
+    return screen.getByRole("combobox", { name: text.picker });
+  }
+
+  describe("human check not ready", () => {
+    it("asks for a moment instead of saying unavailable", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      await renderedOptions(widget);
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text.humanCheck);
+      expect(screen.queryByText(text.unavailable)).toBeNull();
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+
+    it("does not restart a check that is still running", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      await renderedOptions(widget);
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+      pressPray();
+
+      expect(widget.reset).not.toHaveBeenCalled();
+    });
+
+    it("restarts a check that failed", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options["error-callback"]());
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text.humanCheck);
+      expect(widget.reset).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows the same message after a token expires", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options.callback("fixture-token"));
+      act(() => options["expired-callback"]());
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text.humanCheck);
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+
+    it("sends the request once the token is ready", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options.callback("fixture-token"));
+      writeNeed(ORDINARY_NEED);
+
+      await act(async () => pressPray());
+
+      expect(server.requestPrayer).toHaveBeenCalledTimes(1);
+      expect(server.requestPrayer.mock.calls[0]?.[0].data.turnstileToken).toBe("fixture-token");
+    });
+
+    it("still fails closed when no site key is configured", () => {
+      vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "");
+      openForm();
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text.unavailable);
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("no Bible tradition chosen", () => {
+    it("alerts beside the picker, then focuses and scrolls to it", async () => {
+      fakeTurnstile();
+      openForm({ tradition: false });
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+
+      const alert = screen.getByRole("alert");
+      expect(alert.textContent).toBe(text.chooseTradition);
+      expect(picker()).toHaveAttribute("aria-invalid", "true");
+      expect(picker()).toHaveAccessibleDescription(text.chooseTradition);
+      expect(picker().parentElement?.className).toContain("ring-destructive");
+      expect(picker().parentElement?.parentElement).toContainElement(alert);
+      await waitFor(() => expect(picker()).toHaveFocus());
+      expect(scrollIntoView).toHaveBeenCalled();
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+
+    it("never chooses a tradition for the person", () => {
+      fakeTurnstile();
+      openForm({ tradition: false });
+      writeNeed(ORDINARY_NEED);
+
+      pressPray();
+
+      expect(picker()).toHaveValue("");
+      expect(localStorage.getItem(preferenceKeys.tradition)).toBeNull();
+    });
+
+    it("focuses the picker again on a second try", async () => {
+      fakeTurnstile();
+      openForm({ tradition: false });
+      writeNeed(ORDINARY_NEED);
+      pressPray();
+      await waitFor(() => expect(picker()).toHaveFocus());
+      picker().blur();
+
+      pressPray();
+
+      await waitFor(() => expect(picker()).toHaveFocus());
+    });
+
+    it("clears the alert once a tradition is chosen", () => {
+      fakeTurnstile();
+      openForm({ tradition: false });
+      writeNeed(ORDINARY_NEED);
+      pressPray();
+
+      fireEvent.change(picker(), { target: { value: "catholic" } });
+
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(picker()).not.toHaveAttribute("aria-invalid");
+    });
+
+    it("gives the same alert for the sample prayer button", () => {
+      fakeTurnstile();
+      openForm({ tradition: false });
+
+      fireEvent.click(screen.getByRole("button", { name: text.sample }));
+
+      expect(screen.getByRole("alert").textContent).toBe(text.chooseTradition);
+    });
+  });
+
+  describe("offline", () => {
+    it("says so calmly, without calling the server or spending the token", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options.callback("fixture-token"));
+      writeNeed(ORDINARY_NEED);
+      setOnline(false);
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text.offline);
+      expect(screen.queryByText(text.unavailable)).toBeNull();
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+      expect(widget.reset).not.toHaveBeenCalled();
+    });
+
+    it("shows the offline message even when no token ever arrived", () => {
+      fakeTurnstile();
+      openForm();
+      writeNeed(ORDINARY_NEED);
+      setOnline(false);
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text.offline);
+    });
+
+    it("still runs the local unsafe check", () => {
+      fakeTurnstile();
+      openForm();
+      writeNeed(UNSAFE_NEED);
+      setOnline(false);
+
+      pressPray();
+
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+      expect(screen.queryByText(text.offline)).toBeNull();
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+
+    it("still shows the helpline line for danger language", () => {
+      fakeTurnstile();
+      openForm();
+      writeNeed(CRISIS_NEED);
+      setOnline(false);
+
+      pressPray();
+
+      const note = screen.getByRole("note");
+      expect(note.textContent).toContain("112");
+      expect(note.textContent).toContain("14416");
+      expect(screen.getByRole("status").textContent).toBe(text.offline);
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+
+    it("says offline when the connection drops during the request", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options.callback("fixture-token"));
+      writeNeed(ORDINARY_NEED);
+      server.requestPrayer.mockImplementation(async () => {
+        setOnline(false);
+        throw new TypeError("fixture network failure");
+      });
+
+      await act(async () => pressPray());
+
+      expect(screen.getByText(text.offline)).toBeInTheDocument();
+    });
+  });
+});

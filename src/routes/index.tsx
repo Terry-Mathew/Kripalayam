@@ -26,7 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { useServerFn } from "@tanstack/react-start";
 import { PrayerPlayer, type PlaybackGrant } from "@/components/prayer-player";
-import { Turnstile } from "@/components/turnstile";
+import { Turnstile, type TurnstileState } from "@/components/turnstile";
 import { requestPrayer } from "@/lib/prayer.functions";
 import { protectNeed, restorePlaceholders } from "@/lib/redact";
 import { PrayerDialog, type PrayerDialogKind } from "@/components/prayer-dialog";
@@ -74,6 +74,46 @@ const situations = [
   { id: "thanks", en: "Thanksgiving", ml: "നന്ദി", icon: Flower2 },
 ] as const;
 
+type Notice = "tradition" | "offline" | "human-check" | "unavailable" | "busy" | "credits";
+
+// Calm, fixed messages. None of them repeat any prayer text.
+// The Malayalam "human-check" and "offline" wording awaits native review.
+const noticeCopy: Record<Notice, Record<Language, string>> = {
+  tradition: {
+    en: "Please choose your preferred Bible tradition first.",
+    ml: "ആദ്യം ബൈബിൾ പാരമ്പര്യം തിരഞ്ഞെടുക്കുക.",
+  },
+  offline: {
+    en: "You seem to be offline. Connect to the internet and try again, or read a sample prayer.",
+    ml: "ഇന്റർനെറ്റ് ബന്ധമില്ല. ബന്ധം വരുമ്പോൾ വീണ്ടും ശ്രമിക്കുക. മാതൃകാ പ്രാർത്ഥന വായിക്കാം.",
+  },
+  "human-check": {
+    en: "Just a moment, checking you're not a robot… Please try again in a few seconds.",
+    ml: "ഒരു നിമിഷം, സുരക്ഷാ പരിശോധന നടക്കുകയാണ്… കുറച്ച് നിമിഷങ്ങൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+  },
+  busy: {
+    en: "Many people are praying right now. Please try again in a moment.",
+    ml: "ഇപ്പോൾ ധാരാളം പേർ പ്രാർത്ഥിക്കുന്നു. ഒരു നിമിഷം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+  },
+  credits: {
+    en: "The prayer service is paused for now. You can read a sample prayer in the meantime.",
+    ml: "പ്രാർത്ഥനാ സേവനം ഇപ്പോൾ താൽക്കാലികമായി ലഭ്യമല്ല. മാതൃകാ പ്രാർത്ഥന വായിക്കാം.",
+  },
+  unavailable: {
+    en: "We couldn’t prepare a prayer we’re confident in just now, so nothing unchecked is shown. Please try again.",
+    ml: "ഇപ്പോൾ പ്രാർത്ഥന തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല. പരിശോധിക്കാത്ത വാക്കുകൾ കാണിക്കുന്നതിനേക്കാൾ നല്ലത് ഇതാണ്. വീണ്ടും ശ്രമിക്കുക.",
+  },
+};
+
+// The browser reports offline only when it knows there is no network.
+function isOffline() {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}
+
 function Index() {
   const [language, setLanguage] = useState<Language>("en");
   const [tradition, setTradition] = useState<Tradition | null>(null);
@@ -81,13 +121,13 @@ function Index() {
   const [category, setCategory] = useState<string | null>(null);
   const [sample, setSample] = useState(false);
   const [names, setNames] = useState("");
-  const [notice, setNotice] = useState<"tradition" | "unavailable" | "busy" | "credits" | null>(
-    null,
-  );
+  const [notice, setNotice] = useState<Notice | null>(null);
   const [pending, setPending] = useState(false);
   // One human-check token per prayer request. It is spent on submit and a fresh one is requested.
   const [humanToken, setHumanToken] = useState<string | null>(null);
   const [humanCheck, setHumanCheck] = useState(0);
+  const humanCheckState = useRef<TurnstileState>("loading");
+  const turnstileSiteKey = import.meta.env["VITE_TURNSTILE_SITE_KEY"];
   const [result, setResult] = useState<{
     paragraphs: string[];
     shared: string;
@@ -100,7 +140,9 @@ function Index() {
   const [dialog, setDialog] = useState<PrayerDialogKind>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLElement>(null);
+  const traditionRef = useRef<HTMLSelectElement>(null);
   const ml = language === "ml";
+  const needsTradition = notice === "tradition";
 
   useEffect(() => {
     // Preferences are the only persistent data; never serialize session content.
@@ -151,13 +193,17 @@ function Index() {
   }
   function reveal() {
     requestAnimationFrame(() =>
-      resultRef.current?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-        block: "nearest",
-      }),
+      resultRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" }),
     );
+  }
+  // The picker sits far above the buttons, so take the person to it. They must choose;
+  // we never pick a tradition for them.
+  function askForTradition() {
+    setNotice("tradition");
+    requestAnimationFrame(() => {
+      traditionRef.current?.focus({ preventScroll: true });
+      traditionRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    });
   }
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -170,12 +216,23 @@ function Index() {
     }
     setSupportNote(decision === "crisis");
     if (!tradition) {
-      setNotice("tradition");
+      askForTradition();
       return;
     }
-    // Without a human-check token the server would refuse, so fail here and ask for another try.
+    // Checked after the safety check above, which runs on this device and so works offline.
+    if (isOffline()) {
+      setNotice("offline");
+      return;
+    }
+    // Without a human-check token the server would refuse, so stop here.
     if (!humanToken) {
-      setNotice("unavailable");
+      if (!turnstileSiteKey) {
+        setNotice("unavailable");
+        return;
+      }
+      // Restart only a failed check. Restarting a running one would make the wait longer.
+      if (humanCheckState.current === "error") setHumanCheck((count) => count + 1);
+      setNotice("human-check");
       return;
     }
     const turnstileToken = humanToken;
@@ -218,14 +275,14 @@ function Index() {
       } else if (response.status === "unsafe") setDialog("unsafe");
       else setNotice(response.status);
     } catch {
-      if (id === requestCount.current) setNotice("unavailable");
+      if (id === requestCount.current) setNotice(isOffline() ? "offline" : "unavailable");
     } finally {
       if (id === requestCount.current) setPending(false);
     }
   }
   function showSample() {
     if (!tradition) {
-      setNotice("tradition");
+      askForTradition();
       return;
     }
     setNotice(null);
@@ -314,7 +371,7 @@ function Index() {
 
       <main className="page-width pb-10 pt-8 sm:pt-10">
         <div className="preferences-row">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-end gap-3">
             <div className="language-control" role="group" aria-label="Prayer language">
               <Button
                 variant="ghost"
@@ -333,26 +390,42 @@ function Index() {
                 മലയാളം
               </Button>
             </div>
-            <div className="tradition-select">
-              <BookOpen className="size-4 shrink-0 text-muted-foreground" />
-              <select
-                aria-label={ml ? "ബൈബിൾ പാരമ്പര്യം" : "Preferred Bible tradition"}
-                value={tradition ?? ""}
-                onChange={(event) => changeTradition(event.target.value)}
+            <div className="flex w-full min-w-0 flex-col gap-2 sm:w-auto sm:max-w-[360px]">
+              {needsTradition && (
+                <p
+                  id="tradition-required"
+                  role="alert"
+                  className="rounded-md border border-destructive bg-destructive/10 px-3 py-2 text-sm font-medium leading-6"
+                >
+                  {noticeCopy.tradition[language]}
+                </p>
+              )}
+              <div
+                className={`tradition-select ${needsTradition ? "bg-destructive/10 ring-4 ring-destructive/60" : ""}`}
               >
-                <option value="">
-                  {ml ? "ബൈബിൾ പാരമ്പര്യം തിരഞ്ഞെടുക്കുക" : "Choose Bible tradition"}
-                </option>
-                <option value="catholic">
-                  {ml
-                    ? "പി.ഒ.സി. · കത്തോലിക്കാ / ഓർത്തഡോക്സ്"
-                    : "Catholic / Orthodox · Catholic Edition"}
-                </option>
-                <option value="protestant">
-                  {ml ? "IRV · പ്രൊട്ടസ്റ്റന്റ്" : "Protestant / Evangelical · WEB"}
-                </option>
-              </select>
-              <ChevronDown className="pointer-events-none size-3.5 shrink-0 text-muted-foreground" />
+                <BookOpen className="size-4 shrink-0 text-muted-foreground" />
+                <select
+                  ref={traditionRef}
+                  aria-label={ml ? "ബൈബിൾ പാരമ്പര്യം" : "Preferred Bible tradition"}
+                  aria-invalid={needsTradition || undefined}
+                  aria-describedby={needsTradition ? "tradition-required" : undefined}
+                  value={tradition ?? ""}
+                  onChange={(event) => changeTradition(event.target.value)}
+                >
+                  <option value="">
+                    {ml ? "ബൈബിൾ പാരമ്പര്യം തിരഞ്ഞെടുക്കുക" : "Choose Bible tradition"}
+                  </option>
+                  <option value="catholic">
+                    {ml
+                      ? "പി.ഒ.സി. · കത്തോലിക്കാ / ഓർത്തഡോക്സ്"
+                      : "Catholic / Orthodox · Catholic Edition"}
+                  </option>
+                  <option value="protestant">
+                    {ml ? "IRV · പ്രൊട്ടസ്റ്റന്റ്" : "Protestant / Evangelical · WEB"}
+                  </option>
+                </select>
+                <ChevronDown className="pointer-events-none size-3.5 shrink-0 text-muted-foreground" />
+              </div>
             </div>
           </div>
           <span className="preview-label">
@@ -473,8 +546,11 @@ function Index() {
                 </Button>
               </p>
               <Turnstile
-                siteKey={import.meta.env["VITE_TURNSTILE_SITE_KEY"]}
+                siteKey={turnstileSiteKey}
                 onToken={setHumanToken}
+                onStateChange={(state) => {
+                  humanCheckState.current = state;
+                }}
                 resetKey={humanCheck}
               />
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -504,29 +580,13 @@ function Index() {
                   {ml ? "മാതൃകാ പ്രാർത്ഥന" : "Read a sample prayer"}
                 </Button>
               </div>
-              {notice && (
+              {notice && !needsTradition && (
                 <div
                   role="status"
                   className="mt-5 flex items-start gap-3 rounded-md border border-border bg-secondary p-4 text-sm leading-6"
                 >
                   <ShieldCheck className="mt-1 size-4 shrink-0 text-primary" />
-                  <div>
-                    {notice === "tradition"
-                      ? ml
-                        ? "ആദ്യം ബൈബിൾ പാരമ്പര്യം തിരഞ്ഞെടുക്കുക."
-                        : "Please choose your preferred Bible tradition first."
-                      : notice === "busy"
-                        ? ml
-                          ? "ഇപ്പോൾ ധാരാളം പേർ പ്രാർത്ഥിക്കുന്നു. ഒരു നിമിഷം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
-                          : "Many people are praying right now. Please try again in a moment."
-                        : notice === "credits"
-                          ? ml
-                            ? "പ്രാർത്ഥനാ സേവനം ഇപ്പോൾ താൽക്കാലികമായി ലഭ്യമല്ല. മാതൃകാ പ്രാർത്ഥന വായിക്കാം."
-                            : "The prayer service is paused for now. You can read a sample prayer in the meantime."
-                          : ml
-                            ? "ഇപ്പോൾ പ്രാർത്ഥന തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല. പരിശോധിക്കാത്ത വാക്കുകൾ കാണിക്കുന്നതിനേക്കാൾ നല്ലത് ഇതാണ്. വീണ്ടും ശ്രമിക്കുക."
-                            : "We couldn’t prepare a prayer we’re confident in just now, so nothing unchecked is shown. Please try again."}
-                  </div>
+                  <div>{noticeCopy[notice][language]}</div>
                 </div>
               )}
             </form>
