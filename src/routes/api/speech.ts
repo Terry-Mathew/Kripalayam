@@ -73,8 +73,9 @@ export const Route = createFileRoute("/api/speech")({
         const use = await claimPlaybackUse(claim.signature, claim.part, claim.expires);
         if (use === "unconfigured")
           return Response.json({ error: "unavailable" }, { status: 502, headers: noStore });
+        // "used" differs from "expired" so the listener is told the truth about why it stopped.
         if (use === "exhausted")
-          return Response.json({ error: "expired" }, { status: 403, headers: noStore });
+          return Response.json({ error: "used" }, { status: 403, headers: noStore });
         let words = claim.spoken;
         if (claim.part === "scripture") {
           const translation = claim.language === "ml" ? "irv_ml" : "web_en";
@@ -90,7 +91,8 @@ export const Route = createFileRoute("/api/speech")({
         const { synthesizeSpeech } = await import("@/lib/speech.server");
         const speech = await synthesizeSpeech(words, voiceKey);
         if (speech.status !== "ok") {
-          // 403 is reserved for an expired playback grant; provider problems are 402/429/502/504.
+          // 403 is reserved for a playback grant that is expired or used up; provider problems are
+          // 402/429/502/504, and 503 is the kill switch.
           const status =
             speech.status === "credits"
               ? 402

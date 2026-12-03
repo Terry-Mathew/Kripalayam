@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { PrayerSession } from "@/hooks/use-prayer-session";
 import type { Language } from "@/lib/prayer";
-import { noticeCopy } from "@/lib/prayer-copy";
+import { NEED_MAX_LENGTH, noticeCopy } from "@/lib/prayer-copy";
 
 export function PrayerForm({ language, session }: { language: Language; session: PrayerSession }) {
   const ml = language === "ml";
@@ -54,6 +54,7 @@ export function PrayerForm({ language, session }: { language: Language; session:
                 : "My mother is in hospital, and I’m finding it hard to stay hopeful…"
             }
             className="need-textarea"
+            maxLength={NEED_MAX_LENGTH}
             required
           />
           <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2">
@@ -132,16 +133,16 @@ export function PrayerForm({ language, session }: { language: Language; session:
             {ml ? "മാതൃകാ പ്രാർത്ഥന" : "Read a sample prayer"}
           </Button>
         </div>
-        {/* The tradition notice appears beside the picker instead. */}
-        {notice && notice !== "tradition" && (
-          <div
-            role="status"
-            className="mt-5 flex items-start gap-3 rounded-md border border-border bg-secondary p-4 text-sm leading-6"
-          >
-            <ShieldCheck className="mt-1 size-4 shrink-0 text-primary" />
-            <div>{noticeCopy[notice][language]}</div>
-          </div>
-        )}
+        {/* Always mounted: screen readers announce changes inside a live region they already know.
+            The tradition notice appears beside the picker instead. */}
+        <div role="status" aria-live="polite" aria-atomic="true">
+          {notice && notice !== "tradition" && (
+            <div className="mt-5 flex items-start gap-3 rounded-md border border-border bg-secondary p-4 text-sm leading-6">
+              <ShieldCheck className="mt-1 size-4 shrink-0 text-primary" />
+              <div>{noticeCopy[notice][language]}</div>
+            </div>
+          )}
+        </div>
       </form>
     </>
   );

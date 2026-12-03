@@ -103,10 +103,19 @@ describe("voice replay protection", () => {
     expect((await play("prayer")).status).toBe(200);
     const third = await play("prayer");
     expect(third.status).toBe(403);
-    expect(await third.json()).toEqual({ error: "expired" });
+    expect(await third.json()).toEqual({ error: "used" });
     expect(third.headers.get("cache-control")).toBe("no-store");
     expect(synthesizeSpeech).toHaveBeenCalledTimes(2);
     expect((await play("scripture")).status).toBe(200);
+  });
+
+  it("keeps the expired answer for a grant that has run out of time", async () => {
+    const claim = { spoken: "Fixture text only.", language: "en", passageId: null, expires: 1 };
+    const signature = await signPlayback(SECRET, claim);
+    const response = await send(JSON.stringify({ part: "prayer", ...claim, signature }));
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "expired" });
+    expect(synthesizeSpeech).not.toHaveBeenCalled();
   });
 
   it("does not spend a use on a forged request", async () => {

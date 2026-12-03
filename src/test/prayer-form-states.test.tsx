@@ -30,6 +30,10 @@ const copy: Record<
     picker: string;
     chooseTradition: string;
     humanCheck: string;
+    humanCheckFailed: string;
+    tooShort: string;
+    tooLong: string;
+    paused: string;
     offline: string;
     unavailable: string;
   }
@@ -40,6 +44,11 @@ const copy: Record<
     picker: "Preferred Bible tradition",
     chooseTradition: "Please choose your preferred Bible tradition first.",
     humanCheck: "Just a moment, checking you're not a robot… Please try again in a few seconds.",
+    humanCheckFailed:
+      "The safety check couldn't load. Check your connection or content blocker, then try again.",
+    tooShort: "Please write a few more words so we can pray with you.",
+    tooLong: "That is a little long. Please shorten it to 2,000 characters or fewer.",
+    paused: "Prayer writing is paused for now. You can read a sample prayer in the meantime.",
     offline:
       "You seem to be offline. Connect to the internet and try again, or read a sample prayer.",
     unavailable:
@@ -52,6 +61,12 @@ const copy: Record<
     chooseTradition: "ആദ്യം ബൈബിൾ പാരമ്പര്യം തിരഞ്ഞെടുക്കുക.",
     humanCheck:
       "ഒരു നിമിഷം, സുരക്ഷാ പരിശോധന നടക്കുകയാണ്… കുറച്ച് നിമിഷങ്ങൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+    humanCheckFailed:
+      "സുരക്ഷാ പരിശോധന ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് ബന്ധമോ കണ്ടന്റ് ബ്ലോക്കറോ പരിശോധിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+    tooShort: "ഒപ്പം പ്രാർത്ഥിക്കാൻ ദയവായി കുറച്ചുകൂടി വാക്കുകൾ എഴുതുക.",
+    tooLong: "എഴുത്ത് അല്പം നീണ്ടുപോയി. ദയവായി 2,000 അക്ഷരങ്ങളിൽ ഒതുക്കുക.",
+    paused:
+      "പ്രാർത്ഥന എഴുതുന്ന സേവനം ഇപ്പോൾ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു. തൽക്കാലം മാതൃകാ പ്രാർത്ഥന വായിക്കാം.",
     offline:
       "ഇന്റർനെറ്റ് ബന്ധമില്ല. ബന്ധം വരുമ്പോൾ വീണ്ടും ശ്രമിക്കുക. മാതൃകാ പ്രാർത്ഥന വായിക്കാം.",
     unavailable:
@@ -193,6 +208,16 @@ describe("Prayer page frame", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
+  it("says in the Privacy dialog where saved and shared files go", () => {
+    renderWithLanguage(<PrayerSanctuary />);
+
+    fireEvent.click(screen.getByRole("button", { name: "How this works" }));
+
+    expect(screen.getByRole("dialog").textContent).toContain(
+      "If you choose Save or Share, the file goes to your phone or the app you pick. Kripalayam keeps no copy.",
+    );
+  });
+
   it("saves nothing typed to device storage", async () => {
     const widget = fakeTurnstile();
     localStorage.setItem(preferenceKeys.tradition, "protestant");
@@ -271,8 +296,53 @@ describe.each(["en", "ml"] as const)("Prayer form states (%s)", (language) => {
 
       pressPray();
 
-      expect(screen.getByRole("status").textContent).toBe(text.humanCheck);
+      expect(screen.getByRole("status").textContent).toBe(text.humanCheckFailed);
+      expect(screen.queryByText(text.humanCheck)).toBeNull();
       expect(widget.reset).toHaveBeenCalledTimes(1);
+    });
+
+    it("stops asking for a moment when the check fails while the person waits", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      writeNeed(ORDINARY_NEED);
+      pressPray();
+
+      act(() => options["error-callback"]());
+
+      expect(screen.getByRole("status").textContent).toBe(text.humanCheckFailed);
+    });
+
+    it.each(["waiting", "failed"])(
+      "clears a %s notice when a fresh token arrives",
+      async (kind) => {
+        const widget = fakeTurnstile();
+        openForm();
+        const options = await renderedOptions(widget);
+        if (kind === "failed") act(() => options["error-callback"]());
+        writeNeed(ORDINARY_NEED);
+        pressPray();
+        expect(screen.getByRole("status").textContent).not.toBe("");
+
+        act(() => options.callback("fixture-token"));
+
+        expect(screen.getByRole("status").textContent).toBe("");
+      },
+    );
+
+    it("asks for a new check when the server refuses the token", async () => {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options.callback("fixture-token"));
+      writeNeed(ORDINARY_NEED);
+      server.requestPrayer.mockResolvedValue({ status: "human-check" });
+
+      await act(async () => pressPray());
+
+      expect(screen.getByRole("status").textContent).toBe(text.humanCheck);
+      act(() => options.callback("fixture-token-2"));
+      expect(screen.getByRole("status").textContent).toBe("");
     });
 
     it("shows the same message after a token expires", async () => {
@@ -311,6 +381,76 @@ describe.each(["en", "ml"] as const)("Prayer form states (%s)", (language) => {
 
       expect(screen.getByRole("status").textContent).toBe(text.unavailable);
       expect(server.requestPrayer).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("notices", () => {
+    async function readyForm() {
+      const widget = fakeTurnstile();
+      openForm();
+      const options = await renderedOptions(widget);
+      act(() => options.callback("fixture-token"));
+      return { widget, options };
+    }
+
+    it("keeps an empty live region mounted, so a later notice is announced", () => {
+      fakeTurnstile();
+      openForm();
+
+      const region = screen.getByRole("status");
+      expect(region.textContent).toBe("");
+      expect(region).toHaveAttribute("aria-live", "polite");
+      expect(region).toHaveAttribute("aria-atomic", "true");
+    });
+
+    it("limits the need to 2000 characters in the box", () => {
+      fakeTurnstile();
+      openForm();
+
+      expect(screen.getByRole("textbox", { name: /heart|ഹൃദയത്തിൽ/ })).toHaveAttribute(
+        "maxlength",
+        "2000",
+      );
+    });
+
+    it.each([
+      ["only spaces and two letters", "   ab   ", "tooShort"],
+      ["more than 2000 characters", "a".repeat(2001), "tooLong"],
+      // Short here, but the markers that replace names make it longer than the server accepts.
+      ["too long once names become markers", `${"a ".repeat(996)}Jo Jo Jo`, "tooLong"],
+    ] as const)("stops a need of %s without spending the token", async (_name, need, key) => {
+      const { widget } = await readyForm();
+      writeNeed(need);
+      if (need.includes("Jo"))
+        fireEvent.change(screen.getByRole("textbox", { name: /Names you mention|പേരുകൾ/ }), {
+          target: { value: "Jo" },
+        });
+
+      pressPray();
+
+      expect(screen.getByRole("status").textContent).toBe(text[key]);
+      expect(server.requestPrayer).not.toHaveBeenCalled();
+      expect(widget.reset).not.toHaveBeenCalled();
+    });
+
+    it("says prayer writing is paused when the server says so", async () => {
+      await readyForm();
+      writeNeed(ORDINARY_NEED);
+      server.requestPrayer.mockResolvedValue({ status: "paused" });
+
+      await act(async () => pressPray());
+
+      expect(screen.getByRole("status").textContent).toBe(text.paused);
+    });
+
+    it("keeps other notices when a fresh token arrives", async () => {
+      const { options } = await readyForm();
+      writeNeed(ORDINARY_NEED);
+      await act(async () => pressPray());
+
+      act(() => options.callback("fixture-token-2"));
+
+      expect(screen.getByRole("status").textContent).toBe(text.unavailable);
     });
   });
 

@@ -1,49 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import { AudioLines, Loader2, Pause, Play, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  isOffline,
+  type AudioLoad,
+  type AudioPart,
+  type PrayerAudio,
+  type VoiceFailure,
+} from "@/hooks/use-prayer-audio";
 import type { Language } from "@/lib/prayer";
 
-export type PlaybackGrant = {
-  spoken: string;
-  passageId: string | null;
-  expires: number;
-  signature: string;
-};
-type Status =
-  | "idle"
-  | "loading"
-  | "playing"
-  | "paused"
-  | "error"
-  | "expired"
-  | "credits"
-  | "busy"
-  | "timeout"
-  | "offline";
+type Status = "idle" | "loading" | "playing" | "paused" | VoiceFailure;
 const PAUSE_BEFORE_SCRIPTURE_MS = 1200;
-
-// Maps a failed speech response to the state the listener sees. 429 means the
-// voice service is busy; 504 means it took too long; anything else is generic.
-function statusForFailure(httpStatus: number): Status {
-  if (httpStatus === 403) return "expired";
-  if (httpStatus === 402) return "credits";
-  if (httpStatus === 429) return "busy";
-  if (httpStatus === 504) return "timeout";
-  return "error";
-}
-
-// The browser reports offline only when it knows there is no network.
-function isOffline() {
-  return typeof navigator !== "undefined" && navigator.onLine === false;
-}
+// A real file on this site: the content policy allows sound from here and from blobs, not data URIs.
+const SILENCE_URL = "/audio/silence.mp3";
 
 // Calm, fixed messages. None of them name the cause or repeat any prayer text.
+// The Malayalam "used" and "service-paused" wording awaits native review.
 function failureMessage(status: Status, ml: boolean): string | null {
   switch (status) {
     case "expired":
       return ml
         ? "ഈ പ്രാർത്ഥനയുടെ ശ്രവണസമയം കഴിഞ്ഞു. പുതിയ പ്രാർത്ഥന ആരംഭിക്കുക."
         : "Listening for this prayer has expired. Please start a new prayer.";
+    case "used":
+      return ml
+        ? "ഈ പ്രാർത്ഥനയുടെ ശബ്ദം ഇതിനകം കേട്ടുകഴിഞ്ഞു. പ്രാർത്ഥന ഇവിടെ വായിക്കാം."
+        : "This prayer's voice has already been played. You can still read it here.";
+    case "service-paused":
+      return ml
+        ? "ശബ്ദസേവനം ഇപ്പോൾ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു. പ്രാർത്ഥന ഇവിടെ വായിക്കാം."
+        : "The voice is paused for now. You can still read the prayer here.";
     case "credits":
       return ml
         ? "ശബ്ദസേവനം ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക."
@@ -69,120 +56,116 @@ function failureMessage(status: Status, ml: boolean): string | null {
   }
 }
 
-// Audio stays in memory as object URLs and is released when the prayer is cleared.
-export function PrayerPlayer({ language, grant }: { language: Language; grant: PlaybackGrant }) {
+export function PrayerPlayer({ language, audio }: { language: Language; audio: PrayerAudio }) {
   const ml = language === "ml";
   const [status, setStatus] = useState<Status>("idle");
-  const [segment, setSegment] = useState<"prayer" | "scripture">("prayer");
+  const [segment, setSegment] = useState<AudioPart>("prayer");
   const [progress, setProgress] = useState(0);
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const urls = useRef<{ prayer?: Promise<string | null>; scripture?: Promise<string | null> }>({});
-  const created = useRef<string[]>([]);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const alive = useRef(true);
+  // One element for the whole prayer: a browser's permission to play belongs to the element.
+  const element = useRef<HTMLAudioElement | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Every new start, stop, or removal moves this on, so older callbacks do nothing.
+  const run = useRef(0);
 
   useEffect(() => {
-    alive.current = true;
     return () => {
-      alive.current = false;
-      if (timer.current) clearTimeout(timer.current);
-      audio.current?.pause();
-      audio.current = null;
-      created.current.forEach((url) => URL.revokeObjectURL(url));
-      created.current = [];
+      run.current += 1;
+      clearTimeout(timer.current);
+      element.current?.pause();
     };
   }, []);
 
-  function fetchPart(part: "prayer" | "scripture") {
-    return fetch("/api/speech", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      cache: "no-store",
-      body: JSON.stringify({
-        part,
-        spoken: grant.spoken,
-        language,
-        passageId: grant.passageId,
-        expires: grant.expires,
-        signature: grant.signature,
-      }),
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          // Only the prayer's failure changes the screen. A failed scripture request
-          // must not replace "playing" with a message, or the button would restart the prayer.
-          if (part === "prayer" && alive.current) setStatus(statusForFailure(response.status));
-          return null;
-        }
-        const url = URL.createObjectURL(await response.blob());
-        created.current.push(url);
-        return url;
-      })
-      .catch(() => {
-        if (part === "prayer" && alive.current) setStatus(isOffline() ? "offline" : "error");
-        return null;
-      });
+  function sound() {
+    return (element.current ??= new Audio());
   }
 
-  function playUrl(url: string, which: "prayer" | "scripture") {
-    const element = new Audio(url);
-    audio.current = element;
-    setSegment(which);
+  // Browsers let only a tap start sound, and the voice arrives long after the tap. Playing a silent
+  // file inside the tap keeps this element allowed to play when the voice is ready.
+  function unlock() {
+    const player = sound();
+    player.onended = null;
+    player.ontimeupdate = null;
+    player.src = SILENCE_URL;
+    // Swapping in the voice interrupts the silence, which rejects this promise. That is expected.
+    void player.play()?.catch(() => {});
+  }
+
+  function rest() {
+    setStatus("idle");
     setProgress(0);
-    element.ontimeupdate = () =>
-      setProgress(element.duration ? element.currentTime / element.duration : 0);
-    element.onended = () => {
-      if (which === "prayer" && urls.current.scripture) {
-        timer.current = setTimeout(async () => {
-          const next = await urls.current.scripture;
-          if (!alive.current || audio.current !== element) return;
-          if (next) playUrl(next, "scripture");
-          else setStatus("idle");
-        }, PAUSE_BEFORE_SCRIPTURE_MS);
-      } else {
-        setStatus("idle");
-        setProgress(0);
-        setSegment("prayer");
-      }
+    setSegment("prayer");
+  }
+
+  function play(url: string, part: AudioPart, token: number, next: Promise<AudioLoad> | null) {
+    const player = sound();
+    player.src = url;
+    setSegment(part);
+    setProgress(0);
+    player.ontimeupdate = () =>
+      setProgress(player.duration ? player.currentTime / player.duration : 0);
+    player.onended = () => {
+      if (!next) return rest();
+      timer.current = setTimeout(async () => {
+        const scripture = await next;
+        if (run.current !== token) return;
+        if ("clip" in scripture) play(scripture.clip.url, "scripture", token, null);
+        else rest();
+      }, PAUSE_BEFORE_SCRIPTURE_MS);
     };
-    void element
-      .play()
-      .then(() => setStatus("playing"))
-      .catch(() => setStatus("error"));
+    player.play().then(
+      () => {
+        if (run.current === token) setStatus("playing");
+      },
+      () => {
+        if (run.current !== token) return;
+        // Only the prayer's failure changes the screen. The prayer has been heard by the time
+        // Scripture starts, so a Scripture failure just ends the listening.
+        if (part === "prayer") setStatus("error");
+        else rest();
+      },
+    );
   }
 
   async function listen() {
     if (status === "playing") {
-      audio.current?.pause();
+      element.current?.pause();
       setStatus("paused");
       return;
     }
-    if (status === "paused" && audio.current) {
-      void audio.current.play();
+    if (status === "paused" && element.current) {
+      void element.current.play();
       setStatus("playing");
       return;
     }
+    const cached = audio.prayerClip;
     // Audio already in memory can replay offline; only a new download needs the network.
-    if (!urls.current.prayer && isOffline()) {
+    if (!cached && isOffline()) {
       setStatus("offline");
       return;
     }
+    const token = ++run.current;
+    clearTimeout(timer.current);
     setStatus("loading");
-    urls.current.prayer ??= fetchPart("prayer");
-    if (grant.passageId) urls.current.scripture ??= fetchPart("scripture");
-    const url = await urls.current.prayer;
-    if (!alive.current) return;
-    if (url) playUrl(url, "prayer");
-    else urls.current = {};
+    // Everything up to the first await runs inside the tap.
+    if (!cached) unlock();
+    // A failed Scripture request must not replace "playing" with a message, so its result is only
+    // looked at when the prayer ends.
+    const scripture = audio.hasScripture ? audio.load("scripture") : null;
+    if (cached) {
+      play(cached.url, "prayer", token, scripture);
+      return;
+    }
+    const result = await audio.load("prayer");
+    if (run.current !== token) return;
+    if ("clip" in result) play(result.clip.url, "prayer", token, scripture);
+    else setStatus(result.failure);
   }
 
   function stop() {
-    if (timer.current) clearTimeout(timer.current);
-    audio.current?.pause();
-    audio.current = null;
-    setStatus("idle");
-    setProgress(0);
-    setSegment("prayer");
+    run.current += 1;
+    clearTimeout(timer.current);
+    element.current?.pause();
+    rest();
   }
 
   const active = status === "playing" || status === "paused";
@@ -212,7 +195,7 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
           ? Play
           : AudioLines;
   return (
-    <div className="space-y-3">
+    <div>
       <div className="flex items-center gap-2">
         <Button
           variant="outline"
@@ -236,7 +219,7 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
         )}
       </div>
       {active && (
-        <div aria-live="polite">
+        <div className="mt-3" aria-live="polite">
           <div className="h-1 overflow-hidden rounded-full bg-secondary">
             <div
               className="h-full bg-primary transition-[width]"
@@ -248,12 +231,11 @@ export function PrayerPlayer({ language, grant }: { language: Language; grant: P
           </p>
         </div>
       )}
-      {notice && (
-        <p role="status" className="text-xs leading-5 text-muted-foreground">
-          {notice}
-        </p>
-      )}
-      <p className="text-[11px] text-muted-foreground">
+      {/* Always mounted: screen readers announce changes inside a live region they already know. */}
+      <div role="status" aria-live="polite" aria-atomic="true">
+        {notice && <p className="mt-3 text-xs leading-5 text-muted-foreground">{notice}</p>}
+      </div>
+      <p className="mt-3 text-[11px] text-muted-foreground">
         {ml ? "പേരുകൾ ഇല്ലാതെയാണ് ശബ്ദത്തിനായി അയയ്ക്കുന്നത്" : "Spoken without names"} · Powered by
         ElevenLabs
       </p>

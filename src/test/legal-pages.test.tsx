@@ -61,6 +61,20 @@ describe("Privacy and Trust", () => {
     expect(screen.getByText(/Malayalam names are not recognised automatically/)).toBeTruthy();
   });
 
+  it.each([
+    [
+      "en",
+      "If you choose Save or Share, the file goes to your phone or the app you pick. Kripalayam keeps no copy.",
+    ],
+    [
+      "ml",
+      "സേവ് ചെയ്യാനോ പങ്കുവയ്ക്കാനോ തിരഞ്ഞെടുത്താൽ, ആ ഫയൽ നിങ്ങളുടെ ഫോണിലേക്കോ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ആപ്പിലേക്കോ പോകും. കൃപാലയം ഒരു പകർപ്പും സൂക്ഷിക്കുന്നില്ല.",
+    ],
+  ] as const)("says where saved and shared files go (%s)", (language, sentence) => {
+    renderWithLanguage(<PrivacyPage />, { language });
+    expect(bodyText()).toContain(sentence);
+  });
+
   it("does not claim DPDP compliance", () => {
     renderWithLanguage(<PrivacyPage />, { language: "en" });
     expect(screen.getByText(/does not yet claim compliance with the DPDP Act/)).toBeTruthy();

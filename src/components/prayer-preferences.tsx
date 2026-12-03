@@ -57,7 +57,11 @@ export function PrayerPreferences({
           <ChevronDown className="pointer-events-none size-4 shrink-0 text-muted-foreground" />
         </div>
       </div>
-      <div className="language-control" role="group" aria-label="Prayer language">
+      <div
+        className="language-control"
+        role="group"
+        aria-label={ml ? "പ്രാർത്ഥനാ ഭാഷ" : "Prayer language"}
+      >
         <Button
           variant="ghost"
           aria-pressed={!ml}

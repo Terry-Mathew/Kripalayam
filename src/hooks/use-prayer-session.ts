@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { PlaybackGrant } from "@/components/prayer-player";
 import type { PrayerDialogKind } from "@/components/prayer-dialog";
 import type { TurnstileState } from "@/components/turnstile";
+import { isOffline, type PlaybackGrant } from "@/hooks/use-prayer-audio";
 import { useLanguage } from "@/lib/language";
 import { assessLocalNeed, parseTradition, type Language, type Tradition } from "@/lib/prayer";
-import type { Notice, SituationId } from "@/lib/prayer-copy";
+import { NEED_MAX_LENGTH, NEED_MIN_LENGTH, type Notice, type SituationId } from "@/lib/prayer-copy";
 import { requestPrayer } from "@/lib/prayer.functions";
 import { readTradition, saveTradition } from "@/lib/preferences";
 import { protectNeed, restorePlaceholders } from "@/lib/redact";
@@ -18,11 +18,6 @@ export type PrayerResultData = {
   shared: string;
   grant: PlaybackGrant;
 };
-
-// The browser reports offline only when it knows there is no network.
-function isOffline() {
-  return typeof navigator !== "undefined" && navigator.onLine === false;
-}
 
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
@@ -70,6 +65,22 @@ export function usePrayerSession() {
     setNotice(null);
   }
 
+  // A fresh token answers both human-check notices, so they leave by themselves.
+  function receiveToken(token: string | null) {
+    setHumanToken(token);
+    if (token)
+      setNotice((current) =>
+        current === "human-check" || current === "human-check-failed" ? null : current,
+      );
+  }
+
+  function followHumanCheck(state: TurnstileState) {
+    humanCheckState.current = state;
+    // "Just a moment" would be untrue once the check has failed.
+    if (state === "error")
+      setNotice((current) => (current === "human-check" ? "human-check-failed" : current));
+  }
+
   function toggleCategory(id: SituationId) {
     setCategory((current) => (current === id ? null : id));
   }
@@ -114,6 +125,17 @@ export function usePrayerSession() {
       return;
     }
     setSupportNote(decision === "crisis");
+    // Names, places, and contact details are replaced on this device first. The markers can be
+    // longer than what they replace, so the limit applies to both versions.
+    const protectedNeed = protectNeed(need, names.split(/[,،\n]/));
+    if (need.trim().length < NEED_MIN_LENGTH) {
+      setNotice("too-short");
+      return;
+    }
+    if (Math.max(need.trim().length, protectedNeed.text.trim().length) > NEED_MAX_LENGTH) {
+      setNotice("too-long");
+      return;
+    }
     if (!tradition) {
       askForTradition();
       return;
@@ -130,15 +152,14 @@ export function usePrayerSession() {
         return;
       }
       // Restart only a failed check. Restarting a running one would make the wait longer.
-      if (humanCheckState.current === "error") setHumanCheck((count) => count + 1);
-      setNotice("human-check");
+      const failed = humanCheckState.current === "error";
+      if (failed) setHumanCheck((count) => count + 1);
+      setNotice(failed ? "human-check-failed" : "human-check");
       return;
     }
     const turnstileToken = humanToken;
     setHumanToken(null);
     setHumanCheck((count) => count + 1);
-    // Names, places, and contact details are replaced on this device first.
-    const protectedNeed = protectNeed(need, names.split(/[,،\n]/));
     const id = ++requestCount.current;
     setNotice(null);
     setResult(null);
@@ -207,10 +228,8 @@ export function usePrayerSession() {
     closeDialog: () => setDialog(null),
     humanCheck: {
       siteKey: turnstileSiteKey,
-      onToken: setHumanToken,
-      onStateChange: (state: TurnstileState) => {
-        humanCheckState.current = state;
-      },
+      onToken: receiveToken,
+      onStateChange: followHumanCheck,
       resetKey: humanCheck,
     },
     submit,

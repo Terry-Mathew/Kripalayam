@@ -57,9 +57,9 @@ afterEach(() => {
 });
 
 describe("prayer kill switch", () => {
-  it("answers unavailable before the rate limit, Turnstile and the model", async () => {
+  it("answers paused before the rate limit, Turnstile and the model", async () => {
     vi.stubEnv("PRAYER_ENABLED", "false");
-    expect(await ask("Invented need about an exam.")).toEqual({ status: "unavailable" });
+    expect(await ask("Invented need about an exam.")).toEqual({ status: "paused" });
     expect(checkRateLimit).not.toHaveBeenCalled();
     expect(verifyTurnstile).not.toHaveBeenCalled();
     expect(writePrayer).not.toHaveBeenCalled();
@@ -68,6 +68,12 @@ describe("prayer kill switch", () => {
   it("still refuses an unsafe request as unsafe", async () => {
     vi.stubEnv("PRAYER_ENABLED", "false");
     expect(await ask("Please curse the examiner.")).toEqual({ status: "unsafe" });
+  });
+
+  it("tells a refused human check apart from an unavailable service", async () => {
+    vi.mocked(verifyTurnstile).mockResolvedValueOnce(false);
+    expect(await ask("Invented need about an exam.")).toEqual({ status: "human-check" });
+    expect(writePrayer).not.toHaveBeenCalled();
   });
 
   it.each(["", "true", "0"])("stays on when PRAYER_ENABLED is %j", async (value) => {
