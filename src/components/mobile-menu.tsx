@@ -12,24 +12,10 @@ import {
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLanguage } from "@/lib/language";
 
-function isPrayLocation(): boolean {
-  if (typeof window === "undefined") return false;
-  const path = window.location.pathname;
-  return path === "/pray" || path === "/pray/";
-}
-
-export function MobileMenu({
-  onOpenHelp,
-  protectLegalLinks,
-}: {
-  onOpenHelp: () => void;
-  protectLegalLinks?: boolean;
-}) {
+export function MobileMenu({ onOpenHelp }: { onOpenHelp: () => void }) {
   const [open, setOpen] = useState(false);
   const { language } = useLanguage();
   const ml = language === "ml";
-  const onPray = protectLegalLinks ?? isPrayLocation();
-  const legalProps = onPray ? { target: "_blank" as const, rel: "noopener noreferrer" } : {};
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -67,30 +53,6 @@ export function MobileMenu({
             </a>
             <a href="/pray" onClick={() => setOpen(false)} className="mobile-nav-link">
               {ml ? "പ്രാർത്ഥന" : "Pray"}
-            </a>
-            <a
-              href="/privacy"
-              {...legalProps}
-              onClick={() => setOpen(false)}
-              className="mobile-nav-link"
-            >
-              {ml ? "സ്വകാര്യതയും വിശ്വാസവും" : "Privacy & Trust"}
-            </a>
-            <a
-              href="/terms"
-              {...legalProps}
-              onClick={() => setOpen(false)}
-              className="mobile-nav-link"
-            >
-              {ml ? "നിബന്ധനകൾ" : "Terms"}
-            </a>
-            <a
-              href="/scripture"
-              {...legalProps}
-              onClick={() => setOpen(false)}
-              className="mobile-nav-link"
-            >
-              {ml ? "തിരുവചന കടപ്പാട്" : "Scripture Credits"}
             </a>
           </nav>
         </div>

@@ -55,10 +55,9 @@ describe("Shared SiteShell", () => {
     const primaryNav = screen.getByRole("navigation", { name: "Primary navigation" });
     expect(within(primaryNav).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(within(primaryNav).getByRole("link", { name: "Pray" })).toHaveAttribute("href", "/pray");
-    expect(within(primaryNav).getByRole("link", { name: "Privacy & Trust" })).toHaveAttribute(
-      "href",
-      "/privacy",
-    );
+    expect(
+      within(primaryNav).queryByRole("link", { name: "Privacy & Trust" }),
+    ).not.toBeInTheDocument();
 
     // LanguageToggle renders explicit buttons, never a select combobox.
     const siteLangGroup = screen.getByRole("group", { name: "Site language" });
@@ -173,11 +172,6 @@ describe("Shared SiteShell", () => {
       { language: "en" },
     );
 
-    const primaryNav = screen.getByRole("navigation", { name: "Primary navigation" });
-    const headerPrivacy = within(primaryNav).getByRole("link", { name: "Privacy & Trust" });
-    expect(headerPrivacy).toHaveAttribute("target", "_blank");
-    expect(headerPrivacy).toHaveAttribute("rel", "noopener noreferrer");
-
     const footerNav = screen.getByRole("navigation", { name: "Footer navigation" });
     for (const label of ["Privacy & Trust", "Terms", "Scripture Credits"]) {
       const link = within(footerNav).getByRole("link", { name: label });
@@ -197,11 +191,11 @@ describe("Shared SiteShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
 
     const mobileNav = screen.getByRole("navigation", { name: "Mobile navigation" });
+    expect(within(mobileNav).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(within(mobileNav).getByRole("link", { name: "Pray" })).toHaveAttribute("href", "/pray");
-    expect(within(mobileNav).getByRole("link", { name: "Scripture Credits" })).toHaveAttribute(
-      "href",
-      "/scripture",
-    );
+    expect(
+      within(mobileNav).queryByRole("link", { name: "Privacy & Trust" }),
+    ).not.toBeInTheDocument();
   });
 
   it("ensures no file in src/ references the legacy proxy path", () => {

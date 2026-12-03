@@ -5,25 +5,15 @@ import { LanguageToggle } from "@/components/language-toggle";
 import { MobileMenu } from "@/components/mobile-menu";
 import { useLanguage } from "@/lib/language";
 
-function isPrayLocation(): boolean {
-  if (typeof window === "undefined") return false;
-  const path = window.location.pathname;
-  return path === "/pray" || path === "/pray/";
-}
-
 export function SiteHeader({
   ref,
   onOpenHelp,
-  protectLegalLinks,
 }: {
   ref?: Ref<HTMLElement>;
   onOpenHelp: () => void;
-  protectLegalLinks?: boolean;
 }) {
   const { language } = useLanguage();
   const ml = language === "ml";
-  const onPray = protectLegalLinks ?? isPrayLocation();
-  const legalProps = onPray ? { target: "_blank" as const, rel: "noopener noreferrer" } : {};
 
   return (
     <header ref={ref} className="app-header sticky top-0 z-40">
@@ -69,9 +59,6 @@ export function SiteHeader({
           <a href="/pray" className="site-nav-link">
             {ml ? "പ്രാർത്ഥന" : "Pray"}
           </a>
-          <a href="/privacy" {...legalProps} className="site-nav-link">
-            {ml ? "സ്വകാര്യതയും വിശ്വാസവും" : "Privacy & Trust"}
-          </a>
         </nav>
 
         <div className="site-header-actions">
@@ -88,7 +75,7 @@ export function SiteHeader({
         </div>
 
         <div className="site-header-menu">
-          <MobileMenu onOpenHelp={onOpenHelp} protectLegalLinks={onPray} />
+          <MobileMenu onOpenHelp={onOpenHelp} />
         </div>
       </div>
     </header>

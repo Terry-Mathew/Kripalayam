@@ -52,11 +52,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         {ml ? "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക" : "Skip to main content"}
       </a>
-      <SiteHeader
-        ref={headerRef}
-        onOpenHelp={() => setDialog("help")}
-        protectLegalLinks={protectLegalLinks}
-      />
+      <SiteHeader ref={headerRef} onOpenHelp={() => setDialog("help")} />
       <div id="main-content" tabIndex={-1} className="site-main flex-1 focus:outline-hidden">
         {children}
       </div>
