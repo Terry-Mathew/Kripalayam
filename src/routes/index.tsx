@@ -17,7 +17,15 @@ export const Route = createFileRoute("/")({
           "A quiet place for faith, relationships, and life’s important moments in English and Malayalam.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/images/og-kripalayam.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "A glowing golden Kerala sanctuary archway opening into a candlelit prayer room",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/images/og-kripalayam.jpg" },
     ],
     links: [
       {

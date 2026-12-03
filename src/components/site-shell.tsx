@@ -1,28 +1,30 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter, useRouterState } from "@tanstack/react-router";
 import { PrayerDialog, type PrayerDialogKind } from "@/components/prayer-dialog";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { useLanguage } from "@/lib/language";
 
-function isPrayLocation(): boolean {
-  if (typeof window === "undefined") return false;
-  const path = window.location.pathname;
-  return path === "/pray" || path === "/pray/";
+function isPrayPath(pathname: string): boolean {
+  return pathname === "/pray" || pathname === "/pray/";
 }
 
-export function SiteShell({ children }: { children: ReactNode }) {
+function readWindowPathname(): string {
+  if (typeof window === "undefined") return "";
+  return window.location.pathname;
+}
+
+function SiteShellView({
+  protectLegalLinks,
+  children,
+}: {
+  protectLegalLinks: boolean;
+  children: ReactNode;
+}) {
   const { language } = useLanguage();
   const ml = language === "ml";
   const [dialog, setDialog] = useState<PrayerDialogKind>(null);
-  const [protectLegalLinks, setProtectLegalLinks] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const sync = () => setProtectLegalLinks(isPrayLocation());
-    sync();
-    window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
-  }, []);
 
   // Measure the real rendered header height so the home portal stage, chapters, scroll-padding-top,
   // and sticky legal TOC never guess a fixed pixel height or leave a seam when Malayalam wraps.
@@ -60,4 +62,30 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <PrayerDialog kind={dialog} language={language} onClose={() => setDialog(null)} />
     </div>
   );
+}
+
+// Tracks pathname reactively through TanStack Router (SSR + client-side <Link> navigation).
+function RouterSiteShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  return <SiteShellView protectLegalLinks={isPrayPath(pathname)}>{children}</SiteShellView>;
+}
+
+// Fallback for isolated unit tests that render <SiteShell> without a TanStack Router provider.
+function StandaloneSiteShell({ children }: { children: ReactNode }) {
+  const [protectLegalLinks, setProtectLegalLinks] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setProtectLegalLinks(isPrayPath(readWindowPathname()));
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  return <SiteShellView protectLegalLinks={protectLegalLinks}>{children}</SiteShellView>;
+}
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const router = useRouter({ warn: false });
+  if (router) return <RouterSiteShell>{children}</RouterSiteShell>;
+  return <StandaloneSiteShell>{children}</StandaloneSiteShell>;
 }

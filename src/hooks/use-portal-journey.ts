@@ -215,6 +215,7 @@ export function usePortalJourney({
     let ro: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(onResize);
+      ro.observe(main);
       ro.observe(stage);
       ro.observe(artboard);
       if (altarChapterRef.current) ro.observe(altarChapterRef.current);

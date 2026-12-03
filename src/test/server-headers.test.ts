@@ -82,6 +82,52 @@ describe("security headers", () => {
     app.mockResolvedValue(new Response("<p>error</p>", { status: 500 }));
     expect((await visit()).headers.get("cache-control")).toBe("no-store");
   });
+
+  it("renders a dark bilingual CSP-safe catastrophic error page with helplines and no inline handlers", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    app.mockRejectedValue(new Error("secret prayer leaked text"));
+    const response = await visit();
+    const html = await response.text();
+    expect(html).toContain("#080c22");
+    expect(html).toContain('lang="ml"');
+    expect(html).toContain('href="tel:112"');
+    expect(html).toContain('href="tel:14416"');
+    expect(html).not.toContain("onclick=");
+    expect(html).not.toContain("secret prayer leaked text");
+  });
+
+  it("returns JSON 404/405/500 with no-store instead of HTML shell on /api/* paths", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    app.mockResolvedValueOnce(
+      new Response("<html>not found</html>", {
+        status: 404,
+        headers: { "content-type": "text/html; charset=utf-8" },
+      }),
+    );
+    const missing = await visit(new Request("https://example.test/api/nope"));
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get("cache-control")).toBe("no-store");
+    expect(await missing.json()).toEqual({ error: "not_found" });
+
+    app.mockResolvedValueOnce(
+      new Response("<html>blank shell</html>", {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8" },
+      }),
+    );
+    const wrongMethod = await visit(new Request("https://example.test/api/speech"));
+    expect(wrongMethod.status).toBe(405);
+    expect(wrongMethod.headers.get("allow")).toBe("POST");
+    expect(wrongMethod.headers.get("cache-control")).toBe("no-store");
+    expect(await wrongMethod.json()).toEqual({ error: "method_not_allowed" });
+
+    app.mockRejectedValueOnce(new Error("boom"));
+    const crashed = await visit(new Request("https://example.test/api/speech", { method: "POST" }));
+    expect(crashed.status).toBe(500);
+    expect(crashed.headers.get("cache-control")).toBe("no-store");
+    expect(await crashed.json()).toEqual({ error: "unavailable" });
+  });
 });
 
 describe("Cloudflare bindings and waitUntil", () => {
