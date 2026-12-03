@@ -15,6 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { helplines, type Language } from "@/lib/prayer";
+import { savedFilesSentence } from "@/lib/prayer-copy";
 
 export type PrayerDialogKind =
   "privacy" | "scripture" | "audio" | "help" | "crisis" | "unsafe" | null;
@@ -174,7 +175,8 @@ export function PrayerDialog({
               <p className="border-t border-border pt-4 text-xs leading-6 text-muted-foreground">
                 {ml
                   ? "കൃപാലയം ഈ വാക്കുകളുടെ പകർപ്പ് സൂക്ഷിക്കുന്നില്ല. WaveSpeed-ഉം മോഡൽ ദാതാവും അവരുടെ നിബന്ധനകൾ പ്രകാരം അഭ്യർത്ഥനകളുടെ രേഖ കുറച്ചുകാലം സൂക്ഷിച്ചേക്കാം; ശബ്ദം തയ്യാറായ ഉടൻ ആ അഭ്യർത്ഥന മായ്ക്കാൻ കൃപാലയം WaveSpeed-നോട് ആവശ്യപ്പെടുന്നു; എങ്കിലും പേരുകളില്ലാത്ത ശബ്ദഫയൽ 7 ദിവസം വരെ WaveSpeed-ന്റെ സെർവറിൽ ഉണ്ടായേക്കാം. അതുകൊണ്ടാണ് വ്യക്തിവിവരങ്ങൾ ആദ്യം നീക്കുന്നത്. യാന്ത്രിക തിരിച്ചറിയൽ ചിലത് വിട്ടുപോയേക്കാം, മലയാളത്തിലുള്ള പേരുകൾ മുകളിലെ പേരുകളുടെ കള്ളിയിൽ ചേർക്കുക. പ്രാർത്ഥനയ്ക്ക് താഴെ “അയച്ചത്” എന്നതിൽ കൃത്യമായി എന്താണ് അയച്ചതെന്ന് കാണാം."
-                  : "Kripalayam keeps no copy of these words. WaveSpeed and the model provider may keep records of requests for a limited time under their own terms, Kripalayam asks WaveSpeed to delete each voice request as soon as the audio is made, though WaveSpeed may keep the name-free audio file for up to 7 days. That is why personal details are removed first. Automatic detection can miss things, so add names, especially Malayalam names, to the names box. Under each prayer, “What was shared” shows exactly what was sent."}
+                  : "Kripalayam keeps no copy of these words. WaveSpeed and the model provider may keep records of requests for a limited time under their own terms, Kripalayam asks WaveSpeed to delete each voice request as soon as the audio is made, though WaveSpeed may keep the name-free audio file for up to 7 days. That is why personal details are removed first. Automatic detection can miss things, so add names, especially Malayalam names, to the names box. Under each prayer, “What was shared” shows exactly what was sent."}{" "}
+                {savedFilesSentence[language]}
               </p>
             )}
             <Button className="mt-3" onClick={onClose}>

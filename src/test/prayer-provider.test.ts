@@ -1,12 +1,18 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const captured: { args?: Record<string, unknown>; output?: unknown } = {};
+const captured: { args?: Record<string, unknown>; output?: unknown; streamError?: unknown } = {};
 vi.mock("ai", async (importOriginal) => {
   const actual = await importOriginal<typeof import("ai")>();
   return {
     ...actual,
     streamText: vi.fn((args: Record<string, unknown>) => {
       captured.args = args;
+      // A failed stream reaches the caller twice: the cause goes to onError, and the output
+      // rejects with a general error that no longer carries the HTTP status.
+      if (captured.streamError) {
+        (args["onError"] as (event: { error: unknown }) => void)({ error: captured.streamError });
+        return { output: Promise.reject(new Error("No output generated.")) };
+      }
       return {
         output: Promise.resolve(
           captured.output ?? {
@@ -22,7 +28,7 @@ vi.mock("ai", async (importOriginal) => {
   };
 });
 
-const { streamText } = await import("ai");
+const { streamText, APICallError, RetryError } = await import("ai");
 const { writePrayer, PRAYER_MODEL } = await import("@/lib/prayer.server");
 const { LLM_BASE_URL } = await import("@/lib/ai-provider.server");
 
@@ -36,8 +42,22 @@ const request = {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   captured.output = undefined;
+  captured.streamError = undefined;
 });
+
+// The fixture keeps the need in the error body, as the real error does.
+function providerDenial(statusCode: number) {
+  return new APICallError({
+    message: "fixture denial",
+    url: "https://llm.example.test/v1/responses",
+    requestBodyValues: { input: request.need },
+    statusCode,
+  });
+}
+const afterRetry = (error: unknown) =>
+  new RetryError({ message: "fixture", reason: "maxRetriesExceeded", errors: [error] });
 
 const prayer = [
   "Loving Father, I bring before You Your child, who is carrying a heavy weight tonight. Hold them gently and let them feel that they are not alone in this hour of sorrow and fear.",
@@ -113,4 +133,49 @@ describe("prayer provider", () => {
     await writePrayer(request, "key");
     expect(captured.args?.["maxRetries"]).toBe(1);
   });
+});
+
+describe("prayer provider denials (F-10)", () => {
+  const cases = [
+    ["402 from the stream", () => providerDenial(402), "credits"],
+    ["429 after the library's retry", () => afterRetry(providerDenial(429)), "busy"],
+    ["402 after the library's retry", () => afterRetry(providerDenial(402)), "credits"],
+    ["500 from the stream", () => providerDenial(500), "unavailable"],
+    ["an unknown stream failure", () => new Error("fixture"), "unavailable"],
+  ] as const;
+
+  it.each(cases)("maps %s without logging anything", async (_name, failure, status) => {
+    const logs = (["error", "warn", "log", "info"] as const).map((method) =>
+      vi.spyOn(console, method).mockImplementation(() => {}),
+    );
+    captured.streamError = failure();
+    // Only the fixed state leaves: no error, cause, or request body.
+    expect(await writePrayer(request, "key")).toStrictEqual({ status });
+    for (const log of logs) expect(log).not.toHaveBeenCalled();
+  });
+
+  // Uses the real library over a stand-in network, so a change in how the SDK reports stream
+  // failures cannot slip past the mocked cases above.
+  it.each([
+    [402, "credits", 1],
+    [429, "busy", 2],
+  ] as const)(
+    "keeps a real HTTP %i as %s through the AI library",
+    async (httpStatus, status, calls) => {
+      const actual = await vi.importActual<typeof import("ai")>("ai");
+      vi.mocked(streamText).mockImplementationOnce(actual.streamText);
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+      const network = vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: { message: "fixture" } }), {
+            status: httpStatus,
+            headers: { "content-type": "application/json", "retry-after-ms": "1" },
+          }),
+      );
+      vi.stubGlobal("fetch", network);
+      expect(await writePrayer(request, "key")).toStrictEqual({ status });
+      expect(network).toHaveBeenCalledTimes(calls);
+      expect(consoleError).not.toHaveBeenCalled();
+    },
+  );
 });

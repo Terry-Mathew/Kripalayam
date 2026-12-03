@@ -201,6 +201,51 @@
   border-top: 2px solid var(--gold);
   border-radius: 12px;
 }
+/* Focus moves here when a prayer arrives, so keyboard and screen reader users start at its title. */
+.prayer-heading:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.prayer-actions {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.prayer-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* 44px is the smallest comfortable touch target. Long Malayalam labels wrap inside the button. */
+.prayer-actions-row .prayer-action {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: normal;
+  color: var(--muted-foreground);
+}
+.prayer-actions-row .prayer-action:hover {
+  border-color: var(--gold);
+  background: var(--accent);
+  color: var(--foreground);
+}
+.prayer-actions-row .prayer-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.prayer-actions-note {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+}
 .prayer-prose {
   max-width: 62ch;
   font-size: 1.125rem;

@@ -97,6 +97,14 @@ describe.each(["en", "ml"] as const)("A prayer received in %s", (language) => {
       return new Response("{}", { status: 429 });
     });
     vi.stubGlobal("fetch", fetchMock);
+    // Listen starts a silent sound at once, and jsdom cannot play anything.
+    vi.stubGlobal(
+      "Audio",
+      class {
+        play = () => Promise.resolve();
+        pause = () => {};
+      },
+    );
     await receivePrayer();
 
     switchLanguage();
@@ -123,6 +131,26 @@ describe.each(["en", "ml"] as const)("A prayer received in %s", (language) => {
     switchLanguage();
 
     expect(screen.getByText(counterpart.reference)).toBeInTheDocument();
+  });
+
+  it("moves focus to the title of the prayer when it arrives", async () => {
+    await receivePrayer();
+
+    const title = screen.getByRole("heading", {
+      name: language === "ml" ? "നിങ്ങൾക്കായുള്ള പ്രാർത്ഥന" : "A prayer for you",
+    });
+    expect(title).toHaveFocus();
+    expect(title).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("names the language buttons in the interface language", async () => {
+    await receivePrayer();
+    const name = { en: "Prayer language", ml: "പ്രാർത്ഥനാ ഭാഷ" };
+    expect(screen.getByRole("group", { name: name[language] })).toBeInTheDocument();
+
+    switchLanguage();
+
+    expect(screen.getByRole("group", { name: name[otherLanguage] })).toBeInTheDocument();
   });
 
   it("keeps the prayer text marked with its own language", async () => {

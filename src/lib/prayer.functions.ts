@@ -26,7 +26,7 @@ export type PrayerResponse =
       signature: string;
       supportNote: boolean;
     }
-  | { status: "unsafe" | "unavailable" | "busy" | "credits" };
+  | { status: "unsafe" | "unavailable" | "busy" | "credits" | "paused" | "human-check" };
 
 export const requestPrayer = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => input.parse(data))
@@ -40,7 +40,7 @@ export const requestPrayer = createServerFn({ method: "POST" })
     const local = assessLocalNeed(need);
     if (local === "unsafe") return { status: "unsafe" };
     // Kill switch: stops all spending on prayers. Unsafe requests are still answered as unsafe.
-    if (process.env["PRAYER_ENABLED"] === "false") return { status: "unavailable" };
+    if (process.env["PRAYER_ENABLED"] === "false") return { status: "paused" };
     const apiKey = process.env["WAVESPEED_API_KEY"];
     const signingSecret = process.env["PLAYBACK_SIGNING_SECRET"];
     const turnstileSecret = process.env["TURNSTILE_SECRET_KEY"];
@@ -49,7 +49,7 @@ export const requestPrayer = createServerFn({ method: "POST" })
     const limit = await checkRateLimit("prayer", getRequestHeader("cf-connecting-ip"));
     if (limit === "limited") return { status: "busy" };
     if (limit === "unconfigured") return { status: "unavailable" };
-    if (!(await verifyTurnstile(turnstileToken, turnstileSecret))) return { status: "unavailable" };
+    if (!(await verifyTurnstile(turnstileToken, turnstileSecret))) return { status: "human-check" };
     const { writePrayer } = await import("./prayer.server");
     const outcome = await writePrayer(
       { ...prayerInput, need, placeholders: placeholderIds(need) },

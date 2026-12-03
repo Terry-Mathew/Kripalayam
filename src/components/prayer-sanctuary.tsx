@@ -62,7 +62,12 @@ export function PrayerSanctuary() {
             {session.pending ? (
               <PendingReflection language={language} />
             ) : result ? (
-              <PrayerResult language={language} result={result} supportNote={supportNote} />
+              <PrayerResult
+                key={result.grant.signature}
+                language={language}
+                result={result}
+                supportNote={supportNote}
+              />
             ) : session.sample && tradition ? (
               <SampleReflection
                 language={language}

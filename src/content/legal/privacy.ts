@@ -1,3 +1,4 @@
+import { savedFilesSentence } from "@/lib/prayer-copy";
 import type { LegalPageContent } from "./types";
 
 // English clauses are the authoritative text. Malayalam text is a plain-language summary that
@@ -54,7 +55,8 @@ export const privacyPage: LegalPageContent = {
       titleEn: "What stays on your device",
       titleMl: "നിങ്ങളുടെ ഉപകരണത്തിൽ മാത്രമുള്ളത്",
       summaryMl:
-        "കൃപാലയം നിങ്ങളുടെ വാക്കുകൾ ഈ പേജ് തുറന്നിരിക്കുന്ന സമയത്ത് മാത്രം സൂക്ഷിക്കുന്നു. ബ്രൗസറിൽ ഭാഷയും ബൈബിൾ പതിപ്പും മാത്രം സേവ് ചെയ്യുന്നു. പേരുകൾ, ഫോൺ നമ്പർ, ഇമെയിൽ, ലിങ്കുകൾ എന്നിവ അയയ്ക്കുന്നതിന് മുമ്പ് ഉപകരണത്തിൽ മാറ്റുന്നു. ഓട്ടോമാറ്റിക് രീതി വിട്ടുപോകുന്ന പേരുകൾ പേരുകളുടെ കള്ളിയിൽ ചേർക്കുക.",
+        "കൃപാലയം നിങ്ങളുടെ വാക്കുകൾ ഈ പേജ് തുറന്നിരിക്കുന്ന സമയത്ത് മാത്രം സൂക്ഷിക്കുന്നു. ബ്രൗസറിൽ ഭാഷയും ബൈബിൾ പതിപ്പും മാത്രം സേവ് ചെയ്യുന്നു. പേരുകൾ, ഫോൺ നമ്പർ, ഇമെയിൽ, ലിങ്കുകൾ എന്നിവ അയയ്ക്കുന്നതിന് മുമ്പ് ഉപകരണത്തിൽ മാറ്റുന്നു. ഓട്ടോമാറ്റിക് രീതി വിട്ടുപോകുന്ന പേരുകൾ പേരുകളുടെ കള്ളിയിൽ ചേർക്കുക. " +
+        savedFilesSentence.ml,
       blocks: [
         {
           type: "p",
@@ -62,6 +64,7 @@ export const privacyPage: LegalPageContent = {
             "The need you type stays in the open page only. Kripalayam does not write it to a file, a database, or your device storage. It is cleared when you start a new prayer or leave the page.",
           ],
         },
+        { type: "p", content: [savedFilesSentence.en] },
         {
           type: "p",
           content: [

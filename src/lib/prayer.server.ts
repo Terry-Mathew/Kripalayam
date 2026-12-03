@@ -1,4 +1,4 @@
-import { APICallError, NoObjectGeneratedError, Output, streamText } from "ai";
+import { APICallError, Output, RetryError, streamText } from "ai";
 import { z } from "zod";
 import { createAiProvider } from "./ai-provider.server";
 import { traditionDetails, type Language, type Tradition } from "./prayer";
@@ -104,6 +104,16 @@ const issueText: Record<PrayerIssue, string> = {
   tradition: "It uses the wrong name for Jesus for this tradition.",
 };
 
+// Reads only the HTTP status of a provider failure. The error object holds the whole request,
+// need included, so it must never be logged, spread, or returned.
+function providerStatus(error: unknown): "credits" | "busy" | null {
+  const root = RetryError.isInstance(error) ? error.lastError : error;
+  if (!APICallError.isInstance(root)) return null;
+  if (root.statusCode === 402) return "credits";
+  if (root.statusCode === 429) return "busy";
+  return null;
+}
+
 export async function writePrayer(
   request: Request,
   apiKey: string,
@@ -121,6 +131,9 @@ export async function writePrayer(
   // One bounded correction for ordinary validation failures; provider
   // denials, refusals, and transport failures end the request.
   for (let attempt = 0; attempt < 2; attempt += 1) {
+    // A failed stream rejects with a general error, so the cause is kept here, inside this
+    // attempt, only long enough to read its status.
+    let streamError: unknown;
     try {
       const userContent: string = correction ? `${userTurn}\n\n${correction}` : userTurn;
       const timeout = AbortSignal.timeout(PRAYER_ATTEMPT_TIMEOUT_MS);
@@ -143,8 +156,10 @@ export async function writePrayer(
           },
         },
         // The library's default handler console.errors the whole failed request, which contains
-        // the need. Failures are handled by the catch below with fixed states only.
-        onError: () => {},
+        // the need. Nothing is logged here; the catch below answers with fixed states only.
+        onError: ({ error }) => {
+          streamError = error;
+        },
       });
       const output: z.infer<typeof outputSchema> = await result.output;
       if (output.safety !== "ok") return { status: output.safety };
@@ -176,12 +191,7 @@ export async function writePrayer(
         };
       correction = `Your previous draft needs correcting:\n${[...issues.map((issue) => issueText[issue]), ...(spokenOk ? [] : ["spokenPrayer must match the prayer with placeholders replaced, and its only brackets may be the listed voice tags."])].map((line) => `- ${line}`).join("\n")}\nPrevious draft:\n${prayer}`;
     } catch (error) {
-      if (APICallError.isInstance(error)) {
-        if (error.statusCode === 402) return { status: "credits" };
-        if (error.statusCode === 429) return { status: "busy" };
-      }
-      if (NoObjectGeneratedError.isInstance(error)) return { status: "unavailable" };
-      return { status: "unavailable" };
+      return { status: providerStatus(streamError) ?? providerStatus(error) ?? "unavailable" };
     }
   }
   return { status: "unavailable" };
