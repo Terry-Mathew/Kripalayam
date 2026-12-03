@@ -32,17 +32,18 @@ export default defineConfig(({ command }) => ({
               nodeCompat: true,
               deployConfig: true,
               wrangler: {
+                name: process.env["CLOUDFLARE_WORKER_NAME"] ?? "kripalayam-staging",
                 // Per visitor, per Cloudflare location. Names must match src/lib/rate-limit.server.ts.
-                // Starting values: a prayer is one OpenAI call; listening makes up to two speech calls.
+                // Unique account-scoped numeric namespace IDs (D-2).
                 ratelimits: [
                   {
                     name: "PRAYER_RATE_LIMIT",
-                    namespace_id: "1001",
+                    namespace_id: "841201",
                     simple: { limit: 5, period: 60 },
                   },
                   {
                     name: "SPEECH_RATE_LIMIT",
-                    namespace_id: "1002",
+                    namespace_id: "841202",
                     simple: { limit: 20, period: 60 },
                   },
                 ],
