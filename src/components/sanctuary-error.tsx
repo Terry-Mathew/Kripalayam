@@ -106,7 +106,7 @@ export function RouteErrorPage({ reset }: Pick<ErrorComponentProps, "reset">) {
   );
 }
 
-function RootErrorInner({ reset }: Partial<Pick<ErrorComponentProps, "reset">>) {
+function RootErrorInner({ reset }: { reset?: (() => void) | undefined }) {
   const { language } = useLanguage();
   const ml = language === "ml";
   const copy = routeErrorCopy[language];
