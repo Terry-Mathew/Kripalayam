@@ -31,7 +31,7 @@ export const notFoundCopy: Record<Language, ErrorPageCopy> = {
 export const routeErrorCopy: Record<Language, ErrorPageCopy> = {
   en: {
     eyebrow: "Temporary pause",
-    heading: "This page did not load.",
+    heading: "This page didn't load",
     body: "Something went wrong on our end. Nothing you typed was saved. You can try again or return home.",
     primaryAction: "Try again",
     secondaryAction: "Return home",

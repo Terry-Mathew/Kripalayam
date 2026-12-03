@@ -47,7 +47,7 @@ describe("Sanctuary 404 and Error pages", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "This page did not load." }),
+      screen.getByRole("heading", { level: 1, name: "This page didn't load" }),
     ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(reset).toHaveBeenCalledTimes(1);
@@ -63,7 +63,7 @@ describe("Sanctuary 404 and Error pages", () => {
 
     expect(container.textContent).not.toContain("PRIVATE_NEED_SHOULD_NEVER_APPEAR");
     expect(
-      screen.getByRole("heading", { level: 1, name: "This page did not load." }),
+      screen.getByRole("heading", { level: 1, name: "This page didn't load" }),
     ).toBeVisible();
     expect(screen.getByRole("link", { name: /112/ })).toHaveAttribute("href", "tel:112");
     expect(screen.getByRole("link", { name: /14416/ })).toHaveAttribute("href", "tel:14416");

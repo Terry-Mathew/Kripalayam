@@ -5,7 +5,7 @@ export function renderErrorPage(): string {
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
-    <title>Kripalayam — This page did not load</title>
+    <title>Kripalayam — This page didn't load</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080c22" />
     <style>
@@ -61,7 +61,7 @@ export function renderErrorPage(): string {
   <body>
     <main class="card">
       <p class="kicker">Kripalayam · കൃപാലയം</p>
-      <h1>This page did not load.</h1>
+      <h1>This page didn't load</h1>
       <p>Something went wrong on our end. Nothing you typed was saved. You can try again or return home.</p>
       <p class="ml" lang="ml">ഈ പേജ് തുറക്കാനായില്ല. നിങ്ങൾ എഴുതിയതൊന്നും സൂക്ഷിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കുകയോ പൂമുഖത്തേക്ക് മടങ്ങുകയോ ചെയ്യാം.</p>
       <div class="actions">
